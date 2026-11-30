@@ -71,7 +71,7 @@ export default function PopularProducts() {
   return (
     <section className="py-16 px-10">
       <div className="mx-auto">
-        <h2 className="text-4xl md:text-4xl uppercase mb-12">
+        <h2 className="text-4xl md:text-4xl uppercase mb-12 text-center">
           Popular Products
         </h2>
         

@@ -72,7 +72,7 @@ function SmallCardItem({ card }: { card: SmallCard }) {
 export default function CategoryBento() {
   return (
     <section className="px-10 py-12">
-      <h2 className="text-4xl md:text-4xl uppercase mb-12">
+      <h2 className="text-4xl md:text-4xl uppercase mb-12 text-center">
         Shop By Category
       </h2>
       <div className="mx-auto grid grid-cols-2 gap-4 lg:grid-cols-4">
