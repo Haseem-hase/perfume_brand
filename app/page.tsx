@@ -3,11 +3,14 @@ import PerfumeCarousel from '@/components/PerfumeCarousel/PerfumeCarousel'
 import PopularProducts from '@/components/PopularProducts'
 import FeaturesSection from '@/components/FeaturesSection'
 import CategoryBento from '@/components/CategoryBento'
+import NoteProfileSection from '@/components/NoteProfileSection'
 
 export default function Page() {
   return (
     <>
       <HeroSection />
+
+      <NoteProfileSection />
       
       {/* Collections Section */}
       <section className="py-10">
