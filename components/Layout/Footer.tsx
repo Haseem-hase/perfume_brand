@@ -50,7 +50,7 @@ function FitWordmark({ children }: { children: string }) {
   }, [children]);
 
   return (
-    <div ref={boxRef} className="w-full overflow-hidden">
+    <div ref={boxRef} className="w-full overflow-visible px-4">
       <h2
         ref={textRef}
         aria-label={children}
@@ -146,7 +146,7 @@ export default function Footer() {
       </div>
 
       {/* Giant wordmark */}
-      <div className="mt-3 pb-1 sm:mt-4">
+      <div className="mt-3 pb-1 sm:mt-4 overflow-hidden">
         <FitWordmark>olour</FitWordmark>
       </div>
     </footer>
