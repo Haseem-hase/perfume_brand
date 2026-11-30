@@ -6,7 +6,7 @@ export default function HeroSection() {
       {/* Background Image with rounded corners */}
       <div className="relative w-full flex-1 rounded-3xl overflow-hidden">
         <Image
-          src="/assets/Images/front-view-cologne-bottle-rotten-tree-branch-beige-wooden-background.jpg"
+          src="/assets/Images/Hero1.webp"
           alt="Hero background"
           fill
           priority

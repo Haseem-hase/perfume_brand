@@ -22,7 +22,7 @@ export default function PopularProducts() {
       name: "Bleu Royal",
       description: "Fresh aquatic notes with woody base",
       price: "$119.00",
-      image: "/assets/Images/front-view-cologne-bottle-rotten-tree-branch-beige-wooden-background.jpg",
+      image: "/assets/Images/perfume1.webp",
     },
     {
       id: 3,
@@ -36,7 +36,7 @@ export default function PopularProducts() {
       name: "Rose Fumé",
       description: "Smoky floral with amber warmth",
       price: "$139.00",
-      image: "/assets/Images/front-view-cologne-bottle-rotten-tree-branch-beige-wooden-background.jpg",
+      image: "/assets/Images/perfume1.webp",
     },
     {
       id: 5,
@@ -50,7 +50,7 @@ export default function PopularProducts() {
       name: "Violet Nuit",
       description: "Deep violet with powdery finish",
       price: "$125.00",
-      image: "/assets/Images/front-view-cologne-bottle-rotten-tree-branch-beige-wooden-background.jpg",
+      image: "/assets/Images/perfume1.webp",
     },
     {
       id: 7,
@@ -64,7 +64,7 @@ export default function PopularProducts() {
       name: "Cuir Intense",
       description: "Leather accord with spicy undertones",
       price: "$149.00",
-      image: "/assets/Images/front-view-cologne-bottle-rotten-tree-branch-beige-wooden-background.jpg",
+      image: "/assets/Images/perfume1.webp",
     },
   ];
 
