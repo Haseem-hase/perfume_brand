@@ -2,6 +2,7 @@ import HeroSection from '@/components/HeroSection'
 import PerfumeCarousel from '@/components/PerfumeCarousel/PerfumeCarousel'
 import PopularProducts from '@/components/PopularProducts'
 import FeaturesSection from '@/components/FeaturesSection'
+import CategoryBento from '@/components/CategoryBento'
 
 export default function Page() {
   return (
@@ -22,6 +23,8 @@ export default function Page() {
       <PopularProducts />
 
       <FeaturesSection />
+
+      <CategoryBento />
     </>
   )
 }

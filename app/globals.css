@@ -8,6 +8,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-sage: #98A869;
   --font-sans: var(--font-outfit);
 }
 
