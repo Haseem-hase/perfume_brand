@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Layout/Header";
+import Footer from "@/components/Layout/Footer";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className={`${outfit.className} min-h-full flex flex-col`}>
         <Header />
         <main className="flex-1 pt-11">{children}</main>
+        <Footer />
       </body>
     </html>
   );
