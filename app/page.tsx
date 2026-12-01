@@ -4,6 +4,7 @@ import PopularProducts from '@/components/PopularProducts'
 import FeaturesSection from '@/components/FeaturesSection'
 import CategoryBento from '@/components/CategoryBento'
 import NoteProfileSection from '@/components/NoteProfileSection'
+import FAQSection from '@/components/FAQSection'
 
 export default function Page() {
   return (
@@ -28,6 +29,8 @@ export default function Page() {
       <FeaturesSection />
 
       <CategoryBento />
+
+      <FAQSection />
     </>
   )
 }
