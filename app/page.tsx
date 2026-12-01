@@ -1,12 +1,12 @@
-import HeroSection from '@/components/HeroSection'
+import HeroSection from '@/components/HomeComponents/HeroSection'
 import PerfumeCarousel from '@/components/PerfumeCarousel/PerfumeCarousel'
-import PopularProducts from '@/components/PopularProducts'
-import FeaturesSection from '@/components/FeaturesSection'
-import CategoryBento from '@/components/CategoryBento'
-import NoteProfileSection from '@/components/NoteProfileSection'
-import FAQSection from '@/components/FAQSection'
-import TestimonialSection from '@/components/TestimonialSection'
-import GallerySection from '@/components/GallerySection'
+import PopularProducts from '@/components/HomeComponents/PopularProducts'
+import FeaturesSection from '@/components/HomeComponents/FeaturesSection'
+import CategoryBento from '@/components/HomeComponents/CategoryBento'
+import NoteProfileSection from '@/components/HomeComponents/NoteProfileSection'
+import FAQSection from '@/components/HomeComponents/FAQSection'
+import TestimonialSection from '@/components/HomeComponents/TestimonialSection'
+import GallerySection from '@/components/HomeComponents/GallerySection'
 
 export default function Page() {
   return (

@@ -1,4 +1,4 @@
-import TestimonialCards from "@/components/TestimonialCards";
+import TestimonialCards from "@/components/HomeComponents/TestimonialCards";
 
 export default function TestimonialSection() {
   return (
