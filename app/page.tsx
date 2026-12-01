@@ -5,6 +5,7 @@ import FeaturesSection from '@/components/FeaturesSection'
 import CategoryBento from '@/components/CategoryBento'
 import NoteProfileSection from '@/components/NoteProfileSection'
 import FAQSection from '@/components/FAQSection'
+import TestimonialSection from '@/components/TestimonialSection'
 
 export default function Page() {
   return (
@@ -12,7 +13,7 @@ export default function Page() {
       <HeroSection />
 
       <NoteProfileSection />
-      
+
       {/* Collections Section */}
       <section className="py-10">
         <div className="px-10 mx-auto">
@@ -30,7 +31,11 @@ export default function Page() {
 
       <CategoryBento />
 
+      <TestimonialSection />
+
       <FAQSection />
+
+
     </>
   )
 }
