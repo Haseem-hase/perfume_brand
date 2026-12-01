@@ -39,7 +39,7 @@ export default function Header() {
               <li key={item.name}>
                 <Link
                   href={item.href}
-                  className="text-xs font-bold text-dark uppercase"
+                  className="text-sm font-normal text-dark uppercase"
                 >
                   {item.name}
                 </Link>
@@ -53,13 +53,13 @@ export default function Header() {
               aria-label="Search"
               className="text-dark font-bold"
             >
-              <Search size={16} strokeWidth={2.5} />
+              <Search size={16} strokeWidth={1.5} />
             </button>
             <button
               aria-label="Shopping bag"
               className="text-dark"
             >
-              <ShoppingBag size={16} strokeWidth={2.5} />
+              <ShoppingBag size={16} strokeWidth={1.5} />
             </button>
           </div>
         </div>
