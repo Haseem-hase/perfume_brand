@@ -2,9 +2,9 @@ import Image from "next/image";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden -mt-11 px-12 pt-14 pb-12 flex flex-col">
-      {/* Background Image with rounded corners */}
-      <div className="relative w-full flex-1 rounded-3xl overflow-hidden">
+    <section className="relative min-h-screen w-full overflow-hidden -mt-11 pt-14 flex flex-col">
+      {/* Background Image with rounded corners only on top */}
+      <div className="relative w-full flex-1 rounded-t-[3rem] overflow-hidden">
         <Image
           src="/assets/Images/Hero1.webp"
           alt="Hero background"
