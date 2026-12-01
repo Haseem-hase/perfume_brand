@@ -11,7 +11,7 @@ export default function Header() {
     { name: "Best Sellers", href: "/ipad" },
     { name: "Our Story", href: "/iphone" },
     { name: "Find Your Scent", href: "/watch" },
-    { name: "Contact", href: "/airpods" },
+    { name: "Contact", href: "/contact-us" },
   ];
 
   return (
