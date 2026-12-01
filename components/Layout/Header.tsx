@@ -16,7 +16,7 @@ export default function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#FFFFFF] backdrop-blur-xl border-b border-white/10">
-      <nav className="mx-auto max-w-[980px] px-6">
+      <nav className="mx-auto max-w-[1400px] px-6 pt-2">
         <div className="flex h-11 items-center justify-between">
           {/* Logo */}
           <Link
@@ -39,7 +39,7 @@ export default function Header() {
               <li key={item.name}>
                 <Link
                   href={item.href}
-                  className="text-xs font-normal text-dark"
+                  className="text-xs font-bold text-dark uppercase"
                 >
                   {item.name}
                 </Link>
@@ -51,15 +51,15 @@ export default function Header() {
           <div className="flex items-center gap-4">
             <button
               aria-label="Search"
-              className="text-dark"
+              className="text-dark font-bold"
             >
-              <Search size={16} strokeWidth={1.5} />
+              <Search size={16} strokeWidth={2.5} />
             </button>
             <button
               aria-label="Shopping bag"
               className="text-dark"
             >
-              <ShoppingBag size={16} strokeWidth={1.5} />
+              <ShoppingBag size={16} strokeWidth={2.5} />
             </button>
           </div>
         </div>
