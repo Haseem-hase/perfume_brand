@@ -6,6 +6,7 @@ import CategoryBento from '@/components/CategoryBento'
 import NoteProfileSection from '@/components/NoteProfileSection'
 import FAQSection from '@/components/FAQSection'
 import TestimonialSection from '@/components/TestimonialSection'
+import GallerySection from '@/components/GallerySection'
 
 export default function Page() {
   return (
@@ -31,11 +32,11 @@ export default function Page() {
 
       <CategoryBento />
 
-      <TestimonialSection />
-
       <FAQSection />
 
+      <TestimonialSection />
 
+      <GallerySection />
     </>
   )
 }
