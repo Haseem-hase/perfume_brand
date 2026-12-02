@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ShoppingBag } from "lucide-react";
 import { Bebas_Neue, Outfit } from "next/font/google";
 import ProductTabs from "./ProductTabs";
+import RelatedProducts from "./RelatedProducts";
 
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -80,6 +81,27 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
         "For best results, store in a cool place away from direct sunlight. Use within 12 months of opening.",
     },
   };
+
+  const relatedProducts = [
+    {
+      id: 1,
+      name: "EYE CREAM",
+      price: 28,
+      image: "/assets/Images/perfume1.webp",
+    },
+    {
+      id: 2,
+      name: "SCRUB",
+      price: 42,
+      image: "/assets/Images/front-view-cologne-bottle-rotten-tree-branch-beige-wooden-background.jpg",
+    },
+    {
+      id: 3,
+      name: "ORGANIC OIL",
+      price: 35,
+      image: "/assets/Images/perfume1.webp",
+    },
+  ];
 
   return (
     <div className={`min-h-screen bg-white ${outfit.className}`}>
@@ -260,6 +282,9 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
         productName={product.name}
         content={tabsContent}
       />
+
+      {/* Related Products Section */}
+      <RelatedProducts products={relatedProducts} />
     </div>
   );
 }

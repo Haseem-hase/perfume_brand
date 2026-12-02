@@ -54,7 +54,7 @@ export default function ProductTabs({
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`relative py-2 text-sm font-semibold uppercase whitespace-nowrap transition-colors ${
-                activeTab === tab.id ? "text-black" : "text-gray-400"
+                activeTab === tab.id ? "text-[#8A9F6A]" : "text-gray-400"
               }`}
             >
               {tab.label}
@@ -101,7 +101,7 @@ export default function ProductTabs({
 
             {/* What It Is Section */}
             <div className="mb-8 pt-6 border-t border-gray-200">
-              <h3 className="text-xs font-bold uppercase mb-3 text-gray-800">
+              <h3 className="text-xs font-bold uppercase mb-3 text-[#8A9F6A]">
                 WHAT IT IS:
               </h3>
               <p className="text-sm leading-relaxed text-gray-700">
@@ -111,7 +111,7 @@ export default function ProductTabs({
 
             {/* What's Special Section */}
             <div className="mb-8 pt-6 border-t border-gray-200">
-              <h3 className="text-xs font-bold uppercase mb-3 text-gray-800">
+              <h3 className="text-xs font-bold uppercase mb-3 text-[#8A9F6A]">
                 WHAT'S SPECIAL:
               </h3>
               <p className="text-sm leading-relaxed text-gray-700">
