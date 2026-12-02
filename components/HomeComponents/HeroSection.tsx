@@ -4,7 +4,7 @@ export default function HeroSection() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden -mt-11 pt-14 flex flex-col">
       {/* Background Image with rounded corners only on top */}
-      <div className="relative w-full flex-1 rounded-t-[3rem] overflow-hidden">
+      <div className="relative w-full flex-1 overflow-hidden">
         <Image
           src="/assets/Images/Hero1.webp"
           alt="Hero background"
