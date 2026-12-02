@@ -73,24 +73,24 @@ export default function Contact() {
     "pointer-events-none absolute left-0 top-0 text-sm text-white/90 transition-all peer-focus:text-[#8A9F6A]";
 
   return (
-    <section className="relative min-h-screen w-full bg-white -mt-11 px-12 pt-14 pb-12 flex flex-col">
+    <section className="relative min-h-screen w-full bg-white -mt-11 px-4 sm:px-6 lg:px-12 pt-14 pb-6 sm:pb-10 lg:pb-12 flex flex-col">
       {/* Inner container with rounded corners */}
-      <div className="relative w-full flex-1 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-[64fr_36fr]">
+      <div className="relative w-full flex-1 rounded-2xl sm:rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-[64fr_36fr]">
         {/* LEFT PANEL */}
         <div
-          className="relative flex flex-col justify-between gap-12 px-6 py-8 sm:px-10 sm:py-10 lg:px-[4.8%] lg:py-[3.5vh]"
+          className="relative min-w-0 flex flex-col justify-between gap-6 sm:gap-12 px-5 py-7 sm:px-10 sm:py-10 lg:px-[4.8%] lg:py-[3.5vh]"
           style={{
             background: `linear-gradient(180deg, ${ACCENT} 0%, #b7c4a0 28%, #dcdfe2 52%, #dcdfe2 100%)`,
           }}
         >
           {/* top row */}
-          <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex flex-col gap-6 sm:gap-8 sm:flex-row sm:items-start sm:justify-between">
             <div className="max-w-xs">
-              <div className="flex h-[60px] w-[60px] items-center justify-center overflow-hidden rounded-full bg-white text-lg font-semibold text-[#0b0f14]">
+              <div className="flex h-12 w-12 sm:h-[60px] sm:w-[60px] items-center justify-center overflow-hidden rounded-full bg-white text-base sm:text-lg font-semibold text-[#0b0f14]">
                 {/* swap for <Image src="/me.jpg" ... /> */}
                 HK
               </div>
-              <p className="mt-5 text-xl leading-snug text-[#0b0f14]">
+              <p className="mt-4 sm:mt-5 text-lg sm:text-xl leading-snug text-[#0b0f14]">
                 Haseem -
                 <span className="block text-[#4b5563]">
                   Full Stack Developer,
@@ -102,16 +102,16 @@ export default function Contact() {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5 sm:gap-3">
               <a
                 href="mailto:you@example.com"
-                className="rounded-md bg-[#0b0f14] px-6 py-4 text-sm text-[#8A9F6A] transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0f14]"
+                className="rounded-md bg-[#0b0f14] px-4 py-3 sm:px-6 sm:py-4 text-xs sm:text-sm text-[#8A9F6A] transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0f14]"
               >
                 you@example.com
               </a>
               <Link
                 href="#contact-form"
-                className="rounded-md bg-[#0b0f14] px-6 py-4 text-sm text-[#8A9F6A] transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0f14]"
+                className="rounded-md bg-[#0b0f14] px-4 py-3 sm:px-6 sm:py-4 text-xs sm:text-sm text-[#8A9F6A] transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0f14]"
               >
                 Send Message
               </Link>
@@ -119,13 +119,13 @@ export default function Contact() {
           </div>
 
           {/* headline */}
-          <h1 className="text-5xl font-bold tracking-tight md:text-7xl uppercase leading-[1.05] text-[#0b0f14] lg:text-[clamp(3rem,10vh,6.5rem)]">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight uppercase leading-[1.05] text-[#0b0f14] lg:text-[clamp(3rem,10vh,6.5rem)] break-words">
             Every project
             <span className="block text-[#4b5563]">starts with a plan.</span>
           </h1>
 
           {/* socials */}
-          <ul className="flex gap-4">
+          <ul className="flex flex-wrap gap-3 sm:gap-4">
             {SOCIALS.map((s) => (
               <li key={s.label}>
                 <a
@@ -133,7 +133,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.label}
-                  className="flex h-[58px] w-[58px] items-center justify-center rounded-full bg-[#0b0f14] text-base font-bold text-white transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0f14]"
+                  className="flex h-12 w-12 sm:h-[58px] sm:w-[58px] items-center justify-center rounded-full bg-[#0b0f14] text-sm sm:text-base font-bold text-white transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0f14]"
                 >
                   {s.icon}
                 </a>
@@ -145,9 +145,9 @@ export default function Contact() {
         {/* RIGHT PANEL */}
         <div
           id="contact-form"
-          className="flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-[7%] lg:py-[3.5vh] bg-[#0b0f14]"
+          className="min-w-0 scroll-mt-14 flex flex-col justify-center px-5 py-8 sm:px-10 sm:py-12 lg:px-[7%] lg:py-[3.5vh] bg-[#0b0f14]"
         >
-        <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase leading-tight text-white lg:text-[clamp(2rem,5.5vh,3.25rem)]">
+        <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight uppercase leading-tight text-white lg:text-[clamp(2rem,5.5vh,3.25rem)]">
           <span className="text-white/25">What services</span>
           <br />
           we can support
@@ -155,7 +155,7 @@ export default function Contact() {
           you with?
         </h2>
 
-        <form onSubmit={onSubmit} className="mt-8 lg:mt-[3.5vh]">
+        <form onSubmit={onSubmit} className="mt-5 sm:mt-8 lg:mt-[3.5vh]">
           {/* <fieldset>
             <legend className="mb-4 text-sm text-white">
               I&apos;m interested in
@@ -182,7 +182,7 @@ export default function Contact() {
             </div>
           </fieldset> */}
 
-          <div className="mt-6 space-y-5 lg:mt-[2.5vh] lg:space-y-[2vh]">
+          <div className="mt-4 sm:mt-6 space-y-4 sm:space-y-5 lg:mt-[2.5vh] lg:space-y-[2vh]">
             <div className="relative">
               <input
                 id="name"
@@ -250,7 +250,7 @@ export default function Contact() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="mt-8 w-full rounded-md bg-[#8A9F6A] py-4 lg:mt-[3vh] text-sm font-medium text-[#0b0f14] transition-opacity hover:opacity-90 disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="mt-6 sm:mt-8 w-full rounded-md bg-[#8A9F6A] py-3.5 sm:py-4 lg:mt-[3vh] text-sm font-medium text-[#0b0f14] transition-opacity hover:opacity-90 disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             {status === "sending" ? "Sending..." : "Submit"}
           </button>
