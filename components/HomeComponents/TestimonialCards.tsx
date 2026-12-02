@@ -94,7 +94,7 @@ export function TestimonialCards({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-wrap items-stretch justify-center gap-0 py-10",
+        "flex flex-wrap items-stretch justify-center gap-0 ",
         className
       )}
     >

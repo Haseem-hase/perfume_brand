@@ -3,6 +3,7 @@ import PerfumeCarousel from '@/components/PerfumeCarousel/PerfumeCarousel'
 import PopularProducts from '@/components/HomeComponents/PopularProducts'
 import FeaturesSection from '@/components/HomeComponents/FeaturesSection'
 import CategoryBento from '@/components/HomeComponents/CategoryBento'
+import ShopByGender from '@/components/HomeComponents/ShopByGender'
 import NoteProfileSection from '@/components/HomeComponents/NoteProfileSection'
 import FAQSection from '@/components/HomeComponents/FAQSection'
 import TestimonialSection from '@/components/HomeComponents/TestimonialSection'
@@ -31,6 +32,8 @@ export default function Page() {
       <FeaturesSection />
 
       <CategoryBento />
+
+      <ShopByGender />
 
       <FAQSection />
 
