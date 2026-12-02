@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { Creepster } from "next/font/google";
+
+const creepster = Creepster({ weight: "400", subsets: ["latin"] });
 
 type GalleryItem = {
   id: number;
@@ -67,7 +70,7 @@ export default function GallerySection() {
   return (
     <section className="py-12 px-10">
       <div className="mx-auto max-w-5xl">
-        <h2 className="text-4xl md:text-4xl uppercase mb-6 text-center">
+        <h2 className={`${creepster.className} text-4xl md:text-5xl uppercase mb-6 text-center`} style={{ color: "#8A9F6A" }}>
           Gallery
         </h2>
 

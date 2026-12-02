@@ -1,10 +1,13 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Search, ShoppingBag } from "lucide-react";
 
 export default function Header() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const navigationItems = [
     { name: "Home", href: "/" },
     { name: "Collection", href: "/collections" },
@@ -14,56 +17,143 @@ export default function Header() {
     { name: "Contact", href: "/contact-us" },
   ];
 
-  return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#FFFFFF] backdrop-blur-xl border-b border-white/10">
-      <nav className="mx-auto max-w-[1400px] px-6 pt-2">
-        <div className="flex h-11 items-center justify-between">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center text-dark"
-            aria-label="Homepage"
-          >
-            <Image
-              src="/assets/logo/greenLogo.png"
-              alt="Logo"
-              width={30}
-              height={30}
-              className="object-contain"
-            />
-          </Link>
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
 
-          {/* Navigation Links */}
-          <ul className="flex items-center gap-8">
-            {navigationItems.map((item) => (
-              <li key={item.name}>
+  return (
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+          isMobileMenuOpen
+            ? "bg-white border-transparent"
+            : "bg-white/95 backdrop-blur-xl"
+        }`}
+      >
+        <nav className="mx-auto max-w-[1400px] px-6 pt-2">
+          <div className="flex h-11 items-center justify-between">
+            {/* Logo - fades out slightly when menu opens just like Apple */}
+            <Link
+              href="/"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`flex items-center text-dark transition-opacity duration-300 z-50 ${
+                isMobileMenuOpen
+                  ? "opacity-0 pointer-events-none md:opacity-100 md:pointer-events-auto"
+                  : "opacity-100"
+              }`}
+              aria-label="Homepage"
+            >
+              <Image
+                src="/assets/logo/greenLogo.png"
+                alt="Logo"
+                width={30}
+                height={30}
+                className="object-contain"
+              />
+            </Link>
+
+            {/* Desktop Navigation Links (Unchanged on md and above) */}
+            <ul className="hidden md:flex items-center gap-8">
+              {navigationItems.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    className="text-sm font-normal text-dark uppercase"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            {/* Right Icons & Mobile Hamburger */}
+            <div className="flex items-center gap-5 md:gap-4 z-50">
+              {/* Search & Bag fade out on mobile when drawer opens */}
+              <div
+                className={`flex items-center gap-5 md:gap-4 transition-opacity duration-200 ${
+                  isMobileMenuOpen
+                    ? "opacity-0 pointer-events-none md:opacity-100 md:pointer-events-auto"
+                    : "opacity-100"
+                }`}
+              >
+                <button aria-label="Search" className="text-dark font-bold">
+                  <Search size={16} strokeWidth={1.5} />
+                </button>
+                <button aria-label="Shopping bag" className="text-dark">
+                  <ShoppingBag size={16} strokeWidth={1.5} />
+                </button>
+              </div>
+
+              {/* Apple-style Two-Line Animated Hamburger Button (Mobile Only) */}
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMobileMenuOpen}
+                className="relative flex md:hidden h-8 w-8 items-center justify-center text-dark focus:outline-none -mr-2"
+              >
+                <span
+                  className={`absolute h-[1.5px] w-[17px] bg-current transition-all duration-300 ease-in-out ${
+                    isMobileMenuOpen
+                      ? "translate-y-0 rotate-45"
+                      : "-translate-y-[3.5px]"
+                  }`}
+                />
+                <span
+                  className={`absolute h-[1.5px] w-[17px] bg-current transition-all duration-300 ease-in-out ${
+                    isMobileMenuOpen
+                      ? "translate-y-0 -rotate-45"
+                      : "translate-y-[3.5px]"
+                  }`}
+                />
+              </button>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      {/* Apple-Style Full-Screen Solid White Mobile Drawer (Outside <header> so backdrop-blur doesn't clip it) */}
+      <div
+        className={`fixed inset-0 z-40 h-dvh w-screen bg-[#FFFFFF] md:hidden transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          isMobileMenuOpen
+            ? "opacity-100 visible translate-y-0"
+            : "opacity-0 invisible -translate-y-3 pointer-events-none"
+        }`}
+      >
+        <div className="flex flex-col pt-20 px-10 pb-10 h-full overflow-y-auto bg-[#FFFFFF]">
+          <ul className="flex flex-col space-y-4">
+            {navigationItems.map((item, index) => (
+              <li
+                key={item.name}
+                style={{
+                  transitionDelay: isMobileMenuOpen ? `${index * 45}ms` : "0ms",
+                }}
+                className={`transition-all duration-300 ease-out ${
+                  isMobileMenuOpen
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 -translate-y-2"
+                }`}
+              >
                 <Link
                   href={item.href}
-                  className="text-sm font-normal text-dark uppercase"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block text-[26px] font-semibold tracking-tight text-dark uppercase hover:opacity-70 transition-opacity"
                 >
                   {item.name}
                 </Link>
               </li>
             ))}
           </ul>
-
-          {/* Right Icons */}
-          <div className="flex items-center gap-4">
-            <button
-              aria-label="Search"
-              className="text-dark font-bold"
-            >
-              <Search size={16} strokeWidth={1.5} />
-            </button>
-            <button
-              aria-label="Shopping bag"
-              className="text-dark"
-            >
-              <ShoppingBag size={16} strokeWidth={1.5} />
-            </button>
-          </div>
         </div>
-      </nav>
-    </header>
+      </div>
+    </>
   );
 }

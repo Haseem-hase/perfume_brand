@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 type ProductCardProps = {
   id: number;
@@ -9,7 +10,7 @@ type ProductCardProps = {
 
 export default function ProductCard({ id, name, price, image }: ProductCardProps) {
   return (
-    <div className="group cursor-pointer">
+    <Link href={`/collections/${id}`} className="group cursor-pointer block">
       {/* Product Image */}
       <div className="relative aspect-[3/4] mb-4 overflow-hidden rounded-2xl bg-gray-100">
         <Image
@@ -36,6 +37,6 @@ export default function ProductCard({ id, name, price, image }: ProductCardProps
           </button>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
