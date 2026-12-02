@@ -39,11 +39,8 @@ export default function ProductGrid() {
     <section className="min-h-screen text-neutral-900">
       {/* Editorial Hero Header */}
       <div className="mx-auto max-w-7xl px-6 pb-12 pt-16 text-center">
-        <p className="text-xs uppercase tracking-[0.3em] text-[#8A9F6A]">
-          Handcrafted Collection
-        </p>
         <h1
-          className="mt-4 text-5xl font-bold tracking-tight md:text-7xl uppercase"
+          className="mt-4 text-3xl font-bold tracking-tight md:text-5xl uppercase text-[#8A9F6A]"
         >
           The Collection
         </h1>
@@ -63,7 +60,7 @@ export default function ProductGrid() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.15em] transition-colors ${
                   selectedCategory === cat
-                    ? "border-neutral-900 bg-neutral-900 text-white"
+                    ? "border-[#ffffff] bg-[#8A9F6A] text-white"
                     : "border-neutral-200 text-neutral-500 hover:border-neutral-900 hover:text-neutral-900"
                 }`}
               >

@@ -67,7 +67,7 @@ export default function GallerySection() {
   return (
     <section className="py-12 px-10">
       <div className="mx-auto max-w-5xl">
-        <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase mb-6 text-center" style={{ color: "#8A9F6A" }}>
+        <h2 className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 text-center" style={{ color: "#8A9F6A" }}>
           Gallery
         </h2>
 
