@@ -2,10 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Bebas_Neue, Outfit } from "next/font/google";
-
-const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
-const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 const GREEN = "#8A9F6A";
 
@@ -45,7 +41,7 @@ export default function ProductTabs({
   const activeContent = content[activeTab];
 
   return (
-    <div className={`bg-white ${outfit.className}`}>
+    <div className="bg-white">
       {/* Tabs Header - Centered */}
       <div>
         <div className="flex justify-center gap-8 overflow-x-auto">
@@ -88,7 +84,7 @@ export default function ProductTabs({
           <div className="flex-1 lg:w-[47.5%] flex flex-col justify-center">
             {/* Title */}
             <h2
-              className={`${bebas.className} text-5xl uppercase mb-6`}
+              className="text-5xl font-light tracking-tight md:text-7xl uppercase mb-6"
               style={{ color: GREEN }}
             >
               {activeContent.title}

@@ -19,7 +19,7 @@ export default function CTASection() {
 
           {/* Content */}
           <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
-            <h2 className="text-5xl md:text-6xl font-bold text-white mb-6 max-w-3xl leading-tight">
+            <h2 className="text-5xl font-light tracking-tight md:text-7xl uppercase text-white mb-6 max-w-3xl leading-tight">
               Discover Your Signature Scent
             </h2>
             <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl">

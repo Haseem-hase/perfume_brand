@@ -1,8 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Creepster } from "next/font/google";
-
-const creepster = Creepster({ weight: "400", subsets: ["latin"] });
 
 type NoteProfile = {
   id: number;
@@ -54,7 +51,7 @@ export default function NoteProfileSection() {
   return (
     <section className="py-10 px-10">
       <div className="mx-auto">
-        <h2 className={`${creepster.className} text-4xl md:text-5xl uppercase mb-6 text-center`} style={{ color: "#8A9F6A" }}>
+        <h2 className="text-5xl font-light tracking-tight md:text-7xl uppercase mb-6 text-center" style={{ color: "#8A9F6A" }}>
           Shop By Note Profile
         </h2>
 

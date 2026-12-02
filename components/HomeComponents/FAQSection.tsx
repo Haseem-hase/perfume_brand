@@ -65,7 +65,7 @@ export default function FAQSection() {
             <p className="text-sm uppercase tracking-wider mb-2 text-[#2a1f1a]">
               Frequently Asked Questions
             </p>
-            <h2 className="text-5xl md:text-6xl font-serif mb-8 text-[#2a1f1a] leading-tight">
+            <h2 className="text-5xl font-light tracking-tight md:text-7xl uppercase mb-8 text-[#2a1f1a] leading-tight">
               Often Asked Questions
             </h2>
 

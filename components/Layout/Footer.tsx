@@ -1,12 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Bebas_Neue, Outfit } from "next/font/google";
-import { Creepster } from "next/font/google";
-
-const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
-const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const creepster = Creepster({ weight: "400", subsets: ["latin"] });
 
 const BG = "#8A9F6A"; // footer background
 const TEXT = "#FFFFFF"; // white text
@@ -14,7 +8,7 @@ const TEXT = "#FFFFFF"; // white text
 export default function Footer() {
   return (
     <footer
-      className={`px-10 py-12 rounded-t-4xl ${outfit.className}`}
+      className="px-10 py-12 rounded-t-4xl"
       style={{ backgroundColor: BG, color: TEXT }}
     >
       <div className="max-w-7xl mx-auto">
@@ -110,7 +104,7 @@ export default function Footer() {
 
           {/* Brand Logo */}
           <div className="flex items-center justify-end">
-            <h2 className={`${creepster.className} text-7xl uppercase text-white tracking-wider`}>
+            <h2 className="text-5xl font-light tracking-tight md:text-7xl uppercase text-white">
               OLOUR
             </h2>
           </div>

@@ -1,14 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Cormorant_Garamond } from "next/font/google";
 import ProductCard from "./ProductCard";
 import { productsData } from "@/lib/productsData";
-
-const displayFont = Cormorant_Garamond({
-  weight: ["300", "400", "500", "600"],
-  subsets: ["latin"],
-});
 
 const sorts = {
   featured: "Featured",
@@ -49,7 +43,7 @@ export default function ProductGrid() {
           Handcrafted Collection
         </p>
         <h1
-          className={`${displayFont.className} mt-4 text-5xl font-light tracking-tight md:text-7xl`}
+          className="mt-4 text-5xl font-light tracking-tight md:text-7xl uppercase"
         >
           The Collection
         </h1>
@@ -79,7 +73,7 @@ export default function ProductGrid() {
           </div>
 
           {/* Count & Sort Dropdown */}
-          <div className="flex items-center gap-4 text-xs uppercase tracking-[0.15em] text-neutral-500">
+          {/* <div className="flex items-center gap-4 text-xs uppercase tracking-[0.15em] text-neutral-500">
             <span>{filteredProducts.length} items</span>
             <select
               aria-label="Sort products"
@@ -93,7 +87,7 @@ export default function ProductGrid() {
                 </option>
               ))}
             </select>
-          </div>
+          </div> */}
         </div>
 
         {/* 3-Column Editorial Product Grid */}
@@ -109,7 +103,6 @@ export default function ProductGrid() {
               notes={product.notes || product.description}
               tag={product.tag}
               priority={index < 3}
-              displayFontClass={displayFont.className}
             />
           ))}
         </div>
