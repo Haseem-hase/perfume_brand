@@ -7,7 +7,7 @@ import { Search, ShoppingBag } from "lucide-react";
 export default function Header() {
   const navigationItems = [
     { name: "Home", href: "/" },
-    { name: "Collection", href: "/mac" },
+    { name: "Collection", href: "/collections" },
     { name: "Best Sellers", href: "/ipad" },
     { name: "Our Story", href: "/iphone" },
     { name: "Find Your Scent", href: "/watch" },
