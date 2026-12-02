@@ -27,13 +27,21 @@ export default function FeaturesSection() {
   return (
     <section className="bg-[#8A9F6A] py-16 px-10">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
           {features.map((feature, index) => {
             const Icon = feature.icon;
+            const isNotLast = index < features.length - 1;
+            const isLeftColMd = index % 2 === 0;
+            const isTopRowMd = index < 2;
+
             return (
               <div
                 key={index}
-                className="flex flex-col items-center text-center"
+                className={`flex flex-col items-center text-center px-6 lg:px-8 py-6 lg:py-2 border-white/30 ${
+                  isNotLast ? "border-b lg:border-b-0 lg:border-r" : ""
+                } ${isLeftColMd ? "md:border-r" : ""} ${
+                  isTopRowMd ? "md:border-b" : "md:border-b-0"
+                }`}
               >
                 {/* Icon */}
                 <div className="mb-4">
