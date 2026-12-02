@@ -49,31 +49,35 @@ export default function NoteProfileSection() {
   ];
 
   return (
-    <section className="py-10 px-10">
+    <section className="py-12 px-10">
       <div className="mx-auto">
-        <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase mb-6 text-center" style={{ color: "#8A9F6A" }}>
+        <h2
+          className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-10 text-center"
+          style={{ color: "#8A9F6A" }}
+        >
           Shop By Note Profile
         </h2>
 
-        <div className="grid grid-cols-3 md:grid-cols-6 gap-6">
+        <div className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-5 -mx-10 px-10 py-2 md:mx-0 md:px-0 md:py-0 md:overflow-visible md:grid md:grid-cols-6 md:gap-8">
           {noteProfiles.map((profile) => (
             <Link
               key={profile.id}
               href={profile.href}
-              className="group flex flex-col items-center"
+              className="group flex w-28 sm:w-32 shrink-0 snap-start flex-col items-center md:w-auto"
             >
-              {/* Image Box */}
-              <div className="relative w-full aspect-square overflow-hidden rounded-2xl bg-gray-100 mb-3">
+              {/* Circular Card Frame */}
+              <div className="relative w-full aspect-square rounded-full overflow-hidden bg-[#FAF3EE] ring-1 ring-[#EAE0D8] mb-4 transition-all duration-500 group-hover:shadow-[0_12px_28px_rgba(38,37,34,0.08)] group-hover:ring-[#8A9F6A]/40">
                 <Image
                   src={profile.image}
                   alt={profile.name}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 16vw"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                 />
               </div>
 
-              {/* Label */}
-              <h3 className="text-base md:text-lg font-medium text-center">
+              {/* Uppercase Tracked Label */}
+              <h3 className="text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-[#262522] text-center transition-colors duration-300 group-hover:text-[#8A9F6A]">
                 {profile.name}
               </h3>
             </Link>
