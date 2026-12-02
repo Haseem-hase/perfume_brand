@@ -6,6 +6,7 @@ import FeaturesSection from '@/components/HomeComponents/FeaturesSection'
 import CategoryBento from '@/components/HomeComponents/CategoryBento'
 import ShopByGender from '@/components/HomeComponents/ShopByGender'
 import NoteProfileSection from '@/components/HomeComponents/NoteProfileSection'
+import BestSellersSection from '@/components/HomeComponents/BestSellersSection'
 import FAQSection from '@/components/HomeComponents/FAQSection'
 import TestimonialSection from '@/components/HomeComponents/TestimonialSection'
 import GallerySection from '@/components/HomeComponents/GallerySection'
@@ -18,6 +19,8 @@ export default function Page() {
       <TrustStrip />
 
       <NoteProfileSection />
+
+      <BestSellersSection />
 
       {/* Collections Section
       <section className="py-10">
