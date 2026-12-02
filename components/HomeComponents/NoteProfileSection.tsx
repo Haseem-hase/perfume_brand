@@ -51,7 +51,7 @@ export default function NoteProfileSection() {
   return (
     <section className="py-10 px-10">
       <div className="mx-auto">
-        <h2 className="text-5xl font-light tracking-tight md:text-7xl uppercase mb-6 text-center" style={{ color: "#8A9F6A" }}>
+        <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase mb-6 text-center" style={{ color: "#8A9F6A" }}>
           Shop By Note Profile
         </h2>
 

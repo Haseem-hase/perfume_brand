@@ -36,14 +36,14 @@ export default function ProductGrid() {
   }, [selectedCategory, sort]);
 
   return (
-    <section className="min-h-screen bg-[#FAF9F6] text-neutral-900">
+    <section className="min-h-screen text-neutral-900">
       {/* Editorial Hero Header */}
       <div className="mx-auto max-w-7xl px-6 pb-12 pt-16 text-center">
         <p className="text-xs uppercase tracking-[0.3em] text-[#8A9F6A]">
           Handcrafted Collection
         </p>
         <h1
-          className="mt-4 text-5xl font-light tracking-tight md:text-7xl uppercase"
+          className="mt-4 text-5xl font-bold tracking-tight md:text-7xl uppercase"
         >
           The Collection
         </h1>

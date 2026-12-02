@@ -20,7 +20,7 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
   return (
     <div className="bg-white px-10 py-12">
       {/* Section Title */}
-      <h2 className="text-5xl font-light tracking-tight md:text-7xl uppercase mb-8" style={{ color: "#8A9F6A" }}>
+      <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase mb-8" style={{ color: "#8A9F6A" }}>
         You may also like
       </h2>
 
@@ -40,7 +40,7 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
               {/* Product Name Overlay */}
               <div className="absolute top-6 left-6">
                 <h3
-                  className="text-4xl font-light tracking-tight uppercase text-white"
+                  className="text-4xl font-bold tracking-tight uppercase text-white"
                 >
                   {product.name}
                 </h3>

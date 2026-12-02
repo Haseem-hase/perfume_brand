@@ -18,7 +18,7 @@ export default function Page() {
       {/* Collections Section
       <section className="py-10">
         <div className="px-10 mx-auto">
-          <h2 className="text-5xl font-light tracking-tight md:text-7xl uppercase text-center">
+          <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-center">
             Our Collections
           </h2>
         </div>

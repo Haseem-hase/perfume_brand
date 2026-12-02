@@ -84,7 +84,7 @@ export default function ProductTabs({
           <div className="flex-1 lg:w-[47.5%] flex flex-col justify-center">
             {/* Title */}
             <h2
-              className="text-5xl font-light tracking-tight md:text-7xl uppercase mb-6"
+              className="text-5xl font-bold tracking-tight md:text-7xl uppercase mb-6"
               style={{ color: GREEN }}
             >
               {activeContent.title}

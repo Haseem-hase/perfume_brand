@@ -104,7 +104,7 @@ export default function Footer() {
 
           {/* Brand Logo */}
           <div className="flex items-center justify-end">
-            <h2 className="text-5xl font-light tracking-tight md:text-7xl uppercase text-white">
+            <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-white">
               OLOUR
             </h2>
           </div>

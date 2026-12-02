@@ -177,7 +177,7 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
 
             {/* Product Name */}
             <h1
-              className="mt-4 text-5xl font-light tracking-tight md:text-7xl uppercase leading-none"
+              className="mt-4 text-5xl font-bold tracking-tight md:text-7xl uppercase leading-none"
               style={{ color: MAROON_DARK }}
             >
               {product.name}
