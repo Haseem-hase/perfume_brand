@@ -8,8 +8,8 @@ import { Bebas_Neue, Outfit } from "next/font/google";
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
-const MAROON = "#5A2230";
-const MAROON_DARK = "#4A1A24";
+const MAROON = "#8A9F6A";
+const MAROON_DARK = "#8A9F6A";
 
 type ProductDetailProps = {
   product: {
@@ -43,16 +43,16 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
   return (
     <div className={`min-h-screen bg-white ${outfit.className}`}>
       {/* Breadcrumb */}
-      <div className="px-6 pt-4 text-xs" style={{ color: MAROON }}>
+      <div className="px-10 pt-6 text-xs" style={{ color: MAROON }}>
         Home/Cataloge/ForFace/
         <span className="font-semibold">{breadcrumbLabel}</span>
       </div>
 
       {/* Main Product Section */}
-      <div className="px-6 pt-5 pb-8">
-        <div className="relative flex flex-col lg:flex-row lg:h-[478px]">
+      <div className="px-10 pt-5 pb-8">
+        <div className="relative flex flex-col lg:flex-row lg:h-[600px]">
           {/* Left Side - Image */}
-          <div className="relative w-full aspect-square lg:aspect-auto lg:w-[52.5%] lg:h-full rounded-2xl overflow-hidden">
+          <div className="relative w-full aspect-square lg:aspect-auto lg:w-[52.5%] lg:h-full lg:rounded-l-2xl lg:rounded-r-none rounded-2xl overflow-hidden">
             <Image
               src={product.images[selectedImage]}
               alt={product.name}
@@ -85,7 +85,7 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
           </div>
 
           {/* Right Side - Details Card */}
-          <div className="relative z-10 flex-1 bg-white rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.08)] p-7 -mt-4 lg:mt-0 lg:-ml-2.5 flex flex-col justify-center">
+          <div className="relative z-10 flex-1 bg-white lg:rounded-r-2xl lg:rounded-l-none rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.08)] p-7 -mt-4 lg:mt-0 lg:-ml-2.5 flex flex-col justify-center">
             {/* Rating */}
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-[1px]">
