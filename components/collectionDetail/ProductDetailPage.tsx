@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ShoppingBag } from "lucide-react";
 import { Bebas_Neue, Outfit } from "next/font/google";
+import ProductTabs from "./ProductTabs";
 
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -39,6 +40,46 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
 
   const breadcrumbLabel =
     product.breadcrumbLabel ?? product.name.split(" ").reverse().join("");
+
+  // Tabs content data
+  const tabsContent = {
+    about: {
+      title: "ABOUT",
+      ingredients: "MIST VIRGA • ROSE WATER • ALOE VERA",
+      whatItIs: "A refreshing facial mist for instant hydration throughout the day.",
+      whatsSpecial:
+        "Mist Virga is crafted with a blend of pure rose water, aloe vera extract, and vitamin E, creating an ultra-fine mist that instantly refreshes and deeply hydrates. The lightweight formula absorbs quickly without leaving any residue. Perfect for setting makeup, reviving tired skin, or adding a natural dewy glow anytime, anywhere.",
+      additionalInfo:
+        "HYPOALLERGENIC, dermatologist tested, paraben-free, cruelty free, non-comedogenic, suitable for all skin types. GLOSSIER Mist Virga buy in our online store Glossier Russia with courier delivery to your door.",
+    },
+    ingredients: {
+      title: "INGREDIENTS",
+      ingredients: "ROSE WATER • ALOE VERA • VITAMIN E • GLYCERIN",
+      whatItIs: "Pure botanical extracts combined for maximum skin benefits.",
+      whatsSpecial:
+        "Each ingredient is carefully selected for its proven benefits. Rose water tones and balances, aloe vera soothes and heals, vitamin E protects and nourishes, while glycerin locks in moisture. All ingredients are sustainably sourced and cruelty-free.",
+      additionalInfo:
+        "Full ingredient list: Aqua, Rosa Damascena Flower Water, Aloe Barbadensis Leaf Extract, Tocopherol, Glycerin, Panthenol, Sodium Hyaluronate.",
+    },
+    reviews: {
+      title: "REVIEWS",
+      ingredients: "156 VERIFIED REVIEWS • 5.0 RATING",
+      whatItIs: "See what our customers are saying about Mist Virga.",
+      whatsSpecial:
+        "Customers love the lightweight feel and instant refreshing effect. Many report using it throughout the day as a pick-me-up. The natural ingredients and lack of residue are frequently mentioned as standout features. Perfect for all skin types, from sensitive to combination.",
+      additionalInfo:
+        "All reviews are from verified purchasers. We never incentivize or edit customer feedback.",
+    },
+    directionsForUse: {
+      title: "DIRECTIONS FOR USE",
+      ingredients: "SIMPLE APPLICATION • ANYTIME USE",
+      whatItIs: "Easy to use facial mist for instant hydration.",
+      whatsSpecial:
+        "Shake well before use. Hold bottle 8-10 inches from face and mist in an X and T motion. Use on clean skin before moisturizer, over makeup to set, or throughout the day for a refresh. Can also be sprayed on body or hair for a light, refreshing boost.",
+      additionalInfo:
+        "For best results, store in a cool place away from direct sunlight. Use within 12 months of opening.",
+    },
+  };
 
   return (
     <div className={`min-h-screen bg-white ${outfit.className}`}>
@@ -212,6 +253,13 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
           </div>
         </div>
       </div>
+
+      {/* Product Tabs Section */}
+      <ProductTabs
+        productImage={product.images[0]}
+        productName={product.name}
+        content={tabsContent}
+      />
     </div>
   );
 }
