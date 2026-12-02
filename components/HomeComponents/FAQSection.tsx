@@ -62,20 +62,20 @@ export default function FAQSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left Side - Content */}
           <div>
-            <p className="text-sm uppercase tracking-wider mb-2 text-[#2a1f1a]">
+            <p className="text-sm uppercase tracking-wider mb-2 text-white">
               Frequently Asked Questions
             </p>
-            <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase mb-8 text-[#2a1f1a] leading-tight">
+            <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase mb-8 text-white leading-tight">
               Often Asked Questions
             </h2>
 
-            <div className="border-t border-[#2a1f1a]/20 pt-8 mb-8">
-              <p className="text-[15px] leading-relaxed text-[#2a1f1a] mb-6">
+            <div className="border-t border-white/20 pt-8 mb-8">
+              <p className="text-[15px] leading-relaxed text-white mb-6">
                 Fresh fragrances are light, clean, and invigorating, often evoking a sense of
                 crispness and purity. Notes found in this family include aquatic elements, green
                 leaves, citrus fruits.
               </p>
-              <p className="text-[15px] leading-relaxed text-[#2a1f1a]">
+              <p className="text-[15px] leading-relaxed text-white">
                 Get more inquiries for us? Feel free to hit us up at{" "}
                 <a href="mailto:info@DcesFragrance.com" className="underline">
                   info@DcesFragrance.com
@@ -100,17 +100,17 @@ export default function FAQSection() {
             {faqs.map((faq) => (
               <div
                 key={faq.id}
-                className="border-b border-[#2a1f1a]/20 pb-4"
+                className="border-b border-white/20 pb-4"
               >
                 <button
                   onClick={() => toggleFAQ(faq.id)}
                   className="w-full flex items-center justify-between text-left group"
                 >
-                  <span className="text-base font-medium text-[#2a1f1a] pr-4">
+                  <span className="text-base font-medium text-white pr-4">
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`flex-shrink-0 w-5 h-5 text-[#2a1f1a] transition-transform duration-300 ${
+                    className={`flex-shrink-0 w-5 h-5 text-white transition-transform duration-300 ${
                       openId === faq.id ? "rotate-180" : ""
                     }`}
                   />
@@ -120,7 +120,7 @@ export default function FAQSection() {
                     openId === faq.id ? "max-h-96 mt-4" : "max-h-0"
                   }`}
                 >
-                  <p className="text-sm leading-relaxed text-[#2a1f1a]/80">
+                  <p className="text-sm leading-relaxed text-white/90">
                     {faq.answer}
                   </p>
                 </div>
