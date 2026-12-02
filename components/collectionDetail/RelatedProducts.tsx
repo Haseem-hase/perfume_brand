@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { Heart, ShoppingBag } from "lucide-react";
 import { Bebas_Neue, Outfit } from "next/font/google";
+import { Creepster } from "next/font/google";
 
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const creepster = Creepster({ weight: "400", subsets: ["latin"] });
 
 const MAROON = "#8A9F6A";
 
@@ -24,7 +26,7 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
   return (
     <div className={`bg-white px-10 py-12 ${outfit.className}`}>
       {/* Section Title */}
-      <h2 className="text-2xl font-semibold text-[#8A9F6A] mb-8">
+      <h2 className={`${creepster.className} text-3xl md:text-4xl uppercase mb-8`} style={{ color: "#8A9F6A" }}>
         You may also like
       </h2>
 
