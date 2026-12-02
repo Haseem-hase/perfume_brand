@@ -90,8 +90,8 @@ export default function ProductGrid() {
           </div> */}
         </div>
 
-        {/* 3-Column Editorial Product Grid */}
-        <div className="grid grid-cols-1 gap-x-8 gap-y-14 py-14 sm:grid-cols-2 lg:grid-cols-3">
+        {/* 4-Column Editorial Product Grid */}
+        <div className="grid grid-cols-1 gap-x-8 gap-y-14 py-14 sm:grid-cols-2 lg:grid-cols-4">
           {filteredProducts.map((product: any, index: number) => (
             <ProductCard
               key={product.id}
@@ -102,7 +102,7 @@ export default function ProductGrid() {
               category={product.family || product.category}
               notes={product.notes || product.description}
               tag={product.tag}
-              priority={index < 3}
+              priority={index < 4}
             />
           ))}
         </div>
