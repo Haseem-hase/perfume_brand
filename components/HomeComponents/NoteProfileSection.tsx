@@ -58,12 +58,12 @@ export default function NoteProfileSection() {
           Shop By Note Profile
         </h2>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 md:gap-8">
+        <div className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-5 -mx-10 px-10 py-2 md:mx-0 md:px-0 md:py-0 md:overflow-visible md:grid md:grid-cols-6 md:gap-8">
           {noteProfiles.map((profile) => (
             <Link
               key={profile.id}
               href={profile.href}
-              className="group flex flex-col items-center"
+              className="group flex w-28 sm:w-32 shrink-0 snap-start flex-col items-center md:w-auto"
             >
               {/* Circular Card Frame */}
               <div className="relative w-full aspect-square rounded-full overflow-hidden bg-[#FAF3EE] ring-1 ring-[#EAE0D8] mb-4 transition-all duration-500 group-hover:shadow-[0_12px_28px_rgba(38,37,34,0.08)] group-hover:ring-[#8A9F6A]/40">

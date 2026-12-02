@@ -10,9 +10,9 @@ const HERO_ITEMS: MorphSliderItem[] = [
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden -mt-11 pt-14 flex flex-col p-10">
+    <section className="relative w-full overflow-hidden -mt-11 flex flex-col p-4 pt-14 md:min-h-screen md:p-10 md:pt-14">
       {/* Background Image Carousel */}
-      <div className="relative w-full flex-1 overflow-hidden rounded-3xl">
+      <div className="relative w-full aspect-video md:aspect-auto md:flex-1 overflow-hidden rounded-3xl">
         <div className="absolute inset-0">
           <MorphSlider
             items={HERO_ITEMS}

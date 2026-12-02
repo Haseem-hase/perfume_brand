@@ -16,20 +16,11 @@ export default function Page() {
     <>
       <HeroSection />
 
-      <TrustStrip />
+      {/* <TrustStrip /> */}
 
       <NoteProfileSection />
 
       <BestSellersSection />
-
-      {/* Collections Section
-      <section className="py-10">
-        <div className="px-10 mx-auto">
-          <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-center">
-            Our Collections
-          </h2>
-        </div>
-      </section> */}
 
       <PerfumeCarousel />
 
