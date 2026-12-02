@@ -87,19 +87,19 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
       id: 1,
       name: "EYE CREAM",
       price: 28,
-      image: "/assets/Images/perfume1.webp",
+      image: "/assets/Images/perfumehand.webp",
     },
     {
       id: 2,
       name: "SCRUB",
       price: 42,
-      image: "/assets/Images/front-view-cologne-bottle-rotten-tree-branch-beige-wooden-background.jpg",
+      image: "/assets/Images/perfumepacket.webp",
     },
     {
       id: 3,
       name: "ORGANIC OIL",
       price: 35,
-      image: "/assets/Images/perfume1.webp",
+      image: "/assets/Images/fresh.webp",
     },
   ];
 
@@ -278,7 +278,7 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
 
       {/* Product Tabs Section */}
       <ProductTabs
-        productImage={product.images[0]}
+        productImage="/assets/Images/fruity.webp"
         productName={product.name}
         content={tabsContent}
       />
