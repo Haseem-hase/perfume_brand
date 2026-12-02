@@ -1,4 +1,5 @@
 import HeroSection from '@/components/HomeComponents/HeroSection'
+import TrustStrip from '@/components/HomeComponents/TrustStrip'
 import PerfumeCarousel from '@/components/PerfumeCarousel/PerfumeCarousel'
 import PopularProducts from '@/components/HomeComponents/PopularProducts'
 import FeaturesSection from '@/components/HomeComponents/FeaturesSection'
@@ -13,6 +14,8 @@ export default function Page() {
   return (
     <>
       <HeroSection />
+
+      <TrustStrip />
 
       <NoteProfileSection />
 
