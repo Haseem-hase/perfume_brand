@@ -119,7 +119,7 @@ export default function Contact() {
           </div>
 
           {/* headline */}
-          <h1 className="text-5xl font-light leading-[1.05] tracking-tight text-[#0b0f14] sm:text-7xl lg:text-[clamp(3rem,10vh,6.5rem)]">
+          <h1 className="text-5xl font-bold tracking-tight md:text-7xl uppercase leading-[1.05] text-[#0b0f14] lg:text-[clamp(3rem,10vh,6.5rem)]">
             Every project
             <span className="block text-[#4b5563]">starts with a plan.</span>
           </h1>
@@ -147,7 +147,7 @@ export default function Contact() {
           id="contact-form"
           className="flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-[7%] lg:py-[3.5vh] bg-[#0b0f14]"
         >
-        <h2 className="text-4xl font-light leading-tight text-white sm:text-5xl lg:text-[clamp(2rem,5.5vh,3.25rem)]">
+        <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase leading-tight text-white lg:text-[clamp(2rem,5.5vh,3.25rem)]">
           <span className="text-white/25">What services</span>
           <br />
           we can support

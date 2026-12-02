@@ -66,7 +66,7 @@ export default function Header() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="text-sm font-normal text-dark uppercase"
+                    className="text-sm font-bold text-dark uppercase"
                   >
                     {item.name}
                   </Link>

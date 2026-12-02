@@ -3,6 +3,7 @@ import PerfumeCarousel from '@/components/PerfumeCarousel/PerfumeCarousel'
 import PopularProducts from '@/components/HomeComponents/PopularProducts'
 import FeaturesSection from '@/components/HomeComponents/FeaturesSection'
 import CategoryBento from '@/components/HomeComponents/CategoryBento'
+import ShopByGender from '@/components/HomeComponents/ShopByGender'
 import NoteProfileSection from '@/components/HomeComponents/NoteProfileSection'
 import FAQSection from '@/components/HomeComponents/FAQSection'
 import TestimonialSection from '@/components/HomeComponents/TestimonialSection'
@@ -18,7 +19,7 @@ export default function Page() {
       {/* Collections Section
       <section className="py-10">
         <div className="px-10 mx-auto">
-          <h2 className="text-4xl md:text-4xl uppercase text-center">
+          <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-center">
             Our Collections
           </h2>
         </div>
@@ -31,6 +32,8 @@ export default function Page() {
       <FeaturesSection />
 
       <CategoryBento />
+
+      <ShopByGender />
 
       <FAQSection />
 

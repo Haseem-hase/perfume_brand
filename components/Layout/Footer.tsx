@@ -1,12 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Bebas_Neue, Outfit } from "next/font/google";
-import { Creepster } from "next/font/google";
-
-const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
-const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const creepster = Creepster({ weight: "400", subsets: ["latin"] });
 
 const BG = "#8A9F6A"; // footer background
 const TEXT = "#FFFFFF"; // white text
@@ -14,7 +8,7 @@ const TEXT = "#FFFFFF"; // white text
 export default function Footer() {
   return (
     <footer
-      className={`px-10 py-12 rounded-t-4xl ${outfit.className}`}
+      className="px-10 py-12 rounded-t-4xl"
       style={{ backgroundColor: BG, color: TEXT }}
     >
       <div className="max-w-7xl mx-auto">
@@ -22,7 +16,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
           {/* Navigation */}
           <div>
-            <h3 className="text-sm font-semibold mb-4 opacity-80 uppercase">Navigation</h3>
+            <h3 className="text-sm font-bold mb-4 opacity-80 uppercase">Navigation</h3>
             <ul className="space-y-2 text-sm opacity-70">
               <li>
                 <Link href="/collections" className="hover:opacity-100 transition-opacity">
@@ -44,7 +38,7 @@ export default function Footer() {
 
           {/* Customer Support */}
           <div>
-            <h3 className="text-sm font-semibold mb-4 opacity-80 uppercase">Customer Support</h3>
+            <h3 className="text-sm font-bold mb-4 opacity-80 uppercase">Customer Support</h3>
             <ul className="space-y-2 text-sm opacity-70">
               <li>
                 <Link href="/delivery" className="hover:opacity-100 transition-opacity">
@@ -66,7 +60,7 @@ export default function Footer() {
 
           {/* Legal Information */}
           <div>
-            <h3 className="text-sm font-semibold mb-4 opacity-80 uppercase">Legal Information</h3>
+            <h3 className="text-sm font-bold mb-4 opacity-80 uppercase">Legal Information</h3>
             <ul className="space-y-2 text-sm opacity-70">
               <li>
                 <Link href="/public-offer" className="hover:opacity-100 transition-opacity">
@@ -88,7 +82,7 @@ export default function Footer() {
 
           {/* Social Media & Messengers */}
           <div>
-            <h3 className="text-sm font-semibold mb-4 opacity-80 uppercase">Social Media & Messengers</h3>
+            <h3 className="text-sm font-bold mb-4 opacity-80 uppercase">Social Media & Messengers</h3>
             <ul className="space-y-2 text-sm opacity-70">
               <li>
                 <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-100 transition-opacity">
@@ -110,7 +104,7 @@ export default function Footer() {
 
           {/* Brand Logo */}
           <div className="flex items-center justify-end">
-            <h2 className={`${creepster.className} text-7xl uppercase text-white tracking-wider`}>
+            <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-white">
               OLOUR
             </h2>
           </div>
@@ -118,7 +112,7 @@ export default function Footer() {
 
         {/* Bottom Copyright */}
         <div className="border-t border-white/20 pt-6">
-          <p className="text-sm opacity-70">All Rights Reserved</p>
+          <p className="text-sm opacity-70 font-bold">All Rights Reserved</p>
         </div>
       </div>
     </footer>

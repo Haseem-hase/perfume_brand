@@ -3,12 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ShoppingBag } from "lucide-react";
-import { Bebas_Neue, Outfit } from "next/font/google";
 import ProductTabs from "./ProductTabs";
 import RelatedProducts from "./RelatedProducts";
-
-const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
-const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 const MAROON = "#8A9F6A";
 const MAROON_DARK = "#8A9F6A";
@@ -104,7 +100,7 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
   ];
 
   return (
-    <div className={`min-h-screen bg-white ${outfit.className}`}>
+    <div className="min-h-screen bg-white">
       {/* Breadcrumb */}
       <div className="px-10 pt-6 text-xs" style={{ color: MAROON }}>
         Home/Cataloge/ForFace/
@@ -181,7 +177,7 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
 
             {/* Product Name */}
             <h1
-              className={`${bebas.className} mt-4 text-[44px] leading-none uppercase tracking-normal`}
+              className="mt-4 text-5xl font-bold tracking-tight md:text-7xl uppercase leading-none"
               style={{ color: MAROON_DARK }}
             >
               {product.name}
