@@ -17,7 +17,7 @@ export default function OurStoryCraftSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Left Editorial Text */}
         <div className="lg:col-span-6">
-          <h2 className="text-5xl font-bold tracking-tight md:text-5xl xl:text-7xl uppercase text-[#262522] leading-[1.02]">
+          <h2 className="text-5xl font-bold tracking-tight md:text-5xl xl:text-7xl uppercase text-[#8A9F6A] leading-[1.02]">
             Crafted With
             <br />
             Rare Essences

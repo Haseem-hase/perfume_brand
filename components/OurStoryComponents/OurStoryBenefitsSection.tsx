@@ -54,7 +54,7 @@ export default function OurStoryBenefitsSection() {
       <div className="mx-auto max-w-6xl">
         {/* Centered Header */}
         <div className="text-center">
-          <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-[#262522]">
+          <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-[#8A9F6A]">
             Benefits Of Olour
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#5C5752]">
