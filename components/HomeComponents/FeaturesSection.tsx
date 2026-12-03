@@ -25,7 +25,7 @@ export default function FeaturesSection() {
   ];
 
   return (
-    <section className="bg-[#8A9F6A] py-16 px-10">
+    <section className="bg-[#8A9F6A] py-10 md:py-16 px-10">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
           {features.map((feature, index) => {

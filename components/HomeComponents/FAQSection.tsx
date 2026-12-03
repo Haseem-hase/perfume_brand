@@ -57,7 +57,7 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="bg-[#8A9F6A] py-16 px-10">
+    <section className="bg-[#8A9F6A] py-10 md:py-16 px-10">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left Side - Content */}
