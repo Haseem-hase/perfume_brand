@@ -5,6 +5,7 @@ import PopularProducts from '@/components/HomeComponents/PopularProducts'
 import FeaturesSection from '@/components/HomeComponents/FeaturesSection'
 import CategoryBento from '@/components/HomeComponents/CategoryBento'
 import ShopByGender from '@/components/HomeComponents/ShopByGender'
+import SignatureFavoritesSection from '@/components/HomeComponents/SignatureFavoritesSection'
 import NoteProfileSection from '@/components/HomeComponents/NoteProfileSection'
 import BestSellersSection from '@/components/HomeComponents/BestSellersSection'
 import FAQSection from '@/components/HomeComponents/FAQSection'
@@ -31,6 +32,8 @@ export default function Page() {
       <CategoryBento />
 
       <ShopByGender />
+
+      <SignatureFavoritesSection />
 
       <FAQSection />
 
