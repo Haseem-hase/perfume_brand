@@ -1,6 +1,7 @@
 "use client";
 
 import MorphSlider, { type MorphSliderItem } from "@/components/ui/MorphSlider";
+import MarqueeBanner from "@/components/HomeComponents/MarqueeBanner";
 
 const HERO_ITEMS: MorphSliderItem[] = [
   { image: "/assets/Images/h1.webp" },
@@ -24,7 +25,13 @@ export default function HeroSection() {
             autoplayDelay={4}
             radius={24}
             showCaptions={false}
+            className="[&_.morph-slider-indicators]:bottom-11 md:[&_.morph-slider-indicators]:bottom-14"
           />
+        </div>
+
+        {/* Marquee Overlaid at Bottom Edge of Hero Image */}
+        <div className="absolute inset-x-0 bottom-0 z-10">
+          <MarqueeBanner />
         </div>
       </div>
     </section>

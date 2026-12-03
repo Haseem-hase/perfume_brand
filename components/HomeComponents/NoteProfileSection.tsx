@@ -55,7 +55,7 @@ export default function NoteProfileSection() {
           className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
           style={{ color: "#8A9F6A" }}
         >
-          Shop By Note Profile
+          SCENT FAMILIES
         </h2>
 
         <div className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-5 -mx-10 px-10 py-2 md:mx-0 md:px-0 md:py-0 md:overflow-visible md:grid md:grid-cols-6 md:gap-8">
