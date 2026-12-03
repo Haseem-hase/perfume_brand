@@ -15,9 +15,9 @@ export default function Page() {
     <>
       <HeroSection />
 
-      {/* <TrustStrip /> */}
-
       <NoteProfileSection />
+
+      <SignatureFavoritesSection />
 
       <BestSellersSection />
 
@@ -28,8 +28,6 @@ export default function Page() {
       <CategoryBento />
 
       <ShopByGender />
-
-      <SignatureFavoritesSection />
 
       <FAQSection />
 
