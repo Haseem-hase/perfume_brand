@@ -44,12 +44,12 @@ export default function ShopByGender() {
   };
 
   return (
-    <section className="px-10 pt-12 pb-24">
+    <section className="px-10">
       <div className="mx-auto">
-        <div className="mb-10 flex flex-col items-center gap-4 pb-2 text-center">
+        <div className="mb-6 md:mb-10 flex flex-col items-center gap-4 text-center">
           <div>
             <h2
-              className="mt-3 text-3xl font-bold tracking-tight md:text-5xl uppercase"
+              className="text-3xl font-bold tracking-tight md:text-5xl uppercase"
               style={{ color: "#8A9F6A" }}
             >
               Shop by Gender

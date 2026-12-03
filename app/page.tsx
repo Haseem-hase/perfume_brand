@@ -12,7 +12,7 @@ import GallerySection from '@/components/HomeComponents/GallerySection'
 
 export default function Page() {
   return (
-    <>
+    <div className="flex flex-col gap-10 md:gap-16 pb-10 md:pb-16">
       <HeroSection />
 
       <NoteProfileSection />
@@ -34,6 +34,6 @@ export default function Page() {
       <TestimonialSection />
 
       <GallerySection />
-    </>
+    </div>
   )
 }
