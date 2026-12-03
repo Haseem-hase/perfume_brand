@@ -1,6 +1,4 @@
 import HeroSection from '@/components/HomeComponents/HeroSection'
-import TrustStrip from '@/components/HomeComponents/TrustStrip'
-import PerfumeCarousel from '@/components/PerfumeCarousel/PerfumeCarousel'
 import PopularProducts from '@/components/HomeComponents/PopularProducts'
 import FeaturesSection from '@/components/HomeComponents/FeaturesSection'
 import CategoryBento from '@/components/HomeComponents/CategoryBento'
@@ -22,8 +20,6 @@ export default function Page() {
       <NoteProfileSection />
 
       <BestSellersSection />
-
-      <PerfumeCarousel />
 
       <PopularProducts />
 
