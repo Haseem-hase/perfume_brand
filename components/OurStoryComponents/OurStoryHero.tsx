@@ -28,7 +28,7 @@ export default function OurStoryHero() {
 
         {/* Centered Editorial Heading & Copy */}
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
-          <h1 className="text-3xl font-bold tracking-tight md:text-5xl uppercase text-[#262522]">
+          <h1 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-[#262522]">
             About Us
           </h1>
           <p className="mx-auto mt-4 sm:mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-[#5C5752]">
