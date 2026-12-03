@@ -102,13 +102,13 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
   return (
     <div className="min-h-screen bg-white">
       {/* Breadcrumb */}
-      <div className="px-10 pt-6 text-xs" style={{ color: MAROON }}>
+      <div className="px-4 sm:px-6 md:px-10 pt-6 text-xs" style={{ color: MAROON }}>
         Home/Cataloge/ForFace/
         <span className="font-semibold">{breadcrumbLabel}</span>
       </div>
 
       {/* Main Product Section */}
-      <div className="px-10 pt-5 pb-8">
+      <div className="px-4 sm:px-6 md:px-10 pt-5 pb-8">
         <div className="relative flex flex-col lg:flex-row lg:h-[600px]">
           {/* Left Side - Image */}
           <div className="relative w-full aspect-square lg:aspect-auto lg:w-[52.5%] lg:h-full lg:rounded-l-2xl lg:rounded-r-none rounded-2xl overflow-hidden">

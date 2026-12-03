@@ -18,7 +18,7 @@ type RelatedProductsProps = {
 
 export default function RelatedProducts({ products }: RelatedProductsProps) {
   return (
-    <div className="bg-white px-10 py-12">
+    <div className="bg-white px-4 sm:px-6 md:px-10 py-12">
       {/* Section Title */}
       <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase mb-8" style={{ color: "#8A9F6A" }}>
         You may also like
