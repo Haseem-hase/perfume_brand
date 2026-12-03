@@ -75,11 +75,11 @@ export default function PopularProducts() {
           Popular Products
         </h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-10 px-10 pb-2 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6">
           {products.map((product) => (
             <div
               key={product.id}
-              className="group cursor-pointer"
+              className="group w-[75%] sm:w-[46%] shrink-0 snap-start md:w-auto cursor-pointer"
             >
               {/* Product Image */}
               <div className="relative aspect-square mb-4 overflow-hidden rounded-2xl bg-gray-100">
@@ -87,6 +87,7 @@ export default function PopularProducts() {
                   src={product.image}
                   alt={product.name}
                   fill
+                  sizes="(max-width: 640px) 75vw, (max-width: 1024px) 46vw, 25vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>

@@ -1,10 +1,9 @@
 import HeroSection from '@/components/HomeComponents/HeroSection'
-import TrustStrip from '@/components/HomeComponents/TrustStrip'
-import PerfumeCarousel from '@/components/PerfumeCarousel/PerfumeCarousel'
 import PopularProducts from '@/components/HomeComponents/PopularProducts'
 import FeaturesSection from '@/components/HomeComponents/FeaturesSection'
 import CategoryBento from '@/components/HomeComponents/CategoryBento'
 import ShopByGender from '@/components/HomeComponents/ShopByGender'
+import SignatureFavoritesSection from '@/components/HomeComponents/SignatureFavoritesSection'
 import NoteProfileSection from '@/components/HomeComponents/NoteProfileSection'
 import BestSellersSection from '@/components/HomeComponents/BestSellersSection'
 import FAQSection from '@/components/HomeComponents/FAQSection'
@@ -16,13 +15,11 @@ export default function Page() {
     <>
       <HeroSection />
 
-      {/* <TrustStrip /> */}
-
       <NoteProfileSection />
 
-      <BestSellersSection />
+      <SignatureFavoritesSection />
 
-      <PerfumeCarousel />
+      <BestSellersSection />
 
       <PopularProducts />
 

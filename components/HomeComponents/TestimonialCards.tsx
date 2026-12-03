@@ -104,7 +104,7 @@ export function TestimonialCards({ className }: { className?: string }) {
           style={{ rotate: rotations[idx % rotations.length] }}
           whileHover={{ scale: 1.1, rotate: 0, zIndex: 100 }}
           whileTap={{ scale: 1.1, rotate: 0, zIndex: 100 }}
-          className="relative w-72 shrink-0 overflow-hidden rounded-xl border border-neutral-100 bg-white p-1 dark:border-neutral-700 dark:bg-neutral-800 -mr-4"
+          className="relative w-72 shrink-0 overflow-hidden rounded-xl border border-neutral-100 bg-white p-1 -mr-4"
         >
           <img
             src={t.avatar}
@@ -127,14 +127,14 @@ export function TestimonialCards({ className }: { className?: string }) {
                 />
               ))}
             </div>
-            <p className="text-sm text-neutral-700 dark:text-neutral-300">
-              "{t.quote}"
+            <p className="text-sm text-neutral-700">
+              &ldquo;{t.quote}&rdquo;
             </p>
             <div className="mt-4">
-              <p className="text-sm font-bold text-neutral-800 dark:text-neutral-100">
+              <p className="text-sm font-bold text-neutral-800">
                 {t.name}
               </p>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs text-neutral-500">
                 {t.role}
               </p>
             </div>

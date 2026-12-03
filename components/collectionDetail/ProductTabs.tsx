@@ -42,15 +42,16 @@ export default function ProductTabs({
 
   return (
     <div className="bg-white">
-      {/* Tabs Header - Centered */}
-      <div>
-        <div className="flex justify-center gap-8 overflow-x-auto">
+      {/* Tabs Header - Centered & Responsive */}
+      <div className="px-4 sm:px-6 md:px-10">
+        <div className="flex flex-wrap sm:flex-nowrap justify-center gap-x-5 gap-y-2 sm:gap-8">
           {tabs.map((tab) => (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`relative py-2 text-sm font-semibold uppercase whitespace-nowrap transition-colors ${
-                activeTab === tab.id ? "text-[#8A9F6A]" : "text-gray-400"
+              className={`relative shrink-0 py-2 text-xs sm:text-sm font-semibold uppercase whitespace-nowrap transition-colors cursor-pointer ${
+                activeTab === tab.id ? "text-[#8A9F6A]" : "text-gray-400 hover:text-gray-600"
               }`}
             >
               {tab.label}
@@ -66,15 +67,16 @@ export default function ProductTabs({
       </div>
 
       {/* Content Section */}
-      <div className="px-10 pb-8 mt-6">
-        <div className="relative flex flex-col lg:flex-row lg:h-[600px] gap-8">
+      <div className="px-4 sm:px-6 md:px-10 pb-8 mt-6">
+        <div className="relative flex flex-col lg:flex-row lg:h-[600px] gap-6 lg:gap-8">
           {/* Left Side - Product Image */}
-          <div className="relative w-full lg:w-[52.5%] h-[600px] flex items-center justify-center">
-            <div className="relative w-full h-full">
+          <div className="relative w-full lg:w-[52.5%] h-72 sm:h-96 lg:h-[600px] flex items-center justify-center">
+            <div className="relative w-full h-full overflow-hidden rounded-xl lg:rounded-none">
               <Image
                 src={productImage}
                 alt={productName}
                 fill
+                sizes="(max-width: 1024px) 100vw, 52vw"
                 className="object-cover"
               />
             </div>
@@ -108,7 +110,7 @@ export default function ProductTabs({
             {/* What's Special Section */}
             <div className="mb-8 pt-6 border-t border-gray-200">
               <h3 className="text-xs font-bold uppercase mb-3 text-[#8A9F6A]">
-                WHAT'S SPECIAL:
+                WHAT&apos;S SPECIAL:
               </h3>
               <p className="text-sm leading-relaxed text-gray-700">
                 {activeContent.whatsSpecial}
