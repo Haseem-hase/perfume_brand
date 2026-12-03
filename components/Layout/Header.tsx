@@ -11,9 +11,9 @@ export default function Header() {
   const navigationItems = [
     { name: "Home", href: "/" },
     { name: "Collection", href: "/collections" },
-    { name: "Best Sellers", href: "/ipad" },
-    { name: "Our Story", href: "/iphone" },
-    { name: "Find Your Scent", href: "/watch" },
+    { name: "Best Sellers", href: "/best-sellers" },
+    { name: "Our Story", href: "/our-story" },
+    { name: "Find Your Scent", href: "/find-your-scent" },
     { name: "Contact", href: "/contact-us" },
   ];
 
