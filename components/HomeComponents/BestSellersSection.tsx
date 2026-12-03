@@ -38,15 +38,15 @@ export default function BestSellersSection() {
           Best Sellers
         </h2>
 
-        {/* 6-Column Best Sellers Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+        {/* 6-Column Best Sellers Grid (Horizontally Scrollable on Mobile) */}
+        <div className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-10 px-10 pb-2 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 lg:grid-cols-6 md:gap-5">
           {bestSellers.map((product) => {
             const isLiked = wishlisted.includes(product.id);
             return (
               <Link
                 key={product.id}
                 href={`/collections/${product.id}`}
-                className="group block cursor-pointer"
+                className="group block w-[60%] sm:w-[38%] shrink-0 snap-start md:w-auto cursor-pointer"
               >
                 {/* Product Image Container */}
                 <div className="relative aspect-square overflow-hidden rounded-lg bg-[#FAF3EE] mb-3">
@@ -54,7 +54,7 @@ export default function BestSellersSection() {
                     src={product.images[0]}
                     alt={product.name}
                     fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                    sizes="(max-width: 640px) 60vw, (max-width: 1024px) 38vw, 16vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 
