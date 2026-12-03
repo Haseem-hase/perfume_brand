@@ -71,11 +71,11 @@ function SmallCardItem({ card }: { card: SmallCard }) {
 
 export default function CategoryBento() {
   return (
-    <section className="px-10">
+    <section className="px-4 sm:px-6 md:px-10">
       <h2 className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center" style={{ color: "#8A9F6A" }}>
         Shop By Category
       </h2>
-      <div className="mx-auto grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="mx-auto grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {smallCards.map((card) => (
           <SmallCardItem key={card.title} card={card} />
         ))}

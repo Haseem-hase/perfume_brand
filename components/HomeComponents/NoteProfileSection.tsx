@@ -49,8 +49,36 @@ export default function NoteProfileSection() {
   ];
 
   return (
-    <section className="px-10">
-      <div className="mx-auto">
+    <section className="relative overflow-x-clip px-10">
+      {/* Left Floral Element Between Hero and NoteProfile */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-8 sm:-top-10 md:-top-14 left-0 z-0 w-28 sm:w-40 md:w-52 lg:w-60 opacity-20 sm:opacity-25 md:opacity-30"
+      >
+        <Image
+          src="/assets/elements/element1.webp"
+          alt=""
+          width={941}
+          height={1672}
+          className="h-auto w-full object-contain mix-blend-multiply"
+        />
+      </div>
+
+      {/* Right Floral Element Between Hero and NoteProfile */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-8 sm:-top-10 md:-top-14 right-0 z-0 w-28 sm:w-40 md:w-52 lg:w-60 -scale-x-100 opacity-20 sm:opacity-25 md:opacity-30"
+      >
+        <Image
+          src="/assets/elements/element1.webp"
+          alt=""
+          width={941}
+          height={1672}
+          className="h-auto w-full object-contain mix-blend-multiply"
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto">
         <h2
           className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
           style={{ color: "#8A9F6A" }}
