@@ -9,6 +9,12 @@ import RelatedProducts from "./RelatedProducts";
 const MAROON = "#8A9F6A";
 const MAROON_DARK = "#8A9F6A";
 
+type ProductVariant = {
+  size: string;
+  price: number;
+  originalPrice: number;
+};
+
 type ProductDetailProps = {
   product: {
     name: string;
@@ -21,14 +27,29 @@ type ProductDetailProps = {
     reviews: number;
     images: string[];
     sizes: string[];
+    variants?: ProductVariant[];
     longDescription: string;
   };
 };
 
 export default function ProductDetailPage({ product }: ProductDetailProps) {
+  const sizeOptions: ProductVariant[] = product.variants?.length
+    ? product.variants
+    : product.sizes.map((size) => ({
+        size,
+        price: product.price,
+        originalPrice: product.originalPrice,
+      }));
+
   const [selectedImage, setSelectedImage] = useState(0);
-  const [selectedSize, setSelectedSize] = useState(product.sizes[0]);
+  const [selectedSize, setSelectedSize] = useState(sizeOptions[0]?.size ?? "");
   const [quantity, setQuantity] = useState(1);
+
+  const activeVariant =
+    sizeOptions.find((variant) => variant.size === selectedSize) ?? sizeOptions[0];
+  const displayPrice = activeVariant?.price ?? product.price;
+  const displayOriginalPrice =
+    activeVariant?.originalPrice ?? product.originalPrice;
 
   const galleryImages = product.images.slice(0, 2);
 
@@ -230,10 +251,10 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
                 className="text-xl font-bold"
                 style={{ color: MAROON_DARK }}
               >
-                ${product.price}
+                ${displayPrice}
               </span>
               <span className="text-sm font-semibold text-gray-500 line-through">
-                ${product.originalPrice}
+                ${displayOriginalPrice}
               </span>
             </div>
 
@@ -248,7 +269,7 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
                 Select Size
               </h3>
               <div className="flex gap-3">
-                {product.sizes.map((size) => {
+                {sizeOptions.map(({ size }) => {
                   const active = selectedSize === size;
                   return (
                     <button
