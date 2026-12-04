@@ -12,22 +12,22 @@ type GenderCard = {
 
 const genderCards: GenderCard[] = [
   {
-    eyebrow: "Feminine Edit",
-    title: "For Her",
-    copy: "Luminous florals, warm musks, and velvet skin accords crafted to linger.",
-    img: "/assets/Images/floral1.webp",
-  },
-  {
     eyebrow: "Masculine Edit",
     title: "For Him",
     copy: "Smoked woods, crisp aromatics, and resinous depths with quiet presence.",
-    img: "/assets/Images/fresh.webp",
+    img: "/assets/shopByGender/him.webp",
+  },
+  {
+    eyebrow: "Feminine Edit",
+    title: "For Her",
+    copy: "Luminous florals, warm musks, and velvet skin accords crafted to linger.",
+    img: "/assets/shopByGender/her.webp",
   },
   {
     eyebrow: "Genderless Edit",
     title: "Unisex",
     copy: "Balanced compositions designed to adapt to the warmth of every wearer.",
-    img: "/assets/Images/perfumehand.webp",
+    img: "/assets/shopByGender/both.webp",
   },
 ];
 
@@ -79,13 +79,13 @@ export default function ShopByGender() {
                 {/* <p className="text-[10px] uppercase tracking-[0.25em] text-white/70">
                   {g.eyebrow}
                 </p> */}
-                <h3 className="mt-2 text-3xl font-bold tracking-tight uppercase text-white">
+                <h3 className="mt-2 text-5xl font-bold tracking-tight uppercase text-white">
                   {g.title}
                 </h3>
-                <p className="mt-2 max-w-[26ch] text-sm leading-relaxed text-white/75">
+                {/* <p className="mt-2 max-w-[26ch] text-sm leading-relaxed text-white/75">
                   {g.copy}
-                </p>
-                <span className="mt-5 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white">
+                </p> */}
+                {/* <span className="mt-5 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white">
                   Discover
                   <svg
                     viewBox="0 0 16 16"
@@ -97,7 +97,7 @@ export default function ShopByGender() {
                   >
                     <path d="M2 8h12M10 4l4 4-4 4" />
                   </svg>
-                </span>
+                </span> */}
               </div>
             </button>
           ))}

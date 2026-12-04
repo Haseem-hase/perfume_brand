@@ -19,7 +19,7 @@ export default function NoteProfileSection() {
     {
       id: 2,
       name: "Floral",
-      image: "/assets/scentFamilies/floral.webp",
+      image: "/assets/scentFamilies/floral1.webp",
       href: "/notes/floral",
     },
     {
