@@ -16,7 +16,7 @@ export const productsData: Product[] = [
   {
     id: 1,
     name: "OUD NOIR",
-    category: "LUXURIOUS",
+    category: "WOODY",
     description: "Rich and mysterious oriental fragrance",
     price: 129,
     originalPrice: 159,
@@ -52,7 +52,7 @@ export const productsData: Product[] = [
   {
     id: 3,
     name: "VERT ÉMERAUDE",
-    category: "HERBAL",
+    category: "FRESH",
     description: "Green and herbal with citrus twist",
     price: 109,
     originalPrice: 139,
@@ -88,7 +88,7 @@ export const productsData: Product[] = [
   {
     id: 5,
     name: "AMBRE SOLEIL",
-    category: "WARM",
+    category: "GOURMAND",
     description: "Warm amber with vanilla notes",
     price: 115,
     originalPrice: 145,
@@ -106,7 +106,7 @@ export const productsData: Product[] = [
   {
     id: 6,
     name: "VIOLET NUIT",
-    category: "POWDERY",
+    category: "FLORAL",
     description: "Deep violet with powdery finish",
     price: 125,
     originalPrice: 155,
@@ -124,7 +124,7 @@ export const productsData: Product[] = [
   {
     id: 7,
     name: "BLANC MUSC",
-    category: "CLEAN",
+    category: "FRESH",
     description: "Clean musk with cotton notes",
     price: 99,
     originalPrice: 129,
@@ -142,7 +142,7 @@ export const productsData: Product[] = [
   {
     id: 8,
     name: "CUIR INTENSE",
-    category: "LEATHER",
+    category: "SPICY",
     description: "Leather accord with spicy undertones",
     price: 149,
     originalPrice: 179,
@@ -160,7 +160,7 @@ export const productsData: Product[] = [
   {
     id: 9,
     name: "CITRUS FRESH",
-    category: "CITRUS",
+    category: "FRUITY",
     description: "Bright citrus with Mediterranean herbs",
     price: 105,
     originalPrice: 135,
@@ -178,7 +178,7 @@ export const productsData: Product[] = [
   {
     id: 10,
     name: "VELVET DREAM",
-    category: "ORIENTAL",
+    category: "WOODY",
     description: "Sensual oriental with creamy sandalwood",
     price: 135,
     originalPrice: 165,

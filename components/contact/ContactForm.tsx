@@ -2,6 +2,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const ACCENT = "#8A9F6A";
 
@@ -15,10 +16,60 @@ const SERVICES = [
 ];
 
 const SOCIALS = [
-  { label: "GitHub", href: "https://github.com/", icon: "GH" },
-  { label: "LinkedIn", href: "https://linkedin.com/", icon: "in" },
-  { label: "Instagram", href: "https://instagram.com/", icon: "IG" },
-  { label: "X", href: "https://x.com/", icon: "X" },
+  {
+    label: "Instagram",
+    href: "https://instagram.com/",
+    icon: (
+      <svg
+        className="h-5 w-5 sm:h-[22px] sm:w-[22px] fill-current"
+        viewBox="0 0 24 24"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        aria-hidden="true"
+      >
+        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm9.5 2.25a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
+      </svg>
+    ),
+  },
+  {
+    label: "Pinterest",
+    href: "https://pinterest.com/",
+    icon: (
+      <svg
+        className="h-5 w-5 sm:h-[22px] sm:w-[22px] fill-current"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.39.806-2.428 1.81-2.428.852 0 1.264.64 1.264 1.408 0 .858-.546 2.14-.828 3.33-.236.995.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.176-4.068-2.845 0-4.516 2.135-4.516 4.34 0 .859.331 1.781.745 2.281a.3.3 0 0 1 .069.288l-.278 1.133c-.044.183-.145.223-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.525-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2Z" />
+      </svg>
+    ),
+  },
+  {
+    label: "TikTok",
+    href: "https://tiktok.com/",
+    icon: (
+      <svg
+        className="h-5 w-5 sm:h-[22px] sm:w-[22px] fill-current"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52V6.8a4.83 4.83 0 0 1-1-.11Z" />
+      </svg>
+    ),
+  },
+  {
+    label: "X",
+    href: "https://x.com/",
+    icon: (
+      <svg
+        className="h-4 w-4 sm:h-[19px] sm:w-[19px] fill-current"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z" />
+      </svg>
+    ),
+  },
 ];
 
 type FormState = {
@@ -86,18 +137,23 @@ export default function Contact() {
           {/* top row */}
           <div className="flex flex-col gap-6 sm:gap-8 sm:flex-row sm:items-start sm:justify-between">
             <div className="max-w-xs">
-              <div className="flex h-12 w-12 sm:h-[60px] sm:w-[60px] items-center justify-center overflow-hidden rounded-full bg-white text-base sm:text-lg font-semibold text-[#0b0f14]">
-                {/* swap for <Image src="/me.jpg" ... /> */}
-                HK
+              <div className="flex h-12 w-12 sm:h-[60px] sm:w-[60px] items-center justify-center overflow-hidden">
+                <Image
+                  src="/assets/logo/logo.png"
+                  alt="Olour Logo"
+                  width={1254}
+                  height={1254}
+                  className="h-full w-full object-contain"
+                />
               </div>
               <p className="mt-4 sm:mt-5 text-lg sm:text-xl leading-snug text-[#0b0f14]">
-                Haseem -
+                Olour Perfume -
                 <span className="block text-[#4b5563]">
-                  Full Stack Developer,
+                  Boutique Fragrance House,
                   <br />
-                  can guide your project&apos;s
+                  14 Rue Saint-Honoré,
                   <br />
-                  initial steps.
+                  Paris, France
                 </span>
               </p>
             </div>
@@ -133,7 +189,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={s.label}
-                  className="flex h-12 w-12 sm:h-[58px] sm:w-[58px] items-center justify-center rounded-full bg-[#0b0f14] text-sm sm:text-base font-bold text-white transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0f14]"
+                  className="flex h-12 w-12 sm:h-[58px] sm:w-[58px] items-center justify-center rounded-full bg-[#0b0f14] text-white shadow-sm ring-1 ring-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#161e27] hover:text-[#8A9F6A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0f14]"
                 >
                   {s.icon}
                 </a>
