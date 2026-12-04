@@ -11,24 +11,26 @@ const sorts = {
   high: "Price: high to low",
 } as const;
 
+const CATEGORY_FILTERS = [
+  "All",
+  "FLORAL",
+  "FRESH",
+  "FRUITY",
+  "GOURMAND",
+  "SPICY",
+  "WOODY",
+] as const;
+
 export default function ProductGrid() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [sort, setSort] = useState<keyof typeof sorts>("featured");
 
-  // Dynamically derive filter pills from your productsData (falls back to ["All"] if none exist yet)
-  const categories = useMemo(() => {
-    const unique = new Set<string>();
-    productsData.forEach((p: any) => {
-      const cat = p.family || p.category;
-      if (cat) unique.add(cat);
-    });
-    return ["All", ...Array.from(unique)];
-  }, []);
+  const categories = CATEGORY_FILTERS;
 
   const filteredProducts = useMemo(() => {
     const filtered = productsData.filter((p: any) => {
       if (selectedCategory === "All") return true;
-      return (p.family || p.category) === selectedCategory;
+      return (p.family || p.category)?.toUpperCase() === selectedCategory;
     });
 
     if (sort === "low") return [...filtered].sort((a, b) => a.price - b.price);
@@ -80,14 +82,14 @@ export default function ProductGrid() {
 
       {/* Filter & Sort Bar */}
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-col gap-4 border-y border-neutral-200 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-y border-neutral-200 py-4 sm:flex-row sm:items-center sm:justify-center">
           {/* Category Pills */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-nowrap overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:flex-wrap sm:justify-center gap-2">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.15em] transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.15em] transition-colors ${
                   selectedCategory === cat
                     ? "border-[#ffffff] bg-[#8A9F6A] text-white"
                     : "border-neutral-200 text-neutral-500 hover:border-neutral-900 hover:text-neutral-900"
