@@ -12,3 +12,15 @@ export const GET_ALL_CATEGORIES = `
     isActive
   }
 `
+
+export const GET_CATEGORY_NOTE_PROFILES = `
+  *[
+    _type == "category" &&
+    isActive == true
+  ] | order(displayOrder asc) {
+    _id,
+    name,
+    image,
+    displayOrder
+  }
+`

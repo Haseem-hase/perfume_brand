@@ -13,3 +13,10 @@ export interface Category {
   displayOrder: number
   isActive: boolean
 }
+
+export interface CategoryNoteProfile {
+  _id: string
+  name: string
+  image: SanityImageObject
+  displayOrder: number
+}
