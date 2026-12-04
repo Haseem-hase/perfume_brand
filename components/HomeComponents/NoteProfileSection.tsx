@@ -13,37 +13,37 @@ export default function NoteProfileSection() {
     {
       id: 1,
       name: "Gourmand",
-      image: "/assets/Images/gourmand1.webp",
+      image: "/assets/scentFamilies/gourmand.webp",
       href: "/notes/gourmand",
     },
     {
       id: 2,
       name: "Floral",
-      image: "/assets/Images/floral1.webp",
+      image: "/assets/scentFamilies/floral1.webp",
       href: "/notes/floral",
     },
     {
       id: 3,
       name: "Fruity",
-      image: "/assets/Images/fruity.webp",
+      image: "/assets/scentFamilies/fruity.webp",
       href: "/notes/fruity",
     },
     {
       id: 4,
       name: "Fresh",
-      image: "/assets/Images/fresh.webp",
+      image: "/assets/scentFamilies/fresh.webp",
       href: "/notes/fresh",
     },
     {
       id: 5,
       name: "Woody",
-      image: "/assets/Images/woody.webp",
+      image: "/assets/scentFamilies/woody.webp",
       href: "/notes/woody",
     },
     {
       id: 6,
       name: "Spicy",
-      image: "/assets/Images/spicy.webp",
+      image: "/assets/scentFamilies/spicy.webp",
       href: "/notes/spicy",
     },
   ];
