@@ -5,11 +5,15 @@ import { useState } from "react";
 
 const GREEN = "#8A9F6A";
 
-type TabContent = {
+export type TabSection = {
+  heading: string;
+  content: string;
+};
+
+export type TabContent = {
   title: string;
-  ingredients: string;
-  whatItIs: string;
-  whatsSpecial: string;
+  subtitle: string;
+  sections: TabSection[];
   additionalInfo: string;
 };
 
@@ -92,30 +96,22 @@ export default function ProductTabs({
               {activeContent.title}
             </h2>
 
-            {/* Ingredients Line */}
+            {/* Subtitle Line */}
             <p className="text-sm font-semibold uppercase mb-8" style={{ color: GREEN }}>
-              {activeContent.ingredients}
+              {activeContent.subtitle}
             </p>
 
-            {/* What It Is Section */}
-            <div className="mb-8 pt-6 border-t border-gray-200">
-              <h3 className="text-xs font-bold uppercase mb-3 text-[#8A9F6A]">
-                WHAT IT IS:
-              </h3>
-              <p className="text-sm leading-relaxed text-gray-700">
-                {activeContent.whatItIs}
-              </p>
-            </div>
-
-            {/* What's Special Section */}
-            <div className="mb-8 pt-6 border-t border-gray-200">
-              <h3 className="text-xs font-bold uppercase mb-3 text-[#8A9F6A]">
-                WHAT&apos;S SPECIAL:
-              </h3>
-              <p className="text-sm leading-relaxed text-gray-700">
-                {activeContent.whatsSpecial}
-              </p>
-            </div>
+            {/* Tab Sections */}
+            {activeContent.sections.map((section) => (
+              <div key={section.heading} className="mb-8 pt-6 border-t border-gray-200">
+                <h3 className="text-xs font-bold uppercase mb-3 text-[#8A9F6A]">
+                  {section.heading}
+                </h3>
+                <p className="text-sm leading-relaxed text-gray-700">
+                  {section.content}
+                </p>
+              </div>
+            ))}
 
             {/* Additional Info */}
             <div className="pt-6 border-t border-gray-200">
