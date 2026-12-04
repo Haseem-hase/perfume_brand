@@ -51,11 +51,12 @@ export default function Header() {
               aria-label="Homepage"
             >
               <Image
-                src="/assets/logo/greenLogo.png"
-                alt="Logo"
-                width={30}
-                height={30}
-                className="object-contain"
+                src="/assets/logo/textLogo.webp"
+                alt="Olour Logo"
+                width={2172}
+                height={724}
+                priority
+                className="h-6 sm:h-7 w-auto object-contain"
               />
             </Link>
 
