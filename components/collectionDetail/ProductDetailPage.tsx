@@ -30,6 +30,8 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
   const [selectedSize, setSelectedSize] = useState(product.sizes[0]);
   const [quantity, setQuantity] = useState(1);
 
+  const galleryImages = product.images.slice(0, 2);
+
   const handleQuantityChange = (action: "increment" | "decrement") => {
     if (action === "increment") setQuantity((prev) => prev + 1);
     else if (quantity > 1) setQuantity((prev) => prev - 1);
@@ -113,7 +115,7 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
           {/* Left Side - Image */}
           <div className="relative w-full aspect-square lg:aspect-auto lg:w-[52.5%] lg:h-full lg:rounded-l-2xl lg:rounded-r-none rounded-2xl overflow-hidden">
             <Image
-              src={product.images[selectedImage]}
+              src={galleryImages[selectedImage] ?? galleryImages[0]}
               alt={product.name}
               fill
               priority
@@ -122,7 +124,7 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
 
             {/* Thumbnails overlay */}
             <div className="absolute top-5 left-5 flex flex-col gap-2 z-10">
-              {product.images.map((image, index) => (
+              {galleryImages.map((image, index) => (
                 <button
                   key={index}
                   type="button"
