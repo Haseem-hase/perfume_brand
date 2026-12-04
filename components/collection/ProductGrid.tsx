@@ -50,7 +50,7 @@ export default function ProductGrid() {
       </div>
 
       {/* Filter & Sort Bar */}
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col gap-4 border-y border-neutral-200 py-4 sm:flex-row sm:items-center sm:justify-between">
           {/* Category Pills */}
           <div className="flex flex-wrap gap-2">
@@ -87,8 +87,8 @@ export default function ProductGrid() {
           </div> */}
         </div>
 
-        {/* 4-Column Editorial Product Grid */}
-        <div className="grid grid-cols-1 gap-x-8 gap-y-14 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 4-Column Editorial Product Grid (2 columns on mobile) */}
+        <div className="grid grid-cols-2 gap-x-3.5 gap-y-6 py-8 sm:gap-x-8 sm:gap-y-14 sm:py-14 lg:grid-cols-4">
           {filteredProducts.map((product: any, index: number) => (
             <ProductCard
               key={product.id}
