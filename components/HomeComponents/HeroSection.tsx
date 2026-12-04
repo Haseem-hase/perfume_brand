@@ -4,8 +4,8 @@ import MorphSlider, { type MorphSliderItem } from "@/components/ui/MorphSlider";
 import MarqueeBanner from "@/components/HomeComponents/MarqueeBanner";
 
 const HERO_ITEMS: MorphSliderItem[] = [
-  { image: "/assets/Images/Banner.webp" },
-  { image: "/assets/Images/banner2.webp" },
+  { image: "/assets/bannerImages/Banner.webp" },
+  { image: "/assets/bannerImages/banner2.webp" },
   { image: "/assets/Images/h3.webp" },
 ];
 
