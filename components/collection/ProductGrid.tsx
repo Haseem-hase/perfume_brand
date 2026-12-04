@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import ProductCard from "./ProductCard";
 import { productsData } from "@/lib/productsData";
 
@@ -36,9 +37,37 @@ export default function ProductGrid() {
   }, [selectedCategory, sort]);
 
   return (
-    <section className="min-h-screen text-neutral-900">
+    <section className="relative overflow-x-clip min-h-screen text-neutral-900">
+      {/* Left Floral Element Aligned with Collection Title */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 z-0 w-28 sm:w-40 md:w-52 lg:w-60 opacity-20 sm:opacity-25 md:opacity-30"
+      >
+        <Image
+          src="/assets/elements/element1.webp"
+          alt=""
+          width={941}
+          height={1672}
+          className="h-auto w-full object-contain mix-blend-multiply"
+        />
+      </div>
+
+      {/* Right Floral Element Aligned with Collection Title */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 z-0 w-28 sm:w-40 md:w-52 lg:w-60 -scale-x-100 opacity-20 sm:opacity-25 md:opacity-30"
+      >
+        <Image
+          src="/assets/elements/element1.webp"
+          alt=""
+          width={941}
+          height={1672}
+          className="h-auto w-full object-contain mix-blend-multiply"
+        />
+      </div>
+
       {/* Editorial Hero Header */}
-      <div className="mx-auto max-w-7xl px-6 pb-12 pt-16 text-center">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pb-12 pt-16 text-center">
         <h1
           className="mt-4 text-3xl font-bold tracking-tight md:text-5xl uppercase text-[#8A9F6A]"
         >
@@ -50,7 +79,7 @@ export default function ProductGrid() {
       </div>
 
       {/* Filter & Sort Bar */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col gap-4 border-y border-neutral-200 py-4 sm:flex-row sm:items-center sm:justify-between">
           {/* Category Pills */}
           <div className="flex flex-wrap gap-2">
