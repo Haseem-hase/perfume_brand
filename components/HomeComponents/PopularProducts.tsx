@@ -38,34 +38,6 @@ export default function PopularProducts() {
       price: "$139.00",
       image: "/assets/Images/perfume1.webp",
     },
-    {
-      id: 5,
-      name: "Ambre Soleil",
-      description: "Warm amber with vanilla notes",
-      price: "$115.00",
-      image: "/assets/Images/front-view-cologne-bottle-rotten-tree-branch-beige-wooden-background.jpg",
-    },
-    {
-      id: 6,
-      name: "Violet Nuit",
-      description: "Deep violet with powdery finish",
-      price: "$125.00",
-      image: "/assets/Images/perfume1.webp",
-    },
-    {
-      id: 7,
-      name: "Blanc Musc",
-      description: "Clean musk with cotton notes",
-      price: "$99.00",
-      image: "/assets/Images/front-view-cologne-bottle-rotten-tree-branch-beige-wooden-background.jpg",
-    },
-    {
-      id: 8,
-      name: "Cuir Intense",
-      description: "Leather accord with spicy undertones",
-      price: "$149.00",
-      image: "/assets/Images/perfume1.webp",
-    },
   ];
 
   return (
