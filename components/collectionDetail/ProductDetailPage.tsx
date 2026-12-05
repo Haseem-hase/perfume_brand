@@ -1,203 +1,149 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 import { ShoppingBag } from "lucide-react";
 import ProductTabs from "./ProductTabs";
 import RelatedProducts from "./RelatedProducts";
+import {
+  buildSanityImageUrl,
+  deduplicateSanityImages,
+} from "@/lib/sanity/imageHelpers";
+import type { PerfumeDetails } from "@/types/perfume.types";
 
 const MAROON = "#8A9F6A";
 const MAROON_DARK = "#8A9F6A";
 
-type ProductVariant = {
-  size: string;
-  price: number;
-  originalPrice: number;
-};
-
 type ProductDetailProps = {
-  product: {
-    name: string;
-    breadcrumbLabel?: string; // e.g. "VirgaMist" (defaults to name without spaces)
-    category: string;
-    description: string;
-    price: number;
-    originalPrice: number;
-    rating: number;
-    reviews: number;
-    images: string[];
-    sizes: string[];
-    variants?: ProductVariant[];
-    longDescription: string;
-  };
+  perfume: PerfumeDetails;
 };
 
-export default function ProductDetailPage({ product }: ProductDetailProps) {
-  const sizeOptions: ProductVariant[] = product.variants?.length
-    ? product.variants
-    : product.sizes.map((size) => ({
-        size,
-        price: product.price,
-        originalPrice: product.originalPrice,
-      }));
+export default function ProductDetailPage({ perfume }: ProductDetailProps) {
+  const galleryImages = useMemo(
+    () => deduplicateSanityImages(perfume.images),
+    [perfume.images]
+  );
 
   const [selectedImage, setSelectedImage] = useState(0);
-  const [selectedSize, setSelectedSize] = useState(sizeOptions[0]?.size ?? "");
+  const [selectedVariantKey, setSelectedVariantKey] = useState<string | null>(
+    perfume.variants[0]?._key ?? null
+  );
   const [quantity, setQuantity] = useState(1);
 
-  const activeVariant =
-    sizeOptions.find((variant) => variant.size === selectedSize) ?? sizeOptions[0];
-  const displayPrice = activeVariant?.price ?? product.price;
-  const displayOriginalPrice =
-    activeVariant?.originalPrice ?? product.originalPrice;
+  const selectedVariant =
+    perfume.variants.find((variant) => variant._key === selectedVariantKey) ??
+    perfume.variants[0] ??
+    null;
 
-  const galleryImages = product.images.slice(0, 2);
+  const price = selectedVariant?.price ?? null;
+  const originalPrice = selectedVariant?.originalPrice ?? null;
+  const hasDiscount =
+    price !== null && originalPrice !== null && originalPrice > price;
+  const discountPercentage =
+    hasDiscount && price !== null && originalPrice !== null && originalPrice > 0
+      ? Math.round(((originalPrice - price) / originalPrice) * 100)
+      : null;
+
+  const activeGalleryImage =
+    galleryImages[selectedImage] ?? galleryImages[0] ?? null;
+  const mainImageUrl = buildSanityImageUrl(activeGalleryImage, {
+    width: 900,
+    height: 1125,
+    quality: 85,
+  });
 
   const handleQuantityChange = (action: "increment" | "decrement") => {
     if (action === "increment") setQuantity((prev) => prev + 1);
     else if (quantity > 1) setQuantity((prev) => prev - 1);
   };
 
-  const breadcrumbLabel =
-    product.breadcrumbLabel ?? product.name.split(" ").reverse().join("");
-
-  // Product Tabs content structure (mirrors expected backend API shape for ProductTabs)
-  const tabsContent = {
-    about: {
-      title: "ABOUT",
-      subtitle: `${product.name} • ${product.category} EAU DE PARFUM`,
-      sections: [
-        {
-          heading: "OLFACTORY PROFILE",
-          content: `${product.description}. ${product.longDescription}`,
-        },
-        {
-          heading: "CRAFTSMANSHIP & LONGEVITY",
-          content:
-            "Composed in small batches by Olour using high-concentration aromatic oils for an enduring 8–10 hour skin trail. Balanced projection moves seamlessly from daytime clarity to warm evening depth.",
-        },
-      ],
-      additionalInfo:
-        "PARABEN-FREE • PHTHALATE-FREE • CRUELTY-FREE • SMALL-BATCH OLOUR ATELIER FORMULATION.",
-    },
-    ingredients: {
-      title: "INGREDIENTS",
-      subtitle: "BOTANICAL EXTRACTS • ESSENTIAL OILS • ORGANIC CANE ALCOHOL",
-      sections: [
-        {
-          heading: "KEY AROMATIC MATERIALS",
-          content:
-            "Built around cold-pressed citrus zest, steam-distilled florals, sustainably harvested woods, and aged resin accords blended in pure botanical grain alcohol for clean skin evaporation.",
-        },
-        {
-          heading: "FULL INCI LIST",
-          content:
-            "Alcohol Denat., Parfum (Fragrance), Aqua (Water), Limonene, Linalool, Citronellol, Geraniol, Coumarin, Citral, Benzyl Benzoate.",
-        },
-      ],
-      additionalInfo:
-        "FORMULATED TO IFRA SAFETY STANDARDS. FREE FROM SYNTHETIC DYES AND HARSH STABILIZERS.",
-    },
-    reviews: {
-      title: "REVIEWS",
-      subtitle: `${product.reviews} VERIFIED REVIEWS • ${product.rating.toFixed(1)} OUT OF 5.0`,
-      sections: [
-        {
-          heading: "CUSTOMER IMPRESSIONS",
-          content: `Wearers consistently highlight the refined balance and signature presence of ${product.name}, noting its smooth transition on the skin without overpowering sweetness or sharpness.`,
-        },
-        {
-          heading: "WEAR TIME & PRESENTATION",
-          content:
-            "Praised for lasting cleanly from morning through evening on clothes and pulse points, housed in Olour's weighted minimalist glass flacon with a fine-mist atomizer.",
-        },
-      ],
-      additionalInfo:
-        "ALL REVIEWS COME FROM VERIFIED OLOUR CUSTOMERS AND ARE PUBLISHED WITHOUT EDITORIAL ALTERATION.",
-    },
-    directionsForUse: {
-      title: "DIRECTIONS FOR USE",
-      subtitle: "PULSE POINTS • 15–20 CM DISTANCE • DO NOT RUB",
-      sections: [
-        {
-          heading: "APPLICATION RITUAL",
-          content:
-            "Hold the bottle 15–20 cm away and mist once or twice onto clean, moisturized pulse points—neck, inner wrists, and behind the ears. Let the scent dry naturally without rubbing wrists together.",
-        },
-        {
-          heading: "STORAGE & CARE",
-          content:
-            "Keep the cap tightly closed and store upright in a cool, dry space away from direct sunlight or bathroom humidity to preserve top-note freshness.",
-        },
-      ],
-      additionalInfo:
-        "FOR EXTERNAL USE ONLY. FLAMMABLE UNTIL DRY. BEST ENJOYED WITHIN 36 MONTHS OF OPENING.",
-    },
-  };
-
-  const relatedProducts = [
-    {
-      id: 1,
-      name: "EYE CREAM",
-      price: 28,
-      image: "/assets/Images/perfumehand.webp",
-    },
-    {
-      id: 2,
-      name: "SCRUB",
-      price: 42,
-      image: "/assets/Images/perfumepacket.webp",
-    },
-    {
-      id: 3,
-      name: "ORGANIC OIL",
-      price: 35,
-      image: "/assets/Images/fresh.webp",
-    },
-  ];
+  const breadcrumbLabel = perfume.breadcrumbLabel || perfume.name;
 
   return (
     <div className="min-h-screen bg-white">
       {/* Breadcrumb */}
-      <div className="px-4 sm:px-6 md:px-10 pt-6 text-xs" style={{ color: MAROON }}>
-        Home/Cataloge/ForFace/
+      <nav
+        aria-label="Breadcrumb"
+        className="px-4 sm:px-6 md:px-10 pt-6 text-xs"
+        style={{ color: MAROON }}
+      >
+        <Link href="/" className="hover:underline">
+          Home
+        </Link>
+        <span> / </span>
+        <Link
+          href={`/collections?category=${encodeURIComponent(perfume.category.slug)}`}
+          className="hover:underline"
+        >
+          {perfume.category.name}
+        </Link>
+        <span> / </span>
         <span className="font-semibold">{breadcrumbLabel}</span>
-      </div>
+      </nav>
 
       {/* Main Product Section */}
       <div className="px-4 sm:px-6 md:px-10 pt-5 pb-8">
         <div className="relative flex flex-col lg:flex-row lg:h-[600px]">
           {/* Left Side - Image */}
-          <div className="relative w-full aspect-square lg:aspect-auto lg:w-[52.5%] lg:h-full lg:rounded-l-2xl lg:rounded-r-none rounded-2xl overflow-hidden">
-            <Image
-              src={galleryImages[selectedImage] ?? galleryImages[0]}
-              alt={product.name}
-              fill
-              priority
-              className="object-cover"
-            />
+          <div className="relative w-full aspect-square lg:aspect-auto lg:w-[52.5%] lg:h-full lg:rounded-l-2xl lg:rounded-r-none rounded-2xl overflow-hidden bg-neutral-100">
+            {mainImageUrl ? (
+              <Image
+                src={mainImageUrl}
+                alt={activeGalleryImage?.altText || perfume.name}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 52vw"
+                className="object-cover"
+              />
+            ) : (
+              <div className="flex h-full items-center justify-center text-sm text-neutral-400">
+                Image unavailable
+              </div>
+            )}
 
             {/* Thumbnails overlay */}
-            <div className="absolute top-5 left-5 flex flex-col gap-2 z-10">
-              {galleryImages.map((image, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  onClick={() => setSelectedImage(index)}
-                  className={`relative w-[52px] h-[52px] rounded-lg overflow-hidden bg-white ${
-                    selectedImage === index ? "ring-2 ring-white" : ""
-                  }`}
-                >
-                  <Image
-                    src={image}
-                    alt={`${product.name} thumbnail ${index + 1}`}
-                    fill
-                    sizes="52px"
-                    className="object-cover"
-                  />
-                </button>
-              ))}
-            </div>
+            {galleryImages.length > 0 && (
+              <div className="absolute top-5 left-5 flex flex-col gap-2 z-10">
+                {galleryImages.map((image, index) => {
+                  const thumbUrl = buildSanityImageUrl(image, {
+                    width: 140,
+                    height: 140,
+                    quality: 75,
+                  });
+                  if (!thumbUrl) return null;
+
+                  const isActive =
+                    (galleryImages[selectedImage]
+                      ? selectedImage
+                      : 0) === index;
+
+                  return (
+                    <button
+                      key={image._key || `${index}`}
+                      type="button"
+                      aria-label={`Select image ${index + 1}`}
+                      aria-pressed={isActive}
+                      onClick={() => setSelectedImage(index)}
+                      className={`relative w-[52px] h-[52px] rounded-lg overflow-hidden bg-white cursor-pointer ${
+                        isActive ? "ring-2 ring-white" : "opacity-80 hover:opacity-100"
+                      }`}
+                    >
+                      <Image
+                        src={thumbUrl}
+                        alt={
+                          image.altText || `${perfume.name} thumbnail ${index + 1}`
+                        }
+                        fill
+                        loading="lazy"
+                        sizes="52px"
+                        className="object-cover"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Right Side - Details Card */}
@@ -211,7 +157,8 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
                     className="w-3 h-3"
                     viewBox="0 0 20 20"
                     style={{
-                      color: i < Math.floor(product.rating) ? MAROON : "#d1d5db",
+                      color:
+                        i < Math.floor(perfume.rating) ? MAROON : "#d1d5db",
                       fill: "currentColor",
                     }}
                   >
@@ -220,7 +167,9 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
                 ))}
               </div>
               <span className="text-[10px] font-semibold text-black">
-                {product.reviews} reviews
+                {perfume.reviews > 0
+                  ? `${perfume.reviews} ${perfume.reviews === 1 ? "review" : "reviews"}`
+                  : "No reviews yet"}
               </span>
             </div>
 
@@ -229,7 +178,7 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
               className="mt-1 text-xs uppercase"
               style={{ color: MAROON }}
             >
-              {product.category}
+              {perfume.category.name}
             </div>
 
             {/* Product Name */}
@@ -237,30 +186,49 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
               className="mt-4 text-5xl font-bold tracking-tight md:text-7xl uppercase leading-none"
               style={{ color: MAROON_DARK }}
             >
-              {product.name}
+              {perfume.name}
             </h1>
 
             {/* Subtitle */}
             <p className="mt-3 text-sm text-gray-500 font-sans">
-              {product.description}
+              {perfume.shortDescription}
             </p>
 
             {/* Price */}
-            <div className="mt-5 flex items-baseline gap-2.5">
-              <span
-                className="text-xl font-bold"
-                style={{ color: MAROON_DARK }}
-              >
-                ${displayPrice}
-              </span>
-              <span className="text-sm font-semibold text-gray-500 line-through">
-                ${displayOriginalPrice}
-              </span>
-            </div>
+            {price !== null ? (
+              <div className="mt-5 flex items-baseline gap-2.5">
+                <span
+                  className="text-xl font-bold"
+                  style={{ color: MAROON_DARK }}
+                >
+                  ${price}
+                </span>
+                {hasDiscount && originalPrice !== null && (
+                  <span className="text-sm font-semibold text-gray-500 line-through">
+                    ${originalPrice}
+                  </span>
+                )}
+                {discountPercentage !== null && (
+                  <span
+                    className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+                    style={{
+                      backgroundColor: "rgba(138, 159, 106, 0.14)",
+                      color: MAROON_DARK,
+                    }}
+                  >
+                    -{discountPercentage}%
+                  </span>
+                )}
+              </div>
+            ) : (
+              <p className="mt-5 text-xs text-gray-500">
+                Pricing currently unavailable
+              </p>
+            )}
 
             {/* Long Description */}
-            <p className="mt-6 text-xs leading-[1.7] text-gray-500 font-sans">
-              {product.longDescription}
+            <p className="mt-6 whitespace-pre-line text-xs leading-[1.7] text-gray-500 font-sans">
+              {perfume.longDescription}
             </p>
 
             {/* Size Selection */}
@@ -268,41 +236,49 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
               <h3 className="text-[11px] font-medium uppercase text-black mb-3">
                 Select Size
               </h3>
-              <div className="flex gap-3">
-                {sizeOptions.map(({ size }) => {
-                  const active = selectedSize === size;
-                  return (
-                    <button
-                      key={size}
-                      onClick={() => setSelectedSize(size)}
-                      className="flex items-center gap-2 px-4 h-8 rounded-full text-xs font-semibold border transition-all"
-                      style={{
-                        backgroundColor: active ? MAROON : "#fff",
-                        color: active ? "#fff" : "#000",
-                        borderColor: MAROON,
-                      }}
-                    >
-                      <span
-                        className="w-1.5 h-1.5 rounded-full border"
+              {perfume.variants.length > 0 ? (
+                <div className="flex flex-wrap gap-3">
+                  {perfume.variants.map((variant) => {
+                    const active = selectedVariant?._key === variant._key;
+                    return (
+                      <button
+                        key={variant._key}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setSelectedVariantKey(variant._key)}
+                        className="flex items-center gap-2 px-4 h-8 rounded-full text-xs font-semibold border transition-all cursor-pointer"
                         style={{
-                          backgroundColor: active ? "#fff" : "transparent",
-                          borderColor: active ? "#fff" : MAROON,
+                          backgroundColor: active ? MAROON : "#fff",
+                          color: active ? "#fff" : "#000",
+                          borderColor: MAROON,
                         }}
-                      />
-                      {size}
-                    </button>
-                  );
-                })}
-              </div>
+                      >
+                        <span
+                          className="w-1.5 h-1.5 rounded-full border"
+                          style={{
+                            backgroundColor: active ? "#fff" : "transparent",
+                            borderColor: active ? "#fff" : MAROON,
+                          }}
+                        />
+                        {variant.size}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="text-xs text-gray-500">No sizes available</p>
+              )}
             </div>
 
-            {/* Quantity and Add to Cart */}
+            {/* Quantity and Non-functional Add to Cart */}
             <div className="mt-8 flex items-center gap-4">
               <div
                 className="flex items-center justify-between w-[75px] h-10 rounded-full border px-3 text-xs font-medium"
                 style={{ borderColor: MAROON }}
               >
                 <button
+                  type="button"
+                  aria-label="Decrease quantity"
                   onClick={() => handleQuantityChange("decrement")}
                   className="hover:opacity-60 transition-opacity"
                 >
@@ -310,6 +286,8 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
                 </button>
                 <span className="font-semibold">{quantity}</span>
                 <button
+                  type="button"
+                  aria-label="Increase quantity"
                   onClick={() => handleQuantityChange("increment")}
                   className="hover:opacity-60 transition-opacity"
                 >
@@ -318,6 +296,8 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
               </div>
 
               <button
+                type="button"
+                aria-disabled="true"
                 className="flex-1 h-10 rounded-full text-white text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
                 style={{ backgroundColor: MAROON }}
               >
@@ -331,13 +311,13 @@ export default function ProductDetailPage({ product }: ProductDetailProps) {
 
       {/* Product Tabs Section */}
       <ProductTabs
-        productImage="/assets/Images/fruity.webp"
-        productName={product.name}
-        content={tabsContent}
+        tabImage={perfume.tabImage}
+        productName={perfume.name}
+        tabsContent={perfume.tabsContent}
       />
 
       {/* Related Products Section */}
-      <RelatedProducts products={relatedProducts} />
+      <RelatedProducts products={perfume.relatedProducts} />
     </div>
   );
 }
