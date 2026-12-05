@@ -1,19 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
-import { productsData } from "@/lib/productsData";
+import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
+import type { SignatureFavorite } from "@/types/featuredPerfume.types";
 
 function toTitleCase(str: string) {
   return str
+    .trim()
     .toLowerCase()
-    .split(" ")
+    .split(/\s+/)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 }
 
-export default function SignatureFavoritesSection() {
-  const favorites = productsData.slice(0, 3);
+interface SignatureFavoritesSectionProps {
+  products: SignatureFavorite[];
+}
 
+export default function SignatureFavoritesSection({
+  products,
+}: SignatureFavoritesSectionProps) {
   return (
     <section className="relative w-full bg-[#0B0B0D] py-10 md:py-16 px-6 md:px-10 overflow-hidden">
       <div className="mx-auto flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-20 xl:gap-28">
@@ -46,57 +52,104 @@ export default function SignatureFavoritesSection() {
         </div>
 
         {/* Fixed 3-Card Grid (Swipeable on Mobile) */}
-        <div className="flex-1 min-w-0 flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-6 px-6 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-6">
-          {favorites.map((product) => (
-            <Link
-              key={product.id}
-              href={`/collections/${product.id}`}
-              className="group w-[75%] shrink-0 snap-start sm:w-auto overflow-hidden rounded-2xl border border-white/10 bg-[#131316] transition-all duration-300 hover:border-[#C8A464]/50"
-            >
-              {/* Product Image */}
-              <div className="relative aspect-square w-full overflow-hidden bg-[#1A1A1E]">
-                <Image
-                  src={product.images[0]}
-                  alt={product.name}
-                  fill
-                  sizes="(max-width: 640px) 75vw, 26vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
+        {products.length === 0 ? (
+          <div className="flex-1 min-w-0 py-8 text-center">
+            <p className="text-sm text-neutral-400">
+              No signature favorites available.
+            </p>
+          </div>
+        ) : (
+          <div className="flex-1 min-w-0 flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-6 px-6 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-6">
+            {products.map((product) => {
+              const mainImageUrl = buildSanityImageUrl(product.mainImage, {
+                width: 600,
+                height: 600,
+                quality: 80,
+              });
+              const hoverImageUrl = buildSanityImageUrl(product.hoverImage, {
+                width: 600,
+                height: 600,
+                quality: 80,
+              });
+              const formattedPrice =
+                product.price !== null ? `$${product.price.toFixed(2)}` : null;
 
-              {/* Centered Metadata */}
-              <div className="px-4 py-5 text-center">
-                <h3 className="text-base font-semibold text-white truncate transition-colors group-hover:text-[#C8A464]">
-                  {toTitleCase(product.name)}
-                </h3>
-
-                {/* Gold Star Rating & Count */}
-                <div className="mt-2 flex items-center justify-center gap-1.5">
-                  <div className="flex items-center gap-0.5">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`h-3 w-3 ${
-                          i < Math.floor(product.rating)
-                            ? "fill-[#E2A93B] text-[#E2A93B]"
-                            : "fill-neutral-700 text-neutral-700"
+              return (
+                <Link
+                  key={product._id}
+                  href={`/collections/${encodeURIComponent(product.slug)}`}
+                  className="group w-[75%] shrink-0 snap-start sm:w-auto overflow-hidden rounded-2xl border border-white/10 bg-[#131316] transition-all duration-300 hover:border-[#C8A464]/50"
+                >
+                  {/* Product Image */}
+                  <div className="relative aspect-square w-full overflow-hidden bg-[#1A1A1E]">
+                    {mainImageUrl ? (
+                      <Image
+                        src={mainImageUrl}
+                        alt={product.mainImage?.altText || product.name}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 640px) 75vw, 26vw"
+                        className={`object-cover transition-all duration-500 group-hover:scale-105 ${
+                          hoverImageUrl
+                            ? "group-hover:opacity-0 group-focus-visible:opacity-0"
+                            : ""
                         }`}
                       />
-                    ))}
-                  </div>
-                  <span className="text-[11px] text-neutral-400">
-                    ({product.reviews})
-                  </span>
-                </div>
+                    ) : (
+                      <div className="flex h-full items-center justify-center text-xs text-neutral-500">
+                        Image unavailable
+                      </div>
+                    )}
 
-                {/* Price */}
-                <p className="mt-2 text-sm font-semibold text-white">
-                  ${product.price.toFixed(2)}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
+                    {hoverImageUrl && (
+                      <Image
+                        src={hoverImageUrl}
+                        alt={product.hoverImage?.altText || ""}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 640px) 75vw, 26vw"
+                        className="object-cover opacity-0 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100 group-focus-visible:opacity-100"
+                      />
+                    )}
+                  </div>
+
+                  {/* Centered Metadata */}
+                  <div className="px-4 py-5 text-center">
+                    <h3 className="text-base font-semibold text-white truncate transition-colors group-hover:text-[#C8A464]">
+                      {toTitleCase(product.name)}
+                    </h3>
+
+                    {/* Gold Star Rating & Count */}
+                    <div className="mt-2 flex items-center justify-center gap-1.5">
+                      <div className="flex items-center gap-0.5">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`h-3 w-3 ${
+                              i < Math.floor(product.rating)
+                                ? "fill-[#E2A93B] text-[#E2A93B]"
+                                : "fill-neutral-700 text-neutral-700"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-[11px] text-neutral-400">
+                        ({product.reviews})
+                      </span>
+                    </div>
+
+                    {/* Price */}
+                    {formattedPrice !== null && (
+                      <p className="mt-2 text-sm font-semibold text-white">
+                        {formattedPrice}
+                      </p>
+                    )}
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
