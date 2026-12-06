@@ -68,7 +68,7 @@ export default function ProductTabs({
           <div
             role="tablist"
             aria-label="Product information tabs"
-            className="flex flex-wrap sm:flex-nowrap justify-center gap-x-5 gap-y-2 sm:gap-8"
+            className="flex flex-nowrap overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:justify-center gap-5 sm:gap-8"
           >
             {availableTabs.map((tab) => {
               const isActive = selectedTab?.id === tab.id;
