@@ -76,11 +76,11 @@ export default function PopularProducts({ products }: PopularProductsProps) {
                   </div>
 
                   {/* Product Info */}
-                  <div className="space-y-2">
+                  <div className="min-w-0 space-y-2">
                     <h3 className="text-lg font-semibold uppercase tracking-wide">
                       {product.name}
                     </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                    <p className="truncate text-sm text-gray-600 leading-relaxed">
                       {product.shortDescription}
                     </p>
                     {formattedPrice !== null && (
