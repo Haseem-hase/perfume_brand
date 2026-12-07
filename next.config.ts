@@ -1,9 +1,12 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: false,
+
+  // Temporarily disabled for Cloudflare compatibility
+  // partialPrefetching: true,
+
   images: {
     remotePatterns: [
       {
@@ -12,6 +15,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+
   turbopack: {
     rules: {
       "*.css": {
@@ -23,3 +27,7 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+import("@opennextjs/cloudflare").then((m) =>
+  m.initOpenNextCloudflareForDev()
+);

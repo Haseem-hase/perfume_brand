@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import ProductDetailPage from "@/components/collectionDetail/ProductDetailPage";
 import { getPerfumeDetails } from "@/services/perfume.service";
 
-// Allow dynamic rendering under Cache Components because root layout renders
-// FooterWrapper (usePathname) outside a Suspense boundary.
-export const instant = false;
+// // Allow dynamic rendering under Cache Components because root layout renders
+// // FooterWrapper (usePathname) outside a Suspense boundary.
+// export const instant = false;
 
 type PageProps = {
   params: Promise<{ id: string }>;
