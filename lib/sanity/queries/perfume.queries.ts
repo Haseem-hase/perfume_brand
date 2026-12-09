@@ -80,7 +80,7 @@ export const GET_PERFUME_DETAILS = `
       "directionsForUse": select(defined(tabsContent.directionsForUse) => tabsContent.directionsForUse${TAB_PROJECTION}, null)
     },
     "relatedProducts": coalesce(
-      relatedProducts[]->[
+      (relatedProducts[]->)[
         ${PUBLIC_PERFUME_FILTER} &&
         _id != ^._id
       ]{

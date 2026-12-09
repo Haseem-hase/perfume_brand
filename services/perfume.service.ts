@@ -39,10 +39,10 @@ export const getPerfumeDetails = async (
 
   if (!perfume) return null
 
-  // Defensive deduplication + self-exclusion on related products
+  // Defensive null-guard, deduplication, and self-exclusion on related products
   const seenIds = new Set<string>()
-  const relatedProducts = perfume.relatedProducts.filter((product) => {
-    if (product._id === perfume._id || seenIds.has(product._id)) {
+  const relatedProducts = (perfume.relatedProducts ?? []).filter((product) => {
+    if (!product || !product._id || product._id === perfume._id || seenIds.has(product._id)) {
       return false
     }
     seenIds.add(product._id)
