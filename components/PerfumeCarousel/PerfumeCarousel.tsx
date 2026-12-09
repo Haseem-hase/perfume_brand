@@ -1,6 +1,6 @@
 "use client";
 import * as THREE from "three";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
 import { Outfit } from "next/font/google";
@@ -381,7 +381,9 @@ export default function PerfumeCarousel() {
         <ambientLight intensity={0.25} />
         <spotLight position={[0, 6, 6]} angle={0.6} penumbra={1} intensity={60} />
         <Torch glow={p.glow} />
-        <Wheel target={target} onProgress={onProgress} />
+        <Suspense fallback={null}>
+          <Wheel target={target} onProgress={onProgress} />
+        </Suspense>
       </Canvas>
 
       {/* corner brackets */}
