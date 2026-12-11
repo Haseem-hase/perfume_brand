@@ -1,3 +1,4 @@
+import { unstable_rethrow } from 'next/navigation'
 import { sanityClient } from '@/lib/sanity/client'
 import {
   GET_ALL_CATEGORIES,
@@ -13,6 +14,7 @@ export const getAllCategories = async (): Promise<Category[]> => {
 
     return categories
   } catch (error) {
+    unstable_rethrow(error)
     console.error('Failed to fetch categories:', error)
     throw error
   }
@@ -30,6 +32,7 @@ export const getCategoryNoteProfiles = async (): Promise<CategoryNoteProfile[]> 
         (b.displayOrder ?? Number.MAX_SAFE_INTEGER)
     )
   } catch (error) {
+    unstable_rethrow(error)
     console.error('Failed to fetch category note profiles:', error)
     return []
   }

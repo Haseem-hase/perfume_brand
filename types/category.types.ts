@@ -17,6 +17,7 @@ export interface Category {
 export interface CategoryNoteProfile {
   _id: string
   name: string
+  slug: string
   image: SanityImageObject
   displayOrder: number
 }

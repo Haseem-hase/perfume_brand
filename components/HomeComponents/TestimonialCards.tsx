@@ -94,7 +94,7 @@ export function TestimonialCards({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-wrap items-stretch justify-center gap-0 ",
+        "flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory items-stretch gap-1 -mx-10 px-10 py-6 md:mx-0 md:px-0 md:py-0 md:overflow-visible md:flex-wrap md:justify-center md:gap-0",
         className
       )}
     >
@@ -104,7 +104,7 @@ export function TestimonialCards({ className }: { className?: string }) {
           style={{ rotate: rotations[idx % rotations.length] }}
           whileHover={{ scale: 1.1, rotate: 0, zIndex: 100 }}
           whileTap={{ scale: 1.1, rotate: 0, zIndex: 100 }}
-          className="relative w-72 shrink-0 overflow-hidden rounded-xl border border-neutral-100 bg-white p-1 -mr-4"
+          className="relative w-72 shrink-0 snap-center overflow-hidden rounded-xl border border-neutral-100 bg-white p-1 md:-mr-4"
         >
           <img
             src={t.avatar}

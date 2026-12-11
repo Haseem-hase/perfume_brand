@@ -1,19 +1,39 @@
 import { sanityClient } from '@/lib/sanity/client'
 import {
   GET_ALL_PERFUMES,
+  GET_FILTERED_PERFUMES,
   GET_PERFUMES_BY_CATEGORY,
   GET_PERFUME_DETAILS,
   GET_PERFUME_SLUGS,
 } from '@/lib/sanity/queries/perfume.queries'
 import type {
   PerfumeDetails,
+  PerfumeGender,
   PerfumeListItem,
 } from '@/types/perfume.types'
 
-export const getAllPerfumes = async (): Promise<PerfumeListItem[]> => {
+export interface PerfumeFilterOptions {
+  categorySlug?: string | null
+  gender?: PerfumeGender | null
+}
+
+export const getAllPerfumes = async (
+  filters?: PerfumeFilterOptions
+): Promise<PerfumeListItem[]> => {
+  const categorySlug = filters?.categorySlug?.trim() || null
+  const gender = filters?.gender || null
+
+  if (!categorySlug && !gender) {
+    return sanityClient.fetch<PerfumeListItem[]>(
+      GET_ALL_PERFUMES,
+      {},
+      { cache: 'no-store' }
+    )
+  }
+
   return sanityClient.fetch<PerfumeListItem[]>(
-    GET_ALL_PERFUMES,
-    {},
+    GET_FILTERED_PERFUMES,
+    { categorySlug, gender },
     { cache: 'no-store' }
   )
 }

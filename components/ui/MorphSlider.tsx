@@ -288,6 +288,7 @@ class MorphEngine {
   resizeObserver: ResizeObserver;
   boundLoop: (t: number) => void;
   raf: number;
+  destroyed: boolean;
 
   constructor(
     container: HTMLElement,
@@ -305,6 +306,7 @@ class MorphEngine {
     this.dragDir = 0;
     this.shownIndex = startIndex;
     this.tween = null;
+    this.destroyed = false;
 
     this.renderer = new Renderer({
       alpha: false,
@@ -368,6 +370,7 @@ class MorphEngine {
       img.crossOrigin = "anonymous";
       img.src = item.image;
       img.onload = () => {
+        if (this.destroyed) return;
         const texture = new Texture(this.gl, { generateMipmaps: false });
         texture.image = img;
         this.textures[index] = texture;
@@ -377,7 +380,9 @@ class MorphEngine {
           this.program.uniforms.uCurrentSize.value = this.sizes[index];
         }
       };
-      img.onerror = () => {};
+      img.onerror = () => {
+        if (this.destroyed) return;
+      };
     });
   }
 
@@ -538,6 +543,7 @@ class MorphEngine {
   }
 
   destroy() {
+    this.destroyed = true;
     cancelAnimationFrame(this.raf);
     if (this.tween) this.tween.kill();
     this.resizeObserver.disconnect();
@@ -575,9 +581,12 @@ export default function MorphSlider({
   style,
   ...props
 }: MorphSliderProps) {
+  const safeStartIndex =
+    items.length > 0 ? Math.min(Math.max(0, startIndex), items.length - 1) : 0;
+
   const containerRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<MorphEngine | null>(null);
-  const [index, setIndex] = useState(startIndex);
+  const [index, setIndex] = useState(safeStartIndex);
   const [hovering, setHovering] = useState(false);
 
   const optsRef = useRef<EngineOptions>({
@@ -607,12 +616,12 @@ export default function MorphSlider({
   }, [transition, duration, ease, intensity, scale, aberration, drift, overlayColor, loop]);
 
   useEffect(() => {
-    if (!containerRef.current) return undefined;
+    if (!containerRef.current || items.length === 0) return undefined;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const engine = new MorphEngine(containerRef.current, {
       items,
-      startIndex,
+      startIndex: safeStartIndex,
       reducedMotion,
       dprCap: 2,
       getOptions: () => optsRef.current,
@@ -624,16 +633,16 @@ export default function MorphSlider({
       engine.destroy();
       engineRef.current = null;
     };
-  }, [items, startIndex]);
+  }, [items, safeStartIndex]);
 
   const handleNext = useCallback(() => engineRef.current?.next(), []);
   const handlePrev = useCallback(() => engineRef.current?.prev(), []);
 
   useEffect(() => {
-    if (!autoplay || hovering) return undefined;
+    if (!autoplay || hovering || items.length < 2) return undefined;
     const id = setTimeout(() => engineRef.current?.next(), Math.max(autoplayDelay, 1) * 1000);
     return () => clearTimeout(id);
-  }, [autoplay, autoplayDelay, hovering, index]);
+  }, [autoplay, autoplayDelay, hovering, index, items.length]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -693,6 +702,11 @@ export default function MorphSlider({
     [handleNext, handlePrev]
   );
 
+  if (items.length === 0) {
+    return null;
+  }
+
+  const activeIndex = index < items.length ? index : safeStartIndex;
   const hasCaptions = items.some((item) => item.caption);
 
   const mergedStyle = {
@@ -726,8 +740,8 @@ export default function MorphSlider({
             item.caption ? (
               <span
                 key={i}
-                aria-hidden={i === index ? undefined : true}
-                className={`morph-slider-caption-text ${i === index ? "is-active" : ""}`}
+                aria-hidden={i === activeIndex ? undefined : true}
+                className={`morph-slider-caption-text ${i === activeIndex ? "is-active" : ""}`}
               >
                 {item.caption}
               </span>
@@ -736,7 +750,7 @@ export default function MorphSlider({
         </div>
       )}
 
-      {showControls && (
+      {showControls && items.length > 1 && (
         <div className="morph-slider-controls">
           <button
             type="button"
@@ -775,20 +789,20 @@ export default function MorphSlider({
         </div>
       )}
 
-      {showIndicators && (
+      {showIndicators && items.length > 1 && (
         <div className="morph-slider-indicators" role="tablist" aria-label="Slides">
           {items.map((_, i) => (
             <button
               key={i}
               type="button"
               role="tab"
-              aria-selected={i === index}
+              aria-selected={i === activeIndex}
               aria-label={`Go to slide ${i + 1}`}
-              className={`morph-slider-dot ${i === index ? "is-active" : ""}`}
+              className={`morph-slider-dot ${i === activeIndex ? "is-active" : ""}`}
               onClick={() => {
                 const engine = engineRef.current;
-                if (!engine || i === index) return;
-                engine.goTo(i > index ? 1 : -1);
+                if (!engine || i === activeIndex) return;
+                engine.goTo(i > activeIndex ? 1 : -1);
               }}
             />
           ))}

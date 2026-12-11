@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
+import type { CategoryBentoCard } from "@/types/categoryBentoCard.types";
 
 /**
  * Bento-style category section.
@@ -68,7 +70,11 @@ function SmallCardItem({ card }: { card: SmallCard }) {
   );
 }
 
-export default function CategoryBento() {
+interface CategoryBentoProps {
+  wideCards?: CategoryBentoCard[];
+}
+
+export default function CategoryBento({ wideCards = [] }: CategoryBentoProps) {
   return (
     <section className="px-4 sm:px-6 md:px-10">
       <h2 className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center" style={{ color: "#8A9F6A" }}>
@@ -79,49 +85,45 @@ export default function CategoryBento() {
           <SmallCardItem key={card.title} card={card} />
         ))}
 
-        {/* New arrivals (wide, light) */}
-        <Link
-          href="/new"
-          className="group relative col-span-2 flex min-h-[260px] sm:min-h-[300px] lg:min-h-[320px] flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-[#f3e8dc] to-[#e0c9b3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
-        >
-          <Image
-            src="/assets/Images/front-view-cologne-bottle-rotten-tree-branch-beige-wooden-background.jpg"
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-right transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div className="relative z-10 flex flex-1 flex-col justify-end p-7 text-white sm:p-9">
-            <div className="flex items-center gap-2">
-              <h3 className="text-lg sm:text-2xl font-bold leading-tight uppercase whitespace-nowrap">
-                New this season
-              </h3>
-              <ArrowRight className="size-4 sm:size-5 shrink-0 transition-transform group-hover:translate-x-1" />
-            </div>
-          </div>
-        </Link>
+        {/* Dynamic wide landscape cards from Sanity */}
+        {wideCards.map((card, index) => {
+          const imageUrl = buildSanityImageUrl(card.image, {
+            width: 1200,
+            height: 640,
+            quality: 85,
+          });
+          const bgGradient =
+            index % 2 === 0
+              ? "from-[#f3e8dc] to-[#e0c9b3]"
+              : "from-[#0c0c0c] to-[#2a211b]";
 
-        {/* Sale (wide, dark) */}
-        <Link
-          href="/sale"
-          className="group relative col-span-2 flex min-h-[260px] sm:min-h-[300px] lg:min-h-[320px] flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c0c0c] to-[#2a211b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
-        >
-          <Image
-            src="/assets/Images/Hero1.webp"
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-right transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div className="relative z-10 flex flex-1 flex-col justify-end p-7 text-white sm:p-9">
-            <div className="flex items-center gap-2">
-              <h3 className="text-lg sm:text-2xl font-bold leading-tight uppercase whitespace-nowrap">
-                Up to 30% off
-              </h3>
-              <ArrowRight className="size-4 sm:size-5 shrink-0 transition-transform group-hover:translate-x-1" />
-            </div>
-          </div>
-        </Link>
+          return (
+            <Link
+              key={card._id}
+              href={`/collections/${encodeURIComponent(card.perfumeSlug)}`}
+              className={`group relative col-span-2 flex flex-col aspect-[8.2/4.4] overflow-hidden rounded-2xl bg-gradient-to-br ${bgGradient} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage`}
+            >
+              {imageUrl && (
+                <Image
+                  src={imageUrl}
+                  alt={card.image?.altText || card.title}
+                  fill
+                  loading="lazy"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover object-right transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              )}
+              <div className="relative z-10 flex flex-1 flex-col justify-end p-5 text-white sm:p-7">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-lg sm:text-2xl font-bold leading-tight uppercase whitespace-nowrap">
+                    {card.title}
+                  </h3>
+                  <ArrowRight className="size-4 sm:size-5 shrink-0 transition-transform group-hover:translate-x-1" />
+                </div>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
