@@ -28,7 +28,7 @@ async function NoteProfileGrid() {
       {categories.map((category) => (
         <Link
           key={category._id}
-          href={`/notes/${category.name.toLowerCase().trim().replace(/\s+/g, "-")}`}
+          href={`/collections?category=${encodeURIComponent(category.slug)}`}
           className="group flex w-28 sm:w-32 shrink-0 snap-start flex-col items-center md:w-auto"
         >
           {/* Circular Card Frame */}
