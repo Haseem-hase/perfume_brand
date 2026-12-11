@@ -15,11 +15,17 @@ import type { MorphSliderItem } from '@/components/ui/MorphSlider'
 import { urlFor } from '@/lib/sanity/image'
 import { getImageAssetRef } from '@/lib/sanity/imageHelpers'
 import { getHeroBanners } from '@/services/heroSection.service'
+import { getCategoryBentoCards } from '@/services/categoryBentoCard.service'
 import {
   getBestSellers,
   getPopularProducts,
   getSignatureFavorites,
 } from '@/services/featuredPerfume.service'
+
+async function CategoryBentoLoader() {
+  const wideCards = await getCategoryBentoCards()
+  return <CategoryBento wideCards={wideCards} />
+}
 
 async function HeroSectionLoader() {
   const banners = await getHeroBanners()
@@ -152,7 +158,11 @@ export default function Page() {
 
       <FeaturesSection />
 
-      <CategoryBento />
+      <HomeSectionErrorBoundary fallback={<CategoryBento wideCards={[]} />}>
+        <Suspense fallback={<CategoryBento wideCards={[]} />}>
+          <CategoryBentoLoader />
+        </Suspense>
+      </HomeSectionErrorBoundary>
 
       <ShopByGender />
 
