@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
 import type { PopularProduct } from "@/types/featuredPerfume.types";
 
@@ -38,9 +39,10 @@ export default function PopularProducts({ products }: PopularProductsProps) {
                 product.price !== null ? `$${product.price.toFixed(2)}` : null;
 
               return (
-                <div
+                <Link
                   key={product._id}
-                  className="group w-[75%] sm:w-[46%] shrink-0 snap-start md:w-auto cursor-pointer"
+                  href={`/collections/${encodeURIComponent(product.slug)}`}
+                  className="group block w-[75%] sm:w-[46%] shrink-0 snap-start md:w-auto cursor-pointer"
                 >
                   {/* Product Image */}
                   <div className="relative aspect-square mb-4 overflow-hidden rounded-2xl bg-gray-100">
@@ -87,7 +89,7 @@ export default function PopularProducts({ products }: PopularProductsProps) {
                       <p className="text-xl font-bold">{formattedPrice}</p>
                     )}
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>
