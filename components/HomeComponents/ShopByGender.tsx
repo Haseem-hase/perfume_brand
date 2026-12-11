@@ -1,40 +1,32 @@
-"use client";
-
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import type { PerfumeGender } from "@/types/perfume.types";
 
 type GenderCard = {
   title: string;
+  gender: PerfumeGender;
   img: string;
 };
 
 const genderCards: GenderCard[] = [
   {
     title: "For Him",
+    gender: "him",
     img: "/assets/shopByGender/him.webp",
   },
   {
     title: "For Her",
+    gender: "her",
     img: "/assets/shopByGender/her.webp",
   },
   {
     title: "Unisex",
+    gender: "unisex",
     img: "/assets/shopByGender/both.webp",
   },
 ];
 
 export default function ShopByGender() {
-  const router = useRouter();
-
-  const scrollToCollection = () => {
-    const el = document.getElementById("collection");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    } else {
-      router.push("/collections");
-    }
-  };
-
   return (
     <section className="px-10">
       <div className="mx-auto">
@@ -51,10 +43,9 @@ export default function ShopByGender() {
 
         <div className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-10 px-10 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-6">
           {genderCards.map((g) => (
-            <button
-              key={g.title}
-              type="button"
-              onClick={scrollToCollection}
+            <Link
+              key={g.gender}
+              href={`/collections?gender=${encodeURIComponent(g.gender)}`}
               className="group relative w-[92%] shrink-0 snap-start sm:w-auto cursor-pointer overflow-hidden rounded-2xl border border-neutral-200 bg-white text-left transition-shadow duration-500 hover:shadow-lg"
             >
               <div className="relative aspect-[2/3] overflow-hidden bg-neutral-100">
@@ -84,7 +75,7 @@ export default function ShopByGender() {
                   </svg>
                 </div>
               </div>
-            </button>
+            </Link>
           ))}
         </div>
       </div>

@@ -3,18 +3,41 @@ import Link from "next/link";
 import ProductCard from "./ProductCard";
 import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
 import type { Category } from "@/types/category.types";
-import type { PerfumeListItem } from "@/types/perfume.types";
+import type { PerfumeGender, PerfumeListItem } from "@/types/perfume.types";
 
 interface ProductGridProps {
   perfumes: PerfumeListItem[];
   categories: Category[];
   selectedCategorySlug?: string;
+  selectedGender?: PerfumeGender;
+  preservedSearchParams?: [string, string][];
+}
+
+function buildCollectionsHref({
+  category,
+  gender,
+  preservedSearchParams = [],
+}: {
+  category?: string;
+  gender?: PerfumeGender;
+  preservedSearchParams?: [string, string][];
+}) {
+  const params = new URLSearchParams();
+  for (const [key, value] of preservedSearchParams) {
+    params.append(key, value);
+  }
+  if (category) params.set("category", category);
+  if (gender) params.set("gender", gender);
+  const query = params.toString();
+  return query ? `/collections?${query}` : "/collections";
 }
 
 export default function ProductGrid({
   perfumes,
   categories,
   selectedCategorySlug,
+  selectedGender,
+  preservedSearchParams = [],
 }: ProductGridProps) {
   const activeCategory = selectedCategorySlug?.trim() || undefined;
 
@@ -67,7 +90,11 @@ export default function ProductGrid({
             className="flex flex-nowrap overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:flex-wrap sm:justify-center gap-2"
           >
             <Link
-              href="/collections"
+              href={buildCollectionsHref({
+                category: undefined,
+                gender: selectedGender,
+                preservedSearchParams,
+              })}
               className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.15em] transition-colors ${
                 !activeCategory
                   ? "border-[#ffffff] bg-[#8A9F6A] text-white"
@@ -82,7 +109,11 @@ export default function ProductGrid({
               return (
                 <Link
                   key={cat._id}
-                  href={`/collections?category=${encodeURIComponent(cat.slug)}`}
+                  href={buildCollectionsHref({
+                    category: cat.slug,
+                    gender: selectedGender,
+                    preservedSearchParams,
+                  })}
                   className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.15em] transition-colors ${
                     isSelected
                       ? "border-[#ffffff] bg-[#8A9F6A] text-white"

@@ -27,6 +27,7 @@ const PERFUME_CARD_FIELDS = `
   name,
   "slug": slug.current,
   category->${CATEGORY_PROJECTION},
+  gender,
   shortDescription,
   mainImage,
   hoverImage,
@@ -56,6 +57,17 @@ export const GET_PERFUMES_BY_CATEGORY = `
   *[
     ${PUBLIC_PERFUME_FILTER} &&
     category->slug.current == $categorySlug
+  ]
+  | order(displayOrder asc, name asc) {
+    ${PERFUME_CARD_FIELDS}
+  }
+`
+
+export const GET_FILTERED_PERFUMES = `
+  *[
+    ${PUBLIC_PERFUME_FILTER} &&
+    ($categorySlug == null || category->slug.current == $categorySlug) &&
+    ($gender == null || gender == $gender)
   ]
   | order(displayOrder asc, name asc) {
     ${PERFUME_CARD_FIELDS}

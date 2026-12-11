@@ -7,6 +7,10 @@ export type PerfumeImage = Omit<SanityImageObject, 'asset'> & {
   altText?: string | null
 }
 
+export const PERFUME_GENDERS = ['him', 'her', 'unisex'] as const
+
+export type PerfumeGender = (typeof PERFUME_GENDERS)[number]
+
 export interface PerfumeCategory {
   _id: string
   name: string
@@ -47,6 +51,7 @@ export interface PerfumeListItem {
   name: string
   slug: string
   category: PerfumeCategory
+  gender?: PerfumeGender | null
   shortDescription: string
   mainImage: PerfumeImage | null
   hoverImage: PerfumeImage | null

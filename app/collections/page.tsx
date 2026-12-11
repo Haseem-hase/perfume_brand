@@ -1,26 +1,55 @@
 import { Suspense } from "react";
 import ProductGrid from "@/components/collection/ProductGrid";
 import { getAllCategories } from "@/services/category.service";
-import {
-  getAllPerfumes,
-  getPerfumesByCategory,
-} from "@/services/perfume.service";
+import { getAllPerfumes } from "@/services/perfume.service";
+import { PERFUME_GENDERS, type PerfumeGender } from "@/types/perfume.types";
+
+type SearchParamsRecord = Record<string, string | string[] | undefined>;
 
 interface CollectionsPageProps {
-  searchParams: Promise<{
-    category?: string;
-  }>;
+  searchParams: Promise<SearchParamsRecord>;
+}
+
+function getFirstParam(value: string | string[] | undefined): string | undefined {
+  if (Array.isArray(value)) return value[0];
+  return value;
+}
+
+function parseGenderParam(
+  value: string | string[] | undefined
+): PerfumeGender | undefined {
+  const normalized = getFirstParam(value)?.trim().toLowerCase();
+  if (!normalized) return undefined;
+  return PERFUME_GENDERS.includes(normalized as PerfumeGender)
+    ? (normalized as PerfumeGender)
+    : undefined;
 }
 
 async function CollectionsContent({ searchParams }: CollectionsPageProps) {
-  const { category } = await searchParams;
-  const activeCategorySlug = category?.trim() || undefined;
+  const resolvedParams = await searchParams;
+  const activeCategorySlug = getFirstParam(resolvedParams.category)?.trim() || undefined;
+  const activeGender = parseGenderParam(resolvedParams.gender);
+
+  const preservedSearchParams: [string, string][] = [];
+  for (const [key, rawValue] of Object.entries(resolvedParams)) {
+    if (key === "category" || key === "gender" || rawValue === undefined) {
+      continue;
+    }
+    if (Array.isArray(rawValue)) {
+      for (const item of rawValue) {
+        if (item) preservedSearchParams.push([key, item]);
+      }
+    } else if (rawValue) {
+      preservedSearchParams.push([key, rawValue]);
+    }
+  }
 
   const [categories, perfumes] = await Promise.all([
     getAllCategories(),
-    activeCategorySlug
-      ? getPerfumesByCategory(activeCategorySlug)
-      : getAllPerfumes(),
+    getAllPerfumes({
+      categorySlug: activeCategorySlug,
+      gender: activeGender,
+    }),
   ]);
 
   return (
@@ -28,6 +57,8 @@ async function CollectionsContent({ searchParams }: CollectionsPageProps) {
       perfumes={perfumes}
       categories={categories}
       selectedCategorySlug={activeCategorySlug}
+      selectedGender={activeGender}
+      preservedSearchParams={preservedSearchParams}
     />
   );
 }
