@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, ShoppingBag } from "lucide-react";
 import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
 import type { PerfumeListItem } from "@/types/perfume.types";
 
@@ -112,14 +111,14 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
                 </Link>
 
                 {/* Wishlist Visual Button */}
-                <button
+                {/* <button
                   type="button"
                   aria-disabled="true"
                   className="absolute top-6 right-6 z-20 w-10 h-10 rounded-full bg-white flex items-center justify-center hover:bg-gray-100 transition-colors"
                   aria-label="Add to wishlist"
                 >
                   <Heart className="w-5 h-5 text-gray-700" />
-                </button>
+                </button> */}
 
                 {/* Price and Add to Cart Buttons */}
                 <div className="flex gap-3">
@@ -143,16 +142,14 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
                     )}
                   </Link>
 
-                  {/* Non-functional Add to Cart Button */}
-                  <button
-                    type="button"
-                    aria-disabled="true"
+                  {/* View Details Link */}
+                  <Link
+                    href={`/collections/${encodeURIComponent(product.slug)}`}
                     className="flex-1 h-12 rounded-full text-white text-sm font-semibold flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
                     style={{ backgroundColor: MAROON }}
                   >
-                    <ShoppingBag className="w-4 h-4" strokeWidth={2} />
-                    Add to Cart
-                  </button>
+                    View Details
+                  </Link>
                 </div>
               </div>
             );
