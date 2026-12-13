@@ -113,11 +113,11 @@ export default function ProductCard({
         {hasPrice && (
           <div className="shrink-0 text-right">
             <p className={`${displayFontClass} text-base sm:text-xl font-medium text-neutral-900`}>
-              ${price}
+              ₹{price}
             </p>
             {hasDiscount && originalPrice !== null && (
               <p className="text-xs text-neutral-400 line-through">
-                ${originalPrice}
+                ₹{originalPrice}
               </p>
             )}
           </div>

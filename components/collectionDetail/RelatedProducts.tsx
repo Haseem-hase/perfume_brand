@@ -131,10 +131,10 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
                   >
                     {hasPrice && variant ? (
                       <>
-                        <span>${variant.price}</span>
+                        <span>₹{variant.price}</span>
                         {hasDiscount && variant.originalPrice !== null && (
                           <span className="text-xs opacity-75 line-through">
-                            ${variant.originalPrice}
+                            ₹{variant.originalPrice}
                           </span>
                         )}
                       </>
