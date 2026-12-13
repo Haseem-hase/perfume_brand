@@ -14,6 +14,11 @@ import type { PerfumeDetails } from "@/types/perfume.types";
 
 const MAROON = "#8A9F6A";
 const MAROON_DARK = "#8A9F6A";
+const WHATSAPP_NUMBER = "919567728051";
+
+function formatPrice(value: number): string {
+  return Number.isInteger(value) ? String(value) : value.toFixed(2);
+}
 
 type ProductDetailProps = {
   perfume: PerfumeDetails;
@@ -52,6 +57,57 @@ export default function ProductDetailPage({ perfume }: ProductDetailProps) {
     height: 1125,
     quality: 85,
   });
+
+  const whatsappUrl = useMemo(() => {
+    const shareImageUrl =
+      mainImageUrl ||
+      buildSanityImageUrl(perfume.mainImage, {
+        width: 900,
+        height: 1125,
+        quality: 85,
+      });
+
+    const lines = [
+      "Hello Olour Perfumes, I would like to buy:",
+      "",
+      `Product: ${perfume.name}`,
+      `Category: ${perfume.category.name}`,
+    ];
+
+    if (perfume.shortDescription?.trim()) {
+      lines.push(`Details: ${perfume.shortDescription.trim()}`);
+    }
+
+    if (selectedVariant?.size) {
+      lines.push(`Size: ${selectedVariant.size}`);
+    }
+
+    lines.push(`Quantity: ${quantity}`);
+
+    if (price !== null) {
+      lines.push(`Unit Price: $${formatPrice(price)}`);
+      lines.push(`Total Price: $${formatPrice(price * quantity)}`);
+    } else {
+      lines.push("Price: Pricing currently unavailable");
+    }
+
+    if (shareImageUrl) {
+      lines.push(`Image: ${shareImageUrl}`);
+    }
+
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      lines.join("\n")
+    )}`;
+  }, [
+    mainImageUrl,
+    perfume.mainImage,
+    perfume.name,
+    perfume.category.name,
+    perfume.shortDescription,
+    selectedVariant,
+    quantity,
+    price,
+  ]);
 
   const handleQuantityChange = (action: "increment" | "decrement") => {
     if (action === "increment") setQuantity((prev) => prev + 1);
@@ -270,7 +326,7 @@ export default function ProductDetailPage({ perfume }: ProductDetailProps) {
               )}
             </div>
 
-            {/* Quantity and Non-functional Add to Cart */}
+            {/* Quantity and Buy Now via WhatsApp */}
             <div className="mt-8 flex items-center gap-4">
               <div
                 className="flex items-center justify-between w-[75px] h-10 rounded-full border px-3 text-xs font-medium"
@@ -280,7 +336,7 @@ export default function ProductDetailPage({ perfume }: ProductDetailProps) {
                   type="button"
                   aria-label="Decrease quantity"
                   onClick={() => handleQuantityChange("decrement")}
-                  className="hover:opacity-60 transition-opacity"
+                  className="hover:opacity-60 transition-opacity cursor-pointer"
                 >
                   -
                 </button>
@@ -289,21 +345,22 @@ export default function ProductDetailPage({ perfume }: ProductDetailProps) {
                   type="button"
                   aria-label="Increase quantity"
                   onClick={() => handleQuantityChange("increment")}
-                  className="hover:opacity-60 transition-opacity"
+                  className="hover:opacity-60 transition-opacity cursor-pointer"
                 >
                   +
                 </button>
               </div>
 
-              <button
-                type="button"
-                aria-disabled="true"
-                className="flex-1 h-10 rounded-full text-white text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 h-10 rounded-full text-white text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
                 style={{ backgroundColor: MAROON }}
               >
                 <ShoppingBag className="w-3.5 h-3.5" strokeWidth={2} />
-                Add To Cart
-              </button>
+                Buy Now
+              </a>
             </div>
           </div>
         </div>
