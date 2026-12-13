@@ -110,7 +110,7 @@ export default function BestSellersSection({
                     )}
 
                     {/* Wishlist Heart Icon */}
-                    <button
+                    {/* <button
                       type="button"
                       onClick={(e) => toggleWishlist(product._id, e)}
                       aria-label={
@@ -126,7 +126,7 @@ export default function BestSellersSection({
                         }`}
                         strokeWidth={1.5}
                       />
-                    </button>
+                    </button> */}
                   </div>
 
                   {/* Product Details */}

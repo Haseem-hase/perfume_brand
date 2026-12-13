@@ -13,7 +13,6 @@ import type { CategoryBentoCard } from "@/types/categoryBentoCard.types";
 
 type SmallCard = {
   title: string;
-  href: string;
   image: string;
   bg: string; // tailwind gradient classes
 };
@@ -21,25 +20,21 @@ type SmallCard = {
 const smallCards: SmallCard[] = [
   {
     title: "Perfume",
-    href: "/perfume",
     image: "/assets/Images/perfume1.webp",
     bg: "from-[#efe3d6] to-[#d9bfa8]",
   },
   {
     title: "Body care",
-    href: "/body",
     image: "/assets/Images/perfume1.webp",
     bg: "from-[#f3e8dc] to-[#e2cdb8]",
   },
   {
     title: "Home",
-    href: "/home",
     image: "/assets/Images/perfume1.webp",
     bg: "from-[#d9c2ac] to-[#b99a82]",
   },
   {
     title: "Gift sets",
-    href: "/gifts",
     image: "/assets/Images/perfume1.webp",
     bg: "from-[#e6d6c6] to-[#c8ad96]",
   },
@@ -47,9 +42,8 @@ const smallCards: SmallCard[] = [
 
 function SmallCardItem({ card }: { card: SmallCard }) {
   return (
-    <Link
-      href={card.href}
-      className={`group relative flex flex-col aspect-[4/4.4] overflow-hidden rounded-2xl bg-gradient-to-br ${card.bg} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage`}
+    <div
+      className={`group relative flex flex-col aspect-[4/4.4] overflow-hidden rounded-2xl bg-gradient-to-br ${card.bg}`}
     >
       <Image
         src={card.image}
@@ -59,14 +53,11 @@ function SmallCardItem({ card }: { card: SmallCard }) {
         className="object-cover object-right transition-transform duration-700 ease-out group-hover:scale-105"
       />
       <div className="relative z-10 flex flex-1 flex-col justify-end p-5 text-white">
-        <div className="flex items-center gap-2">
-          <h3 className="text-lg sm:text-2xl font-bold leading-tight uppercase whitespace-nowrap">
-            {card.title}
-          </h3>
-          <ArrowRight className="size-4 sm:size-5 shrink-0 transition-transform group-hover:translate-x-1" />
-        </div>
+        <h3 className="text-lg sm:text-2xl font-bold leading-tight uppercase whitespace-nowrap">
+          {card.title}
+        </h3>
       </div>
-    </Link>
+    </div>
   );
 }
 

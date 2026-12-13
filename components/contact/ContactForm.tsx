@@ -1,19 +1,21 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import {
+  MESSAGE_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+  NAME_MIN_LENGTH,
+  validateContactInput,
+} from "@/lib/validation/contactEnquiry";
+import type {
+  ContactApiErrorResponse,
+  ContactApiSuccessResponse,
+  ContactEnquiryFieldErrors,
+} from "@/types/contactEnquiry.types";
 
 const ACCENT = "#8A9F6A";
-
-const SERVICES = [
-  "Website",
-  "Web App",
-  "UI/UX Design",
-  "API & Backend",
-  "Animation & 3D",
-  "Other",
-];
 
 const SOCIALS = [
   {
@@ -77,44 +79,115 @@ type FormState = {
   email: string;
   phone: string;
   message: string;
+  website: string;
 };
 
-const initialForm: FormState = { name: "", email: "", phone: "", message: "" };
+const initialForm: FormState = {
+  name: "",
+  email: "",
+  phone: "",
+  message: "",
+  website: "",
+};
+
+const DEFAULT_SUCCESS_MESSAGE =
+  "Thank you for contacting us! Our team will get back to you soon.";
+const DEFAULT_ERROR_MESSAGE =
+  "Unable to submit your enquiry. Please try again later.";
 
 export default function Contact() {
-  const [selected, setSelected] = useState<string[]>([]);
   const [form, setForm] = useState<FormState>(initialForm);
+  const [fieldErrors, setFieldErrors] = useState<ContactEnquiryFieldErrors>(
+    {}
+  );
+  const [feedbackMessage, setFeedbackMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle"
   );
-
-  const toggleService = (service: string) =>
-    setSelected((prev) =>
-      prev.includes(service)
-        ? prev.filter((s) => s !== service)
-        : [...prev, service]
-    );
+  const isSubmittingRef = useRef(false);
 
   const onChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  ) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (name in fieldErrors) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[name as keyof ContactEnquiryFieldErrors];
+        return next;
+      });
+    }
+    if (status === "sent" || status === "error") {
+      setStatus("idle");
+      setFeedbackMessage("");
+    }
+  };
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (isSubmittingRef.current || status === "sending") {
+      return;
+    }
+
+    const validation = validateContactInput(form);
+    if (!validation.valid) {
+      setFieldErrors(validation.fieldErrors);
+      setFeedbackMessage(validation.error);
+      setStatus("error");
+      return;
+    }
+
+    isSubmittingRef.current = true;
+    setFieldErrors({});
+    setFeedbackMessage("");
     setStatus("sending");
+
     try {
-      // TODO: point this at your own endpoint (e.g. app/api/contact/route.ts)
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, services: selected }),
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          message: form.message,
+          website: form.website,
+        }),
       });
-      if (!res.ok) throw new Error("Request failed");
+
+      let data: ContactApiSuccessResponse | ContactApiErrorResponse | null =
+        null;
+      try {
+        data = (await res.json()) as
+          | ContactApiSuccessResponse
+          | ContactApiErrorResponse;
+      } catch {
+        data = null;
+      }
+
+      if (!res.ok || !data || !data.success) {
+        if (data && !data.success && data.fieldErrors) {
+          setFieldErrors(data.fieldErrors);
+        }
+        setFeedbackMessage(
+          data && !data.success && data.error
+            ? data.error
+            : DEFAULT_ERROR_MESSAGE
+        );
+        setStatus("error");
+        return;
+      }
+
       setStatus("sent");
+      setFeedbackMessage(data.message || DEFAULT_SUCCESS_MESSAGE);
       setForm(initialForm);
-      setSelected([]);
+      setFieldErrors({});
     } catch {
+      setFeedbackMessage(DEFAULT_ERROR_MESSAGE);
       setStatus("error");
+    } finally {
+      isSubmittingRef.current = false;
     }
   };
 
@@ -211,7 +284,11 @@ export default function Contact() {
           you with?
         </h2>
 
-        <form onSubmit={onSubmit} className="mt-5 sm:mt-8 lg:mt-[3.5vh]">
+        <form
+          onSubmit={onSubmit}
+          noValidate
+          className="mt-5 sm:mt-8 lg:mt-[3.5vh]"
+        >
           {/* <fieldset>
             <legend className="mb-4 text-sm text-white">
               I&apos;m interested in
@@ -239,20 +316,42 @@ export default function Contact() {
           </fieldset> */}
 
           <div className="mt-4 sm:mt-6 space-y-4 sm:space-y-5 lg:mt-[2.5vh] lg:space-y-[2vh]">
+            <div aria-hidden="true" className="sr-only">
+              <label htmlFor="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={form.website}
+                onChange={onChange}
+              />
+            </div>
+
             <div className="relative">
               <input
                 id="name"
                 name="name"
                 type="text"
                 required
+                minLength={NAME_MIN_LENGTH}
+                maxLength={NAME_MAX_LENGTH}
                 placeholder="Your Name"
                 value={form.name}
                 onChange={onChange}
+                aria-invalid={Boolean(fieldErrors.name)}
+                aria-describedby={fieldErrors.name ? "name-error" : undefined}
                 className={fieldClass}
               />
               <label htmlFor="name" className={labelClass}>
                 Your Name
               </label>
+              {fieldErrors.name && (
+                <p id="name-error" className="mt-1.5 text-xs text-red-400">
+                  {fieldErrors.name}
+                </p>
+              )}
             </div>
 
             <div className="relative">
@@ -264,11 +363,18 @@ export default function Contact() {
                 placeholder="E-mail"
                 value={form.email}
                 onChange={onChange}
+                aria-invalid={Boolean(fieldErrors.email)}
+                aria-describedby={fieldErrors.email ? "email-error" : undefined}
                 className={fieldClass}
               />
               <label htmlFor="email" className={labelClass}>
                 E-mail
               </label>
+              {fieldErrors.email && (
+                <p id="email-error" className="mt-1.5 text-xs text-red-400">
+                  {fieldErrors.email}
+                </p>
+              )}
             </div>
 
             <div className="relative">
@@ -276,14 +382,22 @@ export default function Contact() {
                 id="phone"
                 name="phone"
                 type="tel"
+                required
                 placeholder="Phone"
                 value={form.phone}
                 onChange={onChange}
+                aria-invalid={Boolean(fieldErrors.phone)}
+                aria-describedby={fieldErrors.phone ? "phone-error" : undefined}
                 className={fieldClass}
               />
               <label htmlFor="phone" className={labelClass}>
                 Phone
               </label>
+              {fieldErrors.phone && (
+                <p id="phone-error" className="mt-1.5 text-xs text-red-400">
+                  {fieldErrors.phone}
+                </p>
+              )}
             </div>
 
             <div className="relative">
@@ -292,14 +406,24 @@ export default function Contact() {
                 name="message"
                 rows={3}
                 required
+                maxLength={MESSAGE_MAX_LENGTH}
                 placeholder="Message"
                 value={form.message}
                 onChange={onChange}
+                aria-invalid={Boolean(fieldErrors.message)}
+                aria-describedby={
+                  fieldErrors.message ? "message-error" : undefined
+                }
                 className={`${fieldClass} resize-none`}
               />
               <label htmlFor="message" className={labelClass}>
                 Message
               </label>
+              {fieldErrors.message && (
+                <p id="message-error" className="mt-1.5 text-xs text-red-400">
+                  {fieldErrors.message}
+                </p>
+              )}
             </div>
           </div>
 
@@ -314,12 +438,12 @@ export default function Contact() {
           <p role="status" aria-live="polite" className="mt-4 min-h-5 text-sm">
             {status === "sent" && (
               <span className="text-[#8A9F6A]">
-                Message sent. I&apos;ll get back to you soon.
+                {feedbackMessage || DEFAULT_SUCCESS_MESSAGE}
               </span>
             )}
             {status === "error" && (
               <span className="text-red-400">
-                Something went wrong. Please try again or email me directly.
+                {feedbackMessage || DEFAULT_ERROR_MESSAGE}
               </span>
             )}
           </p>
