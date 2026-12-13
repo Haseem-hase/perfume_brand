@@ -104,15 +104,15 @@ export function TestimonialCards({ className }: { className?: string }) {
           style={{ rotate: rotations[idx % rotations.length] }}
           whileHover={{ scale: 1.1, rotate: 0, zIndex: 100 }}
           whileTap={{ scale: 1.1, rotate: 0, zIndex: 100 }}
-          className="relative w-72 shrink-0 snap-center overflow-hidden rounded-xl border border-neutral-100 bg-white p-1 md:-mr-4"
+          className="relative w-72 shrink-0 snap-center overflow-hidden rounded-xl border border-neutral-300 bg-white p-1 md:-mr-4"
         >
-          <img
+          {/* <img
             src={t.avatar}
             alt={t.name}
             width={500}
             height={500}
             className="h-40 w-full rounded-lg object-cover"
-          />
+          /> */}
           <div className="p-4">
             {/* Star Rating */}
             <div className="flex gap-1 mb-3">
