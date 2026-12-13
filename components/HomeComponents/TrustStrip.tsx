@@ -29,7 +29,7 @@ function ShippingBoxIcon() {
 const trustItems = [
   {
     title: "FREE SHIPPING",
-    subtitle: "On orders over $49",
+    subtitle: "On orders over ₹49",
     icon: "shipping" as const,
   },
   {

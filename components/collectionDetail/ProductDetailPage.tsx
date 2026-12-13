@@ -85,8 +85,8 @@ export default function ProductDetailPage({ perfume }: ProductDetailProps) {
     lines.push(`Quantity: ${quantity}`);
 
     if (price !== null) {
-      lines.push(`Unit Price: $${formatPrice(price)}`);
-      lines.push(`Total Price: $${formatPrice(price * quantity)}`);
+      lines.push(`Unit Price: ₹${formatPrice(price)}`);
+      lines.push(`Total Price: ₹${formatPrice(price * quantity)}`);
     } else {
       lines.push("Price: Pricing currently unavailable");
     }
@@ -257,11 +257,11 @@ export default function ProductDetailPage({ perfume }: ProductDetailProps) {
                   className="text-xl font-bold"
                   style={{ color: MAROON_DARK }}
                 >
-                  ${price}
+                  ₹{price}
                 </span>
                 {hasDiscount && originalPrice !== null && (
                   <span className="text-sm font-semibold text-gray-500 line-through">
-                    ${originalPrice}
+                    ₹{originalPrice}
                   </span>
                 )}
                 {discountPercentage !== null && (

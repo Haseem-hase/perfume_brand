@@ -72,7 +72,7 @@ export default function SignatureFavoritesSection({
                 quality: 80,
               });
               const formattedPrice =
-                product.price !== null ? `$${product.price.toFixed(2)}` : null;
+                product.price !== null ? `₹${product.price.toFixed(2)}` : null;
 
               return (
                 <Link
