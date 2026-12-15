@@ -1,12 +1,30 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { Search } from "lucide-react";
 
+const GlobalSearch = dynamic(() => import("@/components/Search/GlobalSearch"), {
+  ssr: false,
+});
+
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [hasOpenedSearch, setHasOpenedSearch] = useState(false);
+  const searchTriggerRef = useRef<HTMLButtonElement>(null);
+
+  const handleCloseSearch = useCallback(() => {
+    setIsSearchOpen(false);
+  }, []);
+
+  const handleToggleSearch = () => {
+    setHasOpenedSearch(true);
+    setIsMobileMenuOpen(false);
+    setIsSearchOpen((prev) => !prev);
+  };
 
   const navigationItems = [
     { name: "Home", href: "/" },
@@ -32,7 +50,7 @@ export default function Header() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-          isMobileMenuOpen
+          isMobileMenuOpen || isSearchOpen
             ? "bg-white border-transparent"
             : "bg-white/95 backdrop-blur-xl"
         }`}
@@ -42,7 +60,10 @@ export default function Header() {
             {/* Logo - fades out slightly when menu opens just like Apple */}
             <Link
               href="/"
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                setIsSearchOpen(false);
+              }}
               className={`flex items-center text-dark transition-opacity duration-300 z-50 ${
                 isMobileMenuOpen
                   ? "opacity-0 pointer-events-none md:opacity-100 md:pointer-events-auto"
@@ -66,6 +87,7 @@ export default function Header() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
+                    onClick={() => setIsSearchOpen(false)}
                     className="text-sm font-bold text-dark uppercase"
                   >
                     {item.name}
@@ -85,8 +107,13 @@ export default function Header() {
                 }`}
               >
                 <button
+                  ref={searchTriggerRef}
                   type="button"
-                  aria-label="Search"
+                  onClick={handleToggleSearch}
+                  aria-label={isSearchOpen ? "Close search" : "Open search"}
+                  aria-expanded={isSearchOpen}
+                  aria-controls="global-search-panel"
+                  aria-haspopup="dialog"
                   className="text-dark transition-opacity hover:opacity-70 cursor-pointer"
                 >
                   <Search size={18} strokeWidth={1.6} />
@@ -96,7 +123,10 @@ export default function Header() {
               {/* Apple-style Two-Line Animated Hamburger Button (Mobile Only) */}
               <button
                 type="button"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                onClick={() => {
+                  setIsSearchOpen(false);
+                  setIsMobileMenuOpen(!isMobileMenuOpen);
+                }}
                 aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={isMobileMenuOpen}
                 className="relative flex md:hidden h-8 w-8 items-center justify-center text-dark focus:outline-none -mr-2"
@@ -155,6 +185,15 @@ export default function Header() {
           </ul>
         </div>
       </div>
+      {hasOpenedSearch && (
+        <Suspense fallback={null}>
+          <GlobalSearch
+            isOpen={isSearchOpen}
+            onClose={handleCloseSearch}
+            triggerRef={searchTriggerRef}
+          />
+        </Suspense>
+      )}
     </>
   );
 }
