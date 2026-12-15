@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Search, ShoppingBag } from "lucide-react";
+import { Search } from "lucide-react";
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -76,19 +76,20 @@ export default function Header() {
 
             {/* Right Icons & Mobile Hamburger */}
             <div className="flex items-center gap-5 md:gap-4 z-50">
-              {/* Search & Bag fade out on mobile when drawer opens */}
+              {/* Search icon fades out on mobile when drawer opens */}
               <div
-                className={`flex items-center gap-5 md:gap-4 transition-opacity duration-200 ${
+                className={`flex items-center transition-opacity duration-200 ${
                   isMobileMenuOpen
                     ? "opacity-0 pointer-events-none md:opacity-100 md:pointer-events-auto"
                     : "opacity-100"
                 }`}
               >
-                <button aria-label="Search" className="text-dark font-bold">
-                  <Search size={16} strokeWidth={1.5} />
-                </button>
-                <button aria-label="Shopping bag" className="text-dark">
-                  <ShoppingBag size={16} strokeWidth={1.5} />
+                <button
+                  type="button"
+                  aria-label="Search"
+                  className="text-dark transition-opacity hover:opacity-70 cursor-pointer"
+                >
+                  <Search size={18} strokeWidth={1.6} />
                 </button>
               </div>
 
