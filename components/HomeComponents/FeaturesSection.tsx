@@ -25,43 +25,49 @@ export default function FeaturesSection() {
   ];
 
   return (
-    <section className="bg-[#8A9F6A] py-10 md:py-16 px-10">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+    <div
+      aria-label="Key Features"
+      className="w-full border-t border-white/20 bg-[#0B0B0D]/35 px-4 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl backdrop-saturate-150 sm:px-6 sm:py-3 md:px-10 md:py-3.5"
+    >
+      <div className="w-full">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-y-2 md:gap-y-0">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             const isNotLast = index < features.length - 1;
-            const isLeftColMd = index % 2 === 0;
-            const isTopRowMd = index < 2;
+            const isLeftColMobile = index % 2 === 0;
+            const isTopRowMobile = index < 2;
 
             return (
               <div
                 key={index}
-                className={`flex flex-col items-center text-center px-6 lg:px-8 py-6 lg:py-2 border-white/30 ${
-                  isNotLast ? "border-b lg:border-b-0 lg:border-r" : ""
-                } ${isLeftColMd ? "md:border-r" : ""} ${
-                  isTopRowMd ? "md:border-b" : "md:border-b-0"
+                className={`flex items-center gap-3 sm:gap-3.5 py-1 border-white/15 md:px-4 lg:px-6 md:first:pl-0 md:last:pr-0 ${
+                  isNotLast ? "md:border-r" : ""
+                } ${isLeftColMobile ? "border-r pl-0 pr-2.5 sm:pr-4" : "pl-2.5 pr-0 sm:pl-4"} ${
+                  isTopRowMobile ? "border-b md:border-b-0" : ""
                 }`}
               >
                 {/* Icon */}
-                <div className="mb-4">
-                  <Icon size={48} className="text-white" strokeWidth={1.5} />
+                <Icon
+                  className="h-7 w-7 sm:h-8 sm:w-8 md:h-9 md:w-9 lg:h-10 lg:w-10 shrink-0 text-white"
+                  strokeWidth={1.5}
+                />
+
+                <div className="min-w-0 text-left">
+                  {/* Title */}
+                  <h3 className="text-white text-xs sm:text-sm font-semibold leading-tight">
+                    {feature.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="mt-0.5 text-white/90 text-[10px] sm:text-xs leading-snug line-clamp-2">
+                    {feature.description}
+                  </p>
                 </div>
-
-                {/* Title */}
-                <h3 className="text-white text-lg font-semibold mb-3">
-                  {feature.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-white/90 text-sm leading-relaxed">
-                  {feature.description}
-                </p>
               </div>
             );
           })}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

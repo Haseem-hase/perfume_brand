@@ -29,8 +29,8 @@ export default function Header() {
   const navigationItems = [
     { name: "Home", href: "/" },
     { name: "Collection", href: "/collections" },
-    { name: "Our Story", href: "/our-story" },
     { name: "Find Your Scent", href: "/find-your-scent" },
+    { name: "Our Story", href: "/our-story" },
     { name: "Contact", href: "/contact-us" },
   ];
 
@@ -83,17 +83,25 @@ export default function Header() {
 
             {/* Desktop Navigation Links (Unchanged on md and above) */}
             <ul className="hidden md:flex items-center gap-8">
-              {navigationItems.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setIsSearchOpen(false)}
-                    className="text-sm font-bold text-dark uppercase"
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
+              {navigationItems.map((item) => {
+                const isFindScent = item.href === "/find-your-scent";
+
+                return (
+                  <li key={item.name}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setIsSearchOpen(false)}
+                      className={`text-sm font-bold uppercase ${
+                        isFindScent
+                          ? "find-scent-glow inline-block transition-transform duration-300 hover:scale-105"
+                          : "text-dark"
+                      }`}
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
 
             {/* Right Icons & Mobile Hamburger */}
@@ -176,7 +184,11 @@ export default function Header() {
                 <Link
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-[26px] font-semibold tracking-tight text-dark uppercase hover:opacity-70 transition-opacity"
+                  className={`block text-[26px] font-semibold tracking-tight uppercase transition-opacity hover:opacity-70 ${
+                    item.href === "/find-your-scent"
+                      ? "find-scent-glow w-fit font-bold"
+                      : "text-dark"
+                  }`}
                 >
                   {item.name}
                 </Link>
