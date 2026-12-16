@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import FeaturesSection from "@/components/HomeComponents/FeaturesSection";
 
 export default function ScentsOfColoursSection() {
   return (
@@ -14,7 +15,7 @@ export default function ScentsOfColoursSection() {
         muted
         playsInline
         preload="metadata"
-        className="block h-auto min-h-[380px] w-full object-cover sm:min-h-[460px] md:min-h-0"
+        className="block h-auto min-h-[460px] w-full object-cover sm:min-h-[520px] md:min-h-0"
       />
 
       {/* Editorial gradient scrim for crisp contrast on the left */}
@@ -24,8 +25,8 @@ export default function ScentsOfColoursSection() {
       />
 
       {/* Left-centered editorial overlay */}
-      <div className="absolute inset-0 z-10 flex items-center">
-        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
+      <div className="absolute inset-0 z-10 flex items-center pb-28 sm:pb-32 md:pb-20">
+        <div className="w-full px-4 sm:px-6 md:px-10">
           <div className="max-w-xl lg:max-w-3xl text-left">
             {/* <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#C8A464] sm:text-xs md:text-sm lg:text-base">
               The Chromatic Collection
@@ -40,7 +41,7 @@ export default function ScentsOfColoursSection() {
               Colours
             </h2>
 
-            <p className="mt-4 max-w-[38ch] text-sm font-medium leading-relaxed text-[#F5EFE6]/90 sm:text-base md:mt-5 md:text-xl md:font-semibold lg:max-w-[42ch] lg:text-2xl xl:text-[1.65rem]">
+            <p className="mt-3 max-w-[36ch] text-xs font-medium leading-relaxed text-[#F5EFE6]/90 sm:text-sm md:mt-4 md:text-base lg:max-w-[40ch] lg:text-lg">
               <Link
                 href="/find-your-scent"
                 aria-label="Find your scent — Every shade holds a mood. Step into our chromatic spectrum and uncover the fragrance crafted for your aura."
@@ -48,11 +49,11 @@ export default function ScentsOfColoursSection() {
               >
                 Every shade holds a mood. Step into our chromatic spectrum and
                 uncover the fragrance crafted for your{" "}
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <span className="inline-flex items-center gap-1 whitespace-nowrap">
                   aura.
                   <ArrowUpRight
                     aria-hidden="true"
-                    className="inline-block h-4 w-4 text-[#C8A464] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 sm:h-5 sm:w-5 lg:h-6 lg:w-6"
+                    className="inline-block h-3.5 w-3.5 text-[#C8A464] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 sm:h-4 sm:w-4 lg:h-5 lg:w-5"
                     strokeWidth={2}
                   />
                 </span>
@@ -60,6 +61,11 @@ export default function ScentsOfColoursSection() {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Compact Features Strip Overlaid at Bottom Edge */}
+      <div className="absolute inset-x-0 bottom-0 z-20">
+        <FeaturesSection />
       </div>
     </section>
   );

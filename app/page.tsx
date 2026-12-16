@@ -2,7 +2,6 @@ import { Suspense } from 'react'
 import HeroSection from '@/components/HomeComponents/HeroSection'
 import PopularProducts from '@/components/HomeComponents/PopularProducts'
 import ScentsOfColoursSection from '@/components/HomeComponents/ScentsOfColoursSection'
-import FeaturesSection from '@/components/HomeComponents/FeaturesSection'
 import CategoryBento from '@/components/HomeComponents/CategoryBento'
 import ShopByGender from '@/components/HomeComponents/ShopByGender'
 import SignatureFavoritesSection from '@/components/HomeComponents/SignatureFavoritesSection'
@@ -158,8 +157,6 @@ export default function Page() {
       </HomeSectionErrorBoundary>
 
       <ScentsOfColoursSection />
-
-      <FeaturesSection />
 
       <HomeSectionErrorBoundary fallback={<CategoryBento wideCards={[]} />}>
         <Suspense fallback={<CategoryBento wideCards={[]} />}>
