@@ -35,3 +35,45 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+@keyframes scent-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 6px rgba(214, 86, 138, 0.45))
+      drop-shadow(0 0 14px rgba(122, 79, 224, 0.28));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 8px rgba(47, 111, 217, 0.5))
+      drop-shadow(0 0 16px rgba(31, 174, 131, 0.35));
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 6px rgba(214, 86, 138, 0.45))
+      drop-shadow(0 0 14px rgba(122, 79, 224, 0.28));
+  }
+}
+
+.find-scent-glow {
+  background-image: linear-gradient(
+    90deg,
+    #b85d19,
+    #d6568a,
+    #7a4fe0,
+    #2f6fd9,
+    #188f6b,
+    #b85d19
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: scent-gradient-flow 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .find-scent-glow {
+    animation: none;
+    filter: drop-shadow(0 0 6px rgba(214, 86, 138, 0.4));
+  }
+}
