@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export default function OurStoryCraftSection() {
   return (
@@ -16,7 +17,7 @@ export default function OurStoryCraftSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Left Editorial Text */}
-        <div className="lg:col-span-6">
+        <ScrollReveal className="lg:col-span-6">
           <h2 className="text-5xl font-bold tracking-tight md:text-5xl xl:text-7xl uppercase text-[#8A9F6A] leading-[1.02]">
             Crafted With
             <br />
@@ -44,10 +45,10 @@ export default function OurStoryCraftSection() {
               Visit Us
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Right Side Product Still-Life Image */}
-        <div className="lg:col-span-6">
+        <ScrollReveal delay={0.08} className="lg:col-span-6">
           <div className="relative aspect-[4/3] lg:aspect-[16/11] w-full overflow-hidden rounded-2xl bg-[#EFECE3]">
             <Image
               src="/assets/Images/perfumepacket.webp"
@@ -57,7 +58,7 @@ export default function OurStoryCraftSection() {
               className="object-cover object-center"
             />
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

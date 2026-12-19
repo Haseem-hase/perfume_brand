@@ -1,11 +1,12 @@
 import Image from "next/image";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export default function OurStoryAtelierSection() {
   return (
     <section className="relative w-full bg-white py-12 md:py-16 px-4 sm:px-6 md:px-10">
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-stretch">
         {/* Left Image Card */}
-        <div className="relative w-full aspect-square lg:aspect-auto lg:min-h-[500px] overflow-hidden rounded-xl bg-[#F7F8F3]">
+        <ScrollReveal className="relative w-full aspect-square lg:aspect-auto lg:min-h-[500px] overflow-hidden rounded-xl bg-[#F7F8F3]">
           <Image
             src="/assets/Images/perfume1.webp"
             alt="Olour Perfumes artisan flacon"
@@ -13,10 +14,13 @@ export default function OurStoryAtelierSection() {
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-center"
           />
-        </div>
+        </ScrollReveal>
 
         {/* Right Editorial Info Card */}
-        <div className="relative rounded-xl bg-[#F7F8F3] px-7 py-10 sm:px-12 sm:py-14 md:px-16 md:py-16 flex flex-col justify-center">
+        <ScrollReveal
+          delay={0.08}
+          className="relative rounded-xl bg-[#F7F8F3] px-7 py-10 sm:px-12 sm:py-14 md:px-16 md:py-16 flex flex-col justify-center"
+        >
           {/* Decorative Sage Orbs & Dots (#8A9F6A) */}
           <div
             aria-hidden="true"
@@ -98,7 +102,7 @@ export default function OurStoryAtelierSection() {
               </a>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

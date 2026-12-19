@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export default function OurStoryHero() {
   return (
@@ -27,7 +28,7 @@ export default function OurStoryHero() {
         />
 
         {/* Centered Editorial Heading & Copy */}
-        <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
+        <ScrollReveal className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <h1 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-[#8A9F6A]">
             About Us
           </h1>
@@ -36,7 +37,7 @@ export default function OurStoryHero() {
             woods. Every Olour flacon is composed to settle quietly on skin and
             become an unforgettable signature.
           </p>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

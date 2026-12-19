@@ -1,4 +1,9 @@
 import Image from "next/image";
+import {
+  ScrollReveal,
+  ScrollRevealGroup,
+  ScrollRevealItem,
+} from "@/components/ui/ScrollReveal";
 
 type BenefitItem = {
   title: string;
@@ -53,7 +58,7 @@ export default function OurStoryBenefitsSection() {
     <section className="w-full bg-white py-16 md:py-24 px-4 sm:px-6 md:px-10">
       <div className="mx-auto max-w-6xl">
         {/* Centered Header */}
-        <div className="text-center">
+        <ScrollReveal className="text-center">
           <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-[#8A9F6A]">
             Benefits Of Olour
           </h2>
@@ -61,19 +66,24 @@ export default function OurStoryBenefitsSection() {
             Every fragrance is blended for depth, clarity, and comfort on skin,
             combining sustainably harvested raw materials with quiet artistry.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* 3-Column Layout: 3 Cards | Center Bottle | 3 Cards */}
         <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 items-center">
           {/* Left 3 Benefit Cards */}
-          <div className="space-y-5">
+          <ScrollRevealGroup className="space-y-5">
             {leftBenefits.map((item) => (
-              <BenefitCard key={item.title} item={item} />
+              <ScrollRevealItem key={item.title}>
+                <BenefitCard item={item} />
+              </ScrollRevealItem>
             ))}
-          </div>
+          </ScrollRevealGroup>
 
           {/* Center Isolated Perfume Bottle */}
-          <div className="relative mx-auto w-56 sm:w-64 md:w-72 aspect-square">
+          <ScrollReveal
+            delay={0.08}
+            className="relative mx-auto w-56 sm:w-64 md:w-72 aspect-square"
+          >
             <Image
               src="/assets/Images/our-story-bottle-isolated.jpg"
               alt="Olour Perfumes signature flacon"
@@ -81,14 +91,16 @@ export default function OurStoryBenefitsSection() {
               sizes="(max-width: 1024px) 288px, 288px"
               className="object-contain mix-blend-multiply"
             />
-          </div>
+          </ScrollReveal>
 
           {/* Right 3 Benefit Cards */}
-          <div className="space-y-5">
+          <ScrollRevealGroup className="space-y-5">
             {rightBenefits.map((item) => (
-              <BenefitCard key={item.title} item={item} />
+              <ScrollRevealItem key={item.title}>
+                <BenefitCard item={item} />
+              </ScrollRevealItem>
             ))}
-          </div>
+          </ScrollRevealGroup>
         </div>
       </div>
     </section>
