@@ -3,6 +3,7 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import {
   MESSAGE_MAX_LENGTH,
   NAME_MAX_LENGTH,
@@ -208,7 +209,7 @@ export default function Contact() {
           }}
         >
           {/* top row */}
-          <div className="flex flex-col gap-6 sm:gap-8 sm:flex-row sm:items-start sm:justify-between">
+          <ScrollReveal className="flex flex-col gap-6 sm:gap-8 sm:flex-row sm:items-start sm:justify-between">
             <div className="max-w-xs">
               <div className="flex h-12 w-12 sm:h-[60px] sm:w-[60px] items-center justify-center overflow-hidden">
                 <Image
@@ -245,30 +246,34 @@ export default function Contact() {
                 Send Message
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* headline */}
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight uppercase leading-[1.05] text-[#0b0f14] lg:text-[clamp(3rem,10vh,6.5rem)] break-words">
-            Every project
-            <span className="block text-[#4b5563]">starts with a plan.</span>
-          </h1>
+          <ScrollReveal delay={0.08}>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight uppercase leading-[1.05] text-[#0b0f14] lg:text-[clamp(3rem,10vh,6.5rem)] break-words">
+              Every project
+              <span className="block text-[#4b5563]">starts with a plan.</span>
+            </h1>
+          </ScrollReveal>
 
           {/* socials */}
-          <ul className="flex flex-wrap gap-3 sm:gap-4">
-            {SOCIALS.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={s.label}
-                  className="flex h-12 w-12 sm:h-[58px] sm:w-[58px] items-center justify-center rounded-full bg-[#0b0f14] text-white shadow-sm ring-1 ring-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#161e27] hover:text-[#8A9F6A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0f14]"
-                >
-                  {s.icon}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <ScrollReveal delay={0.14}>
+            <ul className="flex flex-wrap gap-3 sm:gap-4">
+              {SOCIALS.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={s.label}
+                    className="flex h-12 w-12 sm:h-[58px] sm:w-[58px] items-center justify-center rounded-full bg-[#0b0f14] text-white shadow-sm ring-1 ring-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#161e27] hover:text-[#8A9F6A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0f14]"
+                  >
+                    {s.icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </ScrollReveal>
         </div>
 
         {/* RIGHT PANEL */}
@@ -276,14 +281,17 @@ export default function Contact() {
           id="contact-form"
           className="min-w-0 scroll-mt-14 flex flex-col justify-center px-5 py-8 sm:px-10 sm:py-12 lg:px-[7%] lg:py-[3.5vh] bg-[#0b0f14]"
         >
-        <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight uppercase leading-tight text-white lg:text-[clamp(2rem,5.5vh,3.25rem)]">
-          <span className="text-white/25">What services</span>
-          <br />
-          we can support
-          <br />
-          you with?
-        </h2>
+        <ScrollReveal>
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight uppercase leading-tight text-white lg:text-[clamp(2rem,5.5vh,3.25rem)]">
+            <span className="text-white/25">What services</span>
+            <br />
+            we can support
+            <br />
+            you with?
+          </h2>
+        </ScrollReveal>
 
+        <ScrollReveal delay={0.08}>
         <form
           onSubmit={onSubmit}
           noValidate
@@ -448,6 +456,7 @@ export default function Contact() {
             )}
           </p>
         </form>
+        </ScrollReveal>
         </div>
       </div>
     </section>

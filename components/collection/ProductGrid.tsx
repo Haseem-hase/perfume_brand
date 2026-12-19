@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import ProductCard from "./ProductCard";
+import {
+  ScrollReveal,
+  ScrollRevealGroup,
+  ScrollRevealItem,
+} from "@/components/ui/ScrollReveal";
 import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
 import type { Category } from "@/types/category.types";
 import type { PerfumeGender, PerfumeListItem } from "@/types/perfume.types";
@@ -72,18 +77,21 @@ export default function ProductGrid({
       </div>
 
       {/* Editorial Hero Header */}
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pb-12 pt-16 text-center">
+      <ScrollReveal className="relative z-10 mx-auto max-w-7xl px-6 pb-12 pt-16 text-center">
         <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-5xl uppercase text-[#8A9F6A]">
           The Collection
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-neutral-500 md:text-base">
           Curated compositions, crafted in small batches from rare raw materials. Each one a quiet signature.
         </p>
-      </div>
+      </ScrollReveal>
 
       {/* Filter Bar */}
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-col gap-4 border-y border-neutral-200 py-4 sm:flex-row sm:items-center sm:justify-center">
+        <ScrollReveal
+          delay={0.06}
+          className="flex flex-col gap-4 border-y border-neutral-200 py-4 sm:flex-row sm:items-center sm:justify-center"
+        >
           {/* Category Pills */}
           <nav
             aria-label="Collection categories"
@@ -125,7 +133,7 @@ export default function ProductGrid({
               );
             })}
           </nav>
-        </div>
+        </ScrollReveal>
 
         {/* 4-Column Editorial Product Grid (2 columns on mobile) */}
         {perfumes.length === 0 ? (
@@ -133,7 +141,11 @@ export default function ProductGrid({
             No perfumes found in this collection.
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-x-3.5 gap-y-6 py-8 sm:gap-x-8 sm:gap-y-14 sm:py-14 lg:grid-cols-4">
+          <ScrollRevealGroup
+            key={`${activeCategory ?? "all"}-${selectedGender ?? "all"}`}
+            stagger={0.05}
+            className="grid grid-cols-2 gap-x-3.5 gap-y-6 py-8 sm:gap-x-8 sm:gap-y-14 sm:py-14 lg:grid-cols-4"
+          >
             {perfumes.map((perfume, index) => {
               const mainImageUrl = buildSanityImageUrl(perfume.mainImage, {
                 width: 600,
@@ -147,22 +159,23 @@ export default function ProductGrid({
               });
 
               return (
-                <ProductCard
-                  key={perfume._id}
-                  slug={perfume.slug}
-                  name={perfume.name}
-                  price={perfume.defaultVariant?.price ?? null}
-                  originalPrice={perfume.defaultVariant?.originalPrice ?? null}
-                  image={mainImageUrl}
-                  hoverImage={hoverImageUrl}
-                  imageAlt={perfume.mainImage?.altText || perfume.name}
-                  category={perfume.category.name}
-                  notes={perfume.shortDescription}
-                  priority={index < 4}
-                />
+                <ScrollRevealItem key={perfume._id}>
+                  <ProductCard
+                    slug={perfume.slug}
+                    name={perfume.name}
+                    price={perfume.defaultVariant?.price ?? null}
+                    originalPrice={perfume.defaultVariant?.originalPrice ?? null}
+                    image={mainImageUrl}
+                    hoverImage={hoverImageUrl}
+                    imageAlt={perfume.mainImage?.altText || perfume.name}
+                    category={perfume.category.name}
+                    notes={perfume.shortDescription}
+                    priority={index < 4}
+                  />
+                </ScrollRevealItem>
               );
             })}
-          </div>
+          </ScrollRevealGroup>
         )}
       </div>
     </section>

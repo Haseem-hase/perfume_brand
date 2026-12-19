@@ -2,6 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
+import {
+  ScrollReveal,
+  ScrollRevealGroup,
+  ScrollRevealItem,
+} from "@/components/ui/ScrollReveal";
 import type { CategoryBentoCard } from "@/types/categoryBentoCard.types";
 
 /**
@@ -42,7 +47,7 @@ const smallCards: SmallCard[] = [
 
 function SmallCardItem({ card }: { card: SmallCard }) {
   return (
-    <div
+    <ScrollRevealItem
       className={`group relative flex flex-col aspect-[4/4.4] overflow-hidden rounded-2xl bg-gradient-to-br ${card.bg}`}
     >
       <Image
@@ -57,7 +62,7 @@ function SmallCardItem({ card }: { card: SmallCard }) {
           {card.title}
         </h3>
       </div>
-    </div>
+    </ScrollRevealItem>
   );
 }
 
@@ -68,10 +73,12 @@ interface CategoryBentoProps {
 export default function CategoryBento({ wideCards = [] }: CategoryBentoProps) {
   return (
     <section className="px-4 sm:px-6 md:px-10">
-      <h2 className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center" style={{ color: "#8A9F6A" }}>
-        Shop By Category
-      </h2>
-      <div className="mx-auto grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <ScrollReveal>
+        <h2 className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center" style={{ color: "#8A9F6A" }}>
+          Shop By Category
+        </h2>
+      </ScrollReveal>
+      <ScrollRevealGroup className="mx-auto grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {smallCards.map((card) => (
           <SmallCardItem key={card.title} card={card} />
         ))}
@@ -89,33 +96,34 @@ export default function CategoryBento({ wideCards = [] }: CategoryBentoProps) {
               : "from-[#0c0c0c] to-[#2a211b]";
 
           return (
-            <Link
-              key={card._id}
-              href={`/collections/${encodeURIComponent(card.perfumeSlug)}`}
-              className={`group relative col-span-2 flex flex-col aspect-[8.2/4.4] overflow-hidden rounded-2xl bg-gradient-to-br ${bgGradient} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage`}
-            >
-              {imageUrl && (
-                <Image
-                  src={imageUrl}
-                  alt={card.image?.altText || card.title}
-                  fill
-                  loading="lazy"
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover object-right transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              )}
-              <div className="relative z-10 flex flex-1 flex-col justify-end p-5 text-white sm:p-7">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-lg sm:text-2xl font-bold leading-tight uppercase whitespace-nowrap">
-                    {card.title}
-                  </h3>
-                  <ArrowRight className="size-4 sm:size-5 shrink-0 transition-transform group-hover:translate-x-1" />
+            <ScrollRevealItem key={card._id} className="col-span-2">
+              <Link
+                href={`/collections/${encodeURIComponent(card.perfumeSlug)}`}
+                className={`group relative flex flex-col aspect-[8.2/4.4] overflow-hidden rounded-2xl bg-gradient-to-br ${bgGradient} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage`}
+              >
+                {imageUrl && (
+                  <Image
+                    src={imageUrl}
+                    alt={card.image?.altText || card.title}
+                    fill
+                    loading="lazy"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover object-right transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                )}
+                <div className="relative z-10 flex flex-1 flex-col justify-end p-5 text-white sm:p-7">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-lg sm:text-2xl font-bold leading-tight uppercase whitespace-nowrap">
+                      {card.title}
+                    </h3>
+                    <ArrowRight className="size-4 sm:size-5 shrink-0 transition-transform group-hover:translate-x-1" />
+                  </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
+            </ScrollRevealItem>
           );
         })}
-      </div>
+      </ScrollRevealGroup>
     </section>
   );
 }

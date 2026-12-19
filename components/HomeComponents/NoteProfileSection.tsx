@@ -3,6 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { getCategoryNoteProfiles } from "@/services/category.service";
 import { urlFor } from "@/lib/sanity/image";
+import {
+  ScrollReveal,
+  ScrollRevealGroup,
+  ScrollRevealItem,
+} from "@/components/ui/ScrollReveal";
 
 function NoteProfileSkeleton() {
   return (
@@ -24,38 +29,42 @@ async function NoteProfileGrid() {
   const categories = await getCategoryNoteProfiles();
 
   return (
-    <div className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-5 -mx-10 px-10 py-2 md:mx-0 md:px-0 md:py-0 md:overflow-visible md:grid md:grid-cols-6 md:gap-8">
+    <ScrollRevealGroup className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-5 -mx-10 px-10 py-2 md:mx-0 md:px-0 md:py-0 md:overflow-visible md:grid md:grid-cols-6 md:gap-8">
       {categories.map((category) => (
-        <Link
+        <ScrollRevealItem
           key={category._id}
-          href={`/collections?category=${encodeURIComponent(category.slug)}`}
-          className="group flex w-28 sm:w-32 shrink-0 snap-start flex-col items-center md:w-auto"
+          className="w-28 sm:w-32 shrink-0 snap-start md:w-auto"
         >
-          {/* Circular Card Frame */}
-          <div className="relative w-full aspect-square rounded-full overflow-hidden bg-[#FAF3EE] ring-1 ring-[#EAE0D8] mb-4 transition-all duration-500 group-hover:shadow-[0_12px_28px_rgba(38,37,34,0.08)] group-hover:ring-[#8A9F6A]/40">
-            {category.image?.asset && (
-              <Image
-                src={urlFor(category.image)
-                  .width(400)
-                  .height(400)
-                  .fit("crop")
-                  .auto("format")
-                  .url()}
-                alt={category.name}
-                fill
-                sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 16vw"
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-              />
-            )}
-          </div>
+          <Link
+            href={`/collections?category=${encodeURIComponent(category.slug)}`}
+            className="group flex w-full flex-col items-center"
+          >
+            {/* Circular Card Frame */}
+            <div className="relative w-full aspect-square rounded-full overflow-hidden bg-[#FAF3EE] ring-1 ring-[#EAE0D8] mb-4 transition-all duration-500 group-hover:shadow-[0_12px_28px_rgba(38,37,34,0.08)] group-hover:ring-[#8A9F6A]/40">
+              {category.image?.asset && (
+                <Image
+                  src={urlFor(category.image)
+                    .width(400)
+                    .height(400)
+                    .fit("crop")
+                    .auto("format")
+                    .url()}
+                  alt={category.name}
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 16vw"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                />
+              )}
+            </div>
 
-          {/* Uppercase Tracked Label */}
-          <h3 className="text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-[#262522] text-center transition-colors duration-300 group-hover:text-[#8A9F6A]">
-            {category.name}
-          </h3>
-        </Link>
+            {/* Uppercase Tracked Label */}
+            <h3 className="text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-[#262522] text-center transition-colors duration-300 group-hover:text-[#8A9F6A]">
+              {category.name}
+            </h3>
+          </Link>
+        </ScrollRevealItem>
       ))}
-    </div>
+    </ScrollRevealGroup>
   );
 }
 
@@ -92,12 +101,14 @@ export default function NoteProfileSection() {
       </div>
 
       <div className="relative z-10 mx-auto">
-        <h2
-          className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
-          style={{ color: "#8A9F6A" }}
-        >
-          SCENT FAMILIES
-        </h2>
+        <ScrollReveal>
+          <h2
+            className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
+            style={{ color: "#8A9F6A" }}
+          >
+            SCENT FAMILIES
+          </h2>
+        </ScrollReveal>
 
         <Suspense fallback={<NoteProfileSkeleton />}>
           <NoteProfileGrid />

@@ -1,6 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import {
+  ScrollReveal,
+  ScrollRevealGroup,
+  ScrollRevealItem,
+} from "@/components/ui/ScrollReveal";
 
 const BG = "#8A9F6A"; // footer background
 const TEXT = "#FFFFFF"; // white text
@@ -13,9 +18,9 @@ export default function Footer() {
     >
       <div className="max-w-7xl mx-auto">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
+        <ScrollRevealGroup className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
           {/* Navigation */}
-          <div>
+          <ScrollRevealItem>
             <h3 className="text-sm font-bold mb-4 opacity-80 uppercase">Navigation</h3>
             <ul className="space-y-2 text-sm opacity-70">
               <li>
@@ -34,10 +39,10 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </ScrollRevealItem>
 
           {/* Customer Support */}
-          <div>
+          <ScrollRevealItem>
             <h3 className="text-sm font-bold mb-4 opacity-80 uppercase">Customer Support</h3>
             <ul className="space-y-2 text-sm opacity-70">
               <li>
@@ -56,10 +61,10 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </ScrollRevealItem>
 
           {/* Legal Information */}
-          <div>
+          <ScrollRevealItem>
             <h3 className="text-sm font-bold mb-4 opacity-80 uppercase">Legal Information</h3>
             <ul className="space-y-2 text-sm opacity-70">
               <li>
@@ -78,10 +83,10 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </ScrollRevealItem>
 
           {/* Social Media & Messengers */}
-          <div>
+          <ScrollRevealItem>
             <h3 className="text-sm font-bold mb-4 opacity-80 uppercase">Social Media & Messengers</h3>
             <ul className="space-y-2 text-sm opacity-70">
               <li>
@@ -100,20 +105,20 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-          </div>
+          </ScrollRevealItem>
 
           {/* Brand Logo */}
-          <div className="flex items-center justify-end">
+          <ScrollRevealItem className="flex items-center justify-end">
             <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-white">
               OLOUR
             </h2>
-          </div>
-        </div>
+          </ScrollRevealItem>
+        </ScrollRevealGroup>
 
         {/* Bottom Copyright */}
-        <div className="border-t border-white/20 pt-6">
+        <ScrollReveal delay={0.15} className="border-t border-white/20 pt-6">
           <p className="text-sm opacity-70 font-bold">All Rights Reserved</p>
-        </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

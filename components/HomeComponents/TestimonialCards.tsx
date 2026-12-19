@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Star } from "lucide-react";
 
@@ -91,6 +91,8 @@ const testimonials: Testimonial[] = [
 const rotations = [-6, 4, -3, 7, -5, 3];
 
 export function TestimonialCards({ className }: { className?: string }) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div
       className={cn(
@@ -102,6 +104,14 @@ export function TestimonialCards({ className }: { className?: string }) {
         <motion.div
           key={t.name + idx}
           style={{ rotate: rotations[idx % rotations.length] }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{
+            duration: 0.5,
+            delay: prefersReducedMotion ? 0 : Math.min(idx * 0.05, 0.25),
+            ease: [0.22, 1, 0.36, 1],
+          }}
           whileHover={{ scale: 1.1, rotate: 0, zIndex: 100 }}
           whileTap={{ scale: 1.1, rotate: 0, zIndex: 100 }}
           className="relative w-72 shrink-0 snap-center overflow-hidden rounded-xl border border-neutral-300 bg-white p-1 md:-mr-4"

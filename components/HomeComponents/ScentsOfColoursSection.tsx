@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Play } from "lucide-react";
 import FeaturesSection from "@/components/HomeComponents/FeaturesSection";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export default function ScentsOfColoursSection() {
   return (
@@ -27,7 +28,7 @@ export default function ScentsOfColoursSection() {
       {/* Left-centered editorial overlay */}
       <div className="absolute inset-0 z-10 flex items-center pb-28 sm:pb-32 md:pb-20">
         <div className="w-full px-4 sm:px-6 md:px-10">
-          <div className="max-w-xl lg:max-w-3xl text-left">
+          <ScrollReveal className="max-w-xl lg:max-w-3xl text-left">
             {/* <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#C8A464] sm:text-xs md:text-sm lg:text-base">
               The Chromatic Collection
             </p> */}
@@ -72,7 +73,7 @@ export default function ScentsOfColoursSection() {
                 </span>
               </Link>
             </p>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
 
