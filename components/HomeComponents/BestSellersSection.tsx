@@ -5,6 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Heart, Star } from "lucide-react";
 import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
+import {
+  ScrollReveal,
+  ScrollRevealGroup,
+  ScrollRevealItem,
+} from "@/components/ui/ScrollReveal";
 import type { BestSeller } from "@/types/featuredPerfume.types";
 
 function toTitleCase(str: string) {
@@ -42,12 +47,14 @@ export default function BestSellersSection({
     <section className="px-10">
       <div className="mx-auto">
         {/* Section Header */}
-        <h2
-          className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
-          style={{ color: "#8A9F6A" }}
-        >
-          Best Sellers
-        </h2>
+        <ScrollReveal>
+          <h2
+            className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
+            style={{ color: "#8A9F6A" }}
+          >
+            Best Sellers
+          </h2>
+        </ScrollReveal>
 
         {products.length === 0 ? (
           <p className="py-6 text-center text-sm text-neutral-500">
@@ -55,7 +62,7 @@ export default function BestSellersSection({
           </p>
         ) : (
           /* 6-Column Best Sellers Grid (Horizontally Scrollable on Mobile) */
-          <div className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-10 px-10 pb-2 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 lg:grid-cols-6 md:gap-5">
+          <ScrollRevealGroup className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-10 px-10 pb-2 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 lg:grid-cols-6 md:gap-5">
             {products.map((product) => {
               const isLiked = wishlisted.includes(product._id);
               const mainImageUrl = buildSanityImageUrl(product.mainImage, {
@@ -72,11 +79,14 @@ export default function BestSellersSection({
                 product.price !== null ? `₹${product.price.toFixed(2)}` : null;
 
               return (
-                <Link
+                <ScrollRevealItem
                   key={product._id}
-                  href={`/collections/${encodeURIComponent(product.slug)}`}
-                  className="group block w-[60%] sm:w-[38%] shrink-0 snap-start md:w-auto cursor-pointer"
+                  className="w-[60%] sm:w-[38%] shrink-0 snap-start md:w-auto"
                 >
+                  <Link
+                    href={`/collections/${encodeURIComponent(product.slug)}`}
+                    className="group block w-full cursor-pointer"
+                  >
                   {/* Product Image Container */}
                   <div className="relative aspect-square overflow-hidden rounded-lg bg-[#FAF3EE] mb-3">
                     {mainImageUrl ? (
@@ -160,9 +170,10 @@ export default function BestSellersSection({
                     </div>
                   </div>
                 </Link>
+              </ScrollRevealItem>
               );
             })}
-          </div>
+          </ScrollRevealGroup>
         )}
       </div>
     </section>

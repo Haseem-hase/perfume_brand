@@ -1,4 +1,5 @@
 import { Award, Truck, RotateCcw, Shield } from "lucide-react";
+import { ScrollRevealGroup, ScrollRevealItem } from "@/components/ui/ScrollReveal";
 
 export default function FeaturesSection() {
   const features = [
@@ -30,7 +31,7 @@ export default function FeaturesSection() {
       className="w-full border-t border-white/20 bg-[#0B0B0D]/35 px-4 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl backdrop-saturate-150 sm:px-6 sm:py-3 md:px-10 md:py-3.5"
     >
       <div className="w-full">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-y-2 md:gap-y-0">
+        <ScrollRevealGroup className="grid grid-cols-2 md:grid-cols-4 gap-y-2 md:gap-y-0">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             const isNotLast = index < features.length - 1;
@@ -38,7 +39,7 @@ export default function FeaturesSection() {
             const isTopRowMobile = index < 2;
 
             return (
-              <div
+              <ScrollRevealItem
                 key={index}
                 className={`flex items-center gap-3 sm:gap-3.5 py-1 border-white/15 md:px-4 lg:px-6 md:first:pl-0 md:last:pr-0 ${
                   isNotLast ? "md:border-r" : ""
@@ -63,10 +64,10 @@ export default function FeaturesSection() {
                     {feature.description}
                   </p>
                 </div>
-              </div>
+              </ScrollRevealItem>
             );
           })}
-        </div>
+        </ScrollRevealGroup>
       </div>
     </div>
   );

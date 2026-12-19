@@ -2,6 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import {
+  ScrollReveal,
+  ScrollRevealGroup,
+  ScrollRevealItem,
+} from "@/components/ui/ScrollReveal";
 
 type GalleryItem = {
   id: number;
@@ -67,31 +72,34 @@ export default function GallerySection() {
   return (
     <section className="px-10">
       <div className="mx-auto max-w-5xl">
-        <h2 className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-4 md:mb-6 text-center" style={{ color: "#8A9F6A" }}>
-          Gallery
-        </h2>
+        <ScrollReveal>
+          <h2 className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-4 md:mb-6 text-center" style={{ color: "#8A9F6A" }}>
+            Gallery
+          </h2>
 
-        <p className="text-center text-base md:text-lg text-gray-600 max-w-3xl mx-auto mb-6 md:mb-10 leading-relaxed">
-          Explore our curated collection of exquisite fragrances through stunning visuals. Each image captures the essence of luxury, craftsmanship, and elegance that defines our perfume collection. Hover over the images to discover more.
-        </p>
+          <p className="text-center text-base md:text-lg text-gray-600 max-w-3xl mx-auto mb-6 md:mb-10 leading-relaxed">
+            Explore our curated collection of exquisite fragrances through stunning visuals. Each image captures the essence of luxury, craftsmanship, and elegance that defines our perfume collection. Hover over the images to discover more.
+          </p>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-0">
+        <ScrollRevealGroup className="grid grid-cols-2 md:grid-cols-4 gap-0" stagger={0.04}>
           {galleryItems.map((item) => (
-            <div
-              key={item.id}
-              className="relative aspect-square overflow-hidden cursor-pointer"
-              onMouseEnter={() => setHoveredId(item.id)}
-              onMouseLeave={() => setHoveredId(null)}
-            >
-              <Image
-                src={hoveredId === item.id ? item.hoverImage : item.defaultImage}
-                alt={item.alt}
-                fill
-                className="object-cover transition-all duration-500 ease-in-out"
-              />
-            </div>
+            <ScrollRevealItem key={item.id}>
+              <div
+                className="relative aspect-square overflow-hidden cursor-pointer"
+                onMouseEnter={() => setHoveredId(item.id)}
+                onMouseLeave={() => setHoveredId(null)}
+              >
+                <Image
+                  src={hoveredId === item.id ? item.hoverImage : item.defaultImage}
+                  alt={item.alt}
+                  fill
+                  className="object-cover transition-all duration-500 ease-in-out"
+                />
+              </div>
+            </ScrollRevealItem>
           ))}
-        </div>
+        </ScrollRevealGroup>
       </div>
     </section>
   );

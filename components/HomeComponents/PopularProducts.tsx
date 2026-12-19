@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
+import {
+  ScrollReveal,
+  ScrollRevealGroup,
+  ScrollRevealItem,
+} from "@/components/ui/ScrollReveal";
 import type { PopularProduct } from "@/types/featuredPerfume.types";
 
 interface PopularProductsProps {
@@ -11,19 +16,21 @@ export default function PopularProducts({ products }: PopularProductsProps) {
   return (
     <section className="px-10">
       <div className="mx-auto">
-        <h2
-          className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
-          style={{ color: "#8A9F6A" }}
-        >
-          Popular Products
-        </h2>
+        <ScrollReveal>
+          <h2
+            className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
+            style={{ color: "#8A9F6A" }}
+          >
+            Popular Products
+          </h2>
+        </ScrollReveal>
 
         {products.length === 0 ? (
           <p className="py-6 text-center text-sm text-gray-600">
             No popular products available.
           </p>
         ) : (
-          <div className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-10 px-10 pb-2 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6">
+          <ScrollRevealGroup className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-10 px-10 pb-2 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6">
             {products.map((product) => {
               const mainImageUrl = buildSanityImageUrl(product.mainImage, {
                 width: 700,
@@ -39,11 +46,14 @@ export default function PopularProducts({ products }: PopularProductsProps) {
                 product.price !== null ? `₹${product.price.toFixed(2)}` : null;
 
               return (
-                <Link
+                <ScrollRevealItem
                   key={product._id}
-                  href={`/collections/${encodeURIComponent(product.slug)}`}
-                  className="group block w-[75%] sm:w-[46%] shrink-0 snap-start md:w-auto cursor-pointer"
+                  className="w-[75%] sm:w-[46%] shrink-0 snap-start md:w-auto"
                 >
+                  <Link
+                    href={`/collections/${encodeURIComponent(product.slug)}`}
+                    className="group block w-full cursor-pointer"
+                  >
                   {/* Product Image */}
                   <div className="relative aspect-square mb-4 overflow-hidden rounded-2xl bg-gray-100">
                     {mainImageUrl ? (
@@ -90,9 +100,10 @@ export default function PopularProducts({ products }: PopularProductsProps) {
                     )}
                   </div>
                 </Link>
+              </ScrollRevealItem>
               );
             })}
-          </div>
+          </ScrollRevealGroup>
         )}
       </div>
     </section>

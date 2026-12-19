@@ -3,6 +3,11 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
+import {
+  ScrollReveal,
+  ScrollRevealGroup,
+  ScrollRevealItem,
+} from "@/components/ui/ScrollReveal";
 
 type FAQ = {
   id: number;
@@ -61,7 +66,7 @@ export default function FAQSection() {
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left Side - Content */}
-          <div>
+          <ScrollReveal>
             <p className="text-sm uppercase tracking-wider mb-2 text-white">
               Frequently Asked Questions
             </p>
@@ -93,12 +98,12 @@ export default function FAQSection() {
                 className="object-cover rounded-lg"
               />
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Side - FAQ Accordion */}
-          <div className="space-y-4">
+          <ScrollRevealGroup className="space-y-4">
             {faqs.map((faq) => (
-              <div
+              <ScrollRevealItem
                 key={faq.id}
                 className="border-b border-white/20 pb-4"
               >
@@ -124,9 +129,9 @@ export default function FAQSection() {
                     {faq.answer}
                   </p>
                 </div>
-              </div>
+              </ScrollRevealItem>
             ))}
-          </div>
+          </ScrollRevealGroup>
         </div>
       </div>
     </section>

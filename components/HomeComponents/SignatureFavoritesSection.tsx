@@ -2,6 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
 import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
+import {
+  ScrollReveal,
+  ScrollRevealGroup,
+  ScrollRevealItem,
+} from "@/components/ui/ScrollReveal";
 import type { SignatureFavorite } from "@/types/featuredPerfume.types";
 
 function toTitleCase(str: string) {
@@ -24,7 +29,7 @@ export default function SignatureFavoritesSection({
     <section className="relative w-full bg-[#0B0B0D] py-10 md:py-16 px-6 md:px-10 overflow-hidden">
       <div className="mx-auto flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-20 xl:gap-28">
         {/* Left Editorial Column */}
-        <div className="lg:w-60 xl:w-64 shrink-0 text-left">
+        <ScrollReveal className="lg:w-60 xl:w-64 shrink-0 text-left">
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C8A464]">
             House Signatures
           </p>
@@ -49,7 +54,7 @@ export default function SignatureFavoritesSection({
               />
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Fixed 3-Card Grid (Swipeable on Mobile) */}
         {products.length === 0 ? (
@@ -59,7 +64,7 @@ export default function SignatureFavoritesSection({
             </p>
           </div>
         ) : (
-          <div className="flex-1 min-w-0 flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-6 px-6 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-6">
+          <ScrollRevealGroup className="flex-1 min-w-0 flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-6 px-6 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-6">
             {products.map((product) => {
               const mainImageUrl = buildSanityImageUrl(product.mainImage, {
                 width: 600,
@@ -75,11 +80,14 @@ export default function SignatureFavoritesSection({
                 product.price !== null ? `₹${product.price.toFixed(2)}` : null;
 
               return (
-                <Link
+                <ScrollRevealItem
                   key={product._id}
-                  href={`/collections/${encodeURIComponent(product.slug)}`}
-                  className="group w-[75%] shrink-0 snap-start sm:w-auto overflow-hidden rounded-2xl border border-white/10 bg-[#131316] transition-all duration-300 hover:border-[#C8A464]/50"
+                  className="flex w-[75%] shrink-0 snap-start sm:w-auto"
                 >
+                  <Link
+                    href={`/collections/${encodeURIComponent(product.slug)}`}
+                    className="group w-full overflow-hidden rounded-2xl border border-white/10 bg-[#131316] transition-all duration-300 hover:border-[#C8A464]/50"
+                  >
                   {/* Product Image */}
                   <div className="relative aspect-square w-full overflow-hidden bg-[#1A1A1E]">
                     {mainImageUrl ? (
@@ -146,9 +154,10 @@ export default function SignatureFavoritesSection({
                     )}
                   </div>
                 </Link>
+              </ScrollRevealItem>
               );
             })}
-          </div>
+          </ScrollRevealGroup>
         )}
       </div>
     </section>
