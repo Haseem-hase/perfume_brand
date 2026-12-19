@@ -14,7 +14,7 @@ import type { PerfumeDetails } from "@/types/perfume.types";
 
 const MAROON = "#8A9F6A";
 const MAROON_DARK = "#8A9F6A";
-const WHATSAPP_NUMBER = "919567728051";
+const WHATSAPP_NUMBER = "919645550501";
 
 function formatPrice(value: number): string {
   return Number.isInteger(value) ? String(value) : value.toFixed(2);
