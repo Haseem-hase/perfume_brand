@@ -1,26 +1,31 @@
 "use client";
 import * as THREE from "three";
+import Link from "next/link";
 import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
+import { Environment, Lightformer, RoundedBox, useTexture } from "@react-three/drei";
 import { Outfit } from "next/font/google";
 import PerfumeBottle, { type BottleHandle } from "./PerfumeBottle";
 import { PERFUMES } from "./Perfumes";
+import type { CarouselPerfume } from "@/types/findYourScent.types";
 import "./Carousel.css";
 
 const display = Outfit({ subsets: ["latin"], weight: ["900"] });
 
-const N = PERFUMES.length;
+const FALLBACK_PERFUMES: CarouselPerfume[] = PERFUMES.map((p) => ({
+  id: p.name,
+  name: p.name,
+  glow: p.glow,
+  image: p.image,
+  perfumeSlug: null,
+}));
+
 const RADIUS = 13; // radius of the horizontal ring (fitted to the reference screenshot)
 const STEP = 0.18; // angle (rad) between two bottles on the ring
 const ARC = 0.016; // how much the row bends: sides sit lower than the centre (smooth arch)
 const TILT = 0.028; // lean of each bottle toward the centre, grows smoothly with distance
 const RING_PITCH = -0.12; // camera sees a bit of the underside, like the reference
 const BOTTLE_SCALE = 1.15;
-// The ring must be longer than the screen so a bottle slides fully off-screen BEFORE it wraps round
-// (that wrap was the "blinking"). With few perfumes we repeat them: COPIES sets of N bottles.
-const COPIES = Math.max(1, Math.ceil(10 / N));
-const M = N * COPIES; // number of bottles actually drawn
 const CIRCLE_UNTIL = 4; // up to this many slots from the centre the path is the circle; after that it continues straight, off-screen
 
 /* ---------- light-producing torch above the active perfume ---------- */
@@ -236,15 +241,21 @@ function Torch({ glow }: { glow: string }) {
 
 /* ---------- the rotating wheel of bottles ---------- */
 type WheelProps = {
+  perfumes: CarouselPerfume[];
   target: MutableRefObject<number>;
   onProgress: (current: number) => void;
 };
 
-function Wheel({ target, onProgress }: WheelProps) {
+function Wheel({ perfumes, target, onProgress }: WheelProps) {
+  const N = perfumes.length;
+  // The ring must be longer than the screen so a bottle slides fully off-screen BEFORE it wraps round.
+  const COPIES = Math.max(1, Math.ceil(10 / N));
+  const M = N * COPIES;
+
   const current = useRef(0);
   const handles = useMemo(
     () => Array.from({ length: M }, () => ({ current: null as BottleHandle | null })),
-    []
+    [M]
   );
   const groups = useRef<(THREE.Group | null)[]>([]);
 
@@ -275,9 +286,9 @@ function Wheel({ target, onProgress }: WheelProps) {
 
   return (
     <group position={[0, -0.05, 0]} rotation={[RING_PITCH, 0, 0]}>
-      {Array.from({ length: M }, (_, i) => PERFUMES[i % N]).map((p, i) => (
+      {Array.from({ length: M }, (_, i) => perfumes[i % N]).map((p, i) => (
         <group
-          key={`${p.name}-${i}`}
+          key={`${p.id}-${i}`}
           ref={(el: THREE.Group | null) => {
             groups.current[i] = el;
           }}
@@ -304,14 +315,30 @@ function Studio() {
   );
 }
 
+interface PerfumeCarouselProps {
+  items?: CarouselPerfume[];
+}
+
 /* ---------- page UI ---------- */
-export default function PerfumeCarousel() {
+export default function PerfumeCarousel({ items }: PerfumeCarouselProps) {
+  const perfumes = useMemo<CarouselPerfume[]>(
+    () => (items && items.length > 0 ? items : FALLBACK_PERFUMES),
+    [items]
+  );
+  const N = perfumes.length;
+
   const target = useRef<number>(0);
   const sliderRef = useRef<HTMLInputElement>(null);
   const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
   const drag = useRef<number | null>(null);
   const activeRef = useRef<number>(0);
   const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    perfumes.forEach((item) => {
+      useTexture.preload(item.image);
+    });
+  }, [perfumes]);
 
   const wrap = (v: number) => ((v % N) + N) % N;
   const snapSoon = () => {
@@ -337,25 +364,28 @@ export default function PerfumeCarousel() {
   };
 
   useEffect(() => {
+    if (N <= 1) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") go(Math.round(target.current) + 1);
       if (e.key === "ArrowLeft") go(Math.round(target.current) - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [N]);
 
-  const p = PERFUMES[active];
+  const p = perfumes[wrap(active)];
 
   return (
     <main
       className="pc"
       style={{ "--glow": p.glow } as CSSProperties}
       onWheel={(e) => {
+        if (N <= 1) return;
         target.current += (e.deltaY + e.deltaX) * 0.0025;
         snapSoon();
       }}
       onPointerDown={(e) => {
+        if (N <= 1) return;
         drag.current = e.clientX;
       }}
       onPointerMove={(e) => {
@@ -382,36 +412,75 @@ export default function PerfumeCarousel() {
         <spotLight position={[0, 6, 6]} angle={0.6} penumbra={1} intensity={60} />
         <Torch glow={p.glow} />
         <Suspense fallback={null}>
-          <Wheel target={target} onProgress={onProgress} />
+          <Wheel perfumes={perfumes} target={target} onProgress={onProgress} />
         </Suspense>
       </Canvas>
 
       {/* corner brackets */}
       <span className="pc-c tl" /><span className="pc-c tr" /><span className="pc-c bl" /><span className="pc-c br" />
 
-      {/* arrows */}
-      <button className="pc-arrow l" aria-label="Previous" onClick={() => go(Math.round(target.current) - 1)} />
-      <button className="pc-arrow r" aria-label="Next" onClick={() => go(Math.round(target.current) + 1)} />
-
-      {/* title + slider */}
+      {/* title + arrows + slider */}
       <section className="pc-bottom">
-        <h1 key={p.name} className={`pc-title ${display.className}`}>{p.name}</h1>
-        <input
-          ref={sliderRef}
-          className="pc-slider"
-          type="range"
-          min={0}
-          max={N - 1}
-          step={0.001}
-          defaultValue={0}
-          aria-label="Choose perfume"
-          onChange={(e) => {
-            // jump to the chosen perfume by the shortest way round the loop
-            const v = parseFloat(e.target.value);
-            target.current = v + N * Math.round((target.current - v) / N);
-            snapSoon();
-          }}
-        />
+        <div className="pc-title-row">
+          {N > 1 && (
+            <button
+              type="button"
+              className="pc-arrow l"
+              aria-label="Previous perfume"
+              onClick={() => go(Math.round(target.current) - 1)}
+            >
+              <svg viewBox="0 0 36 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M35 8H2" />
+                <path d="M8 2L2 8l6 6" />
+              </svg>
+            </button>
+          )}
+
+          <h1 key={p.id} className={`pc-title ${display.className}`}>
+            {p.perfumeSlug ? (
+              <Link
+                href={`/collections/${encodeURIComponent(p.perfumeSlug)}`}
+                className="pc-title-link"
+              >
+                {p.name}
+              </Link>
+            ) : (
+              p.name
+            )}
+          </h1>
+
+          {N > 1 && (
+            <button
+              type="button"
+              className="pc-arrow r"
+              aria-label="Next perfume"
+              onClick={() => go(Math.round(target.current) + 1)}
+            >
+              <svg viewBox="0 0 36 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M1 8h33" />
+                <path d="M28 2l6 6-6 6" />
+              </svg>
+            </button>
+          )}
+        </div>
+        {N > 1 && (
+          <input
+            ref={sliderRef}
+            className="pc-slider"
+            type="range"
+            min={0}
+            max={N - 1}
+            step={0.001}
+            defaultValue={0}
+            aria-label="Choose perfume"
+            onChange={(e) => {
+              // jump to the chosen perfume by the shortest way round the loop
+              const v = parseFloat(e.target.value);
+              target.current = v + N * Math.round((target.current - v) / N);
+              snapSoon();
+            }}
+          />
+        )}
         <p className="pc-hint">SCROLL TO DISCOVER</p>
       </section>
     </main>
