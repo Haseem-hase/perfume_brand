@@ -1,0 +1,179 @@
+@font-face {
+  font-family: Footer Sans;
+  src: url("/assets/gifting/DMSans_400Regular.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: Footer Italic;
+  src: url("/assets/gifting/CormorantGaramond_400Regular_Italic.woff") format("woff");
+  font-display: swap;
+  font-style: italic;
+}
+.olour-footer {
+  --garden-olive: #50622b;
+  --garden-cream: #fcf9f1;
+  --garden-serif: var(--font-cormorant-garamond, Georgia), serif;
+  --garden-script: "Footer Italic", Georgia, serif;
+  color: var(--garden-cream);
+  background: var(--garden-cream);
+  font: 400 15px/1.55 "Footer Sans", Arial, sans-serif;
+  scroll-margin-top: 60px;
+  overflow: clip;
+}
+.olour-footer a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.olour-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.olour-footer img { display: block; width: 100%; height: auto; }
+.garden-scene {
+  position: relative;
+  background: linear-gradient(white, var(--garden-cream) 36%);
+  padding-top: min(2.5vw, 45px);
+}
+body:has(.olour-story) .garden-scene { background: var(--garden-cream); }
+.garden-picture { position: relative; }
+.garden-picture .garden-label {
+  position: absolute;
+  left: 17.78%;
+  top: 54.9%;
+  width: 5.4%;
+  transform: translate(-50%, -50%);
+}
+.garden-scene .garden-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  width: min(22vw, 395px);
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--garden-olive);
+}
+.garden-brand span {
+  font: 400 clamp(11px, 1.05vw, 18px)/1.3 "Footer Sans", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .55em;
+  padding-left: .55em;
+}
+.garden-panel {
+  position: relative;
+  margin-top: -2px;
+  background: var(--garden-olive);
+  padding: clamp(32px, 3.6vw, 72px) max(6vw, calc(50% - 710px)) 0;
+}
+.garden-columns {
+  display: grid;
+  grid-template-columns: 1.72fr 1fr 1fr 1.04fr;
+  gap: 4vw;
+  align-items: start;
+  padding-bottom: clamp(40px, 4.4vw, 80px);
+}
+.garden-columns > * { display: flex; flex-direction: column; align-items: flex-start; }
+.garden-columns h2 {
+  font: 400 13px/1.3 "Footer Sans", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  margin: 10px 0 19px;
+}
+.garden-order h2 {
+  font: 500 clamp(31px, 2.75vw, 46px)/1.1 var(--garden-serif);
+  letter-spacing: -.03em;
+  text-transform: none;
+  margin: 0 0 15px;
+}
+.garden-order h2 em { font: italic 400 1.04em/1 var(--garden-script); }
+.garden-order p { max-width: 35ch; margin: 0; color: #f0f3e7; text-wrap: pretty; line-height: 1.65; }
+.garden-columns a, .garden-base a {
+  display: inline-flex;
+  gap: 8px;
+  min-height: 35px;
+  align-items: center;
+}
+.garden-connect a { gap: 13px; padding: 5px 0; margin-bottom: 8px; }
+.garden-connect small { display: block; color: #eff3e4; font-size: 14px; }
+.garden-columns svg, .garden-base svg { flex-shrink: 0; }
+.garden-columns .garden-button {
+  margin-top: 25px;
+  background: var(--garden-cream);
+  color: #435523;
+  border-radius: 30px;
+  min-height: 50px;
+  padding: 10px 20px;
+  gap: 10px;
+}
+.garden-button svg:last-child { margin-left: 10px; }
+.garden-base {
+  border-top: 1px solid #fcf9f14d;
+  padding: 22px 0 26px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+.garden-base small, .garden-base a { font: 400 13px/1.55 "Footer Sans", Arial, sans-serif; }
+.garden-base a { justify-self: end; }
+.garden-motto { font: italic 400 clamp(24px, 2vw, 35px)/1.15 var(--garden-script); }
+@media (hover: hover) {
+  .garden-columns a:not(.garden-button):hover, .garden-base a:hover { text-decoration: underline; }
+  .garden-columns .garden-button:hover { background: #e6ecd8; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .garden-button, .garden-button svg:last-child, .garden-base svg { transition: transform .25s, background-color .25s; }
+  .garden-button:hover svg:last-child { transform: translate(2px, -2px); }
+  .garden-base a:hover svg { transform: translateY(-4px); }
+}
+@media (max-width: 1120px) {
+  .garden-panel { padding-inline: 4vw; }
+  .garden-columns { gap: 2.6vw; grid-template-columns: 1.6fr 1fr 1fr auto; }
+  .olour-footer { font-size: 14px; }
+}
+@media (max-width: 940px) {
+  .garden-panel { padding: 32px 6vw 0; }
+  .garden-columns { grid-template-columns: 1fr 1fr 1.2fr; gap: 35px 4vw; }
+  .garden-order { grid-column: 1 / -1; align-items: center; text-align: center; }
+  .garden-order p { max-width: 46ch; }
+  .garden-order h2 { font-size: 36px; margin-bottom: 12px; }
+  .garden-columns .garden-button { margin-top: 20px; }
+  .garden-columns a:not(.garden-button) { min-height: 42px; }
+  .garden-base { grid-template-columns: 1fr auto; gap: 16px; }
+  .garden-motto { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+  .garden-scene { padding-top: 4vw; }
+  .garden-scene .garden-brand { width: 25vw; top: 15%; }
+}
+@media (max-width: 650px) {
+  .garden-scene { padding-top: 22vw; }
+  .garden-scene .garden-brand { width: 41vw; top: 7%; }
+  .garden-brand span { font-size: clamp(9px, 2.25vw, 12px); letter-spacing: .48em; }
+  .garden-picture { width: 119%; margin-left: -9.5%; }
+  .garden-columns { grid-template-columns: 1fr 1fr; gap: 25px 4vw; padding-bottom: 24px; }
+  .garden-columns :is(nav, .garden-connect) h2 { margin-bottom: 10px; font-size: 12px; }
+  .garden-columns nav { width: 100%; }
+  .garden-connect {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4vw;
+    border-top: 1px solid #fcf9f14d;
+    padding-top: 16px;
+  }
+  .garden-connect h2 { grid-column: 1 / -1; }
+  .garden-connect a { gap: 8px; margin: 0; }
+  .garden-connect small { font-size: 13px; }
+  .garden-order h2 { font-size: clamp(31px, 8.2vw, 38px); }
+  .garden-order p { max-width: 38ch; }
+  .garden-base small, .garden-base a { font-size: 12px; }
+  .garden-base { gap: 16px 8px; }
+  .garden-base small { max-width: 21ch; }
+  .garden-base a { min-height: 44px; }
+}
+@media (max-width: 374px) {
+  .garden-columns nav a { font-size: 13px; }
+  .garden-columns nav a svg { display: none; }
+  .garden-columns h2 { letter-spacing: .1em; }
+  .garden-order h2 { letter-spacing: -.04em; }
+  .garden-connect a { flex-direction: column; align-items: flex-start; }
+  .garden-connect small { font-size: 12px; }
+}

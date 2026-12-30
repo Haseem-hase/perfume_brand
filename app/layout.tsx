@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Layout/Header";
-import FooterWrapper from "@/components/Layout/FooterWrapper";
+import Footer from "@/components/Layout/Footer";
 
 const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-cormorant-garamond",
@@ -21,10 +21,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cormorantGaramond.variable} h-full antialiased`}
     >
-      <body className={`${cormorantGaramond.className} min-h-full flex flex-col`}>
+      <body id="top" className={`${cormorantGaramond.className} min-h-full flex flex-col`}>
         <Header />
         <main className="flex-1 pt-11">{children}</main>
-        <FooterWrapper />
+        <Footer />
       </body>
     </html>
   );

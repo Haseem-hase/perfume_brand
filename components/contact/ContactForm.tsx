@@ -1,5 +1,6 @@
 "use client";
 
+import { INSTAGRAM_URL } from "@/lib/olourContact";
 import HeadingMark from "@/components/ui/HeadingMark";
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
@@ -22,7 +23,7 @@ const ACCENT = "#8A9F6A";
 const SOCIALS = [
   {
     label: "Instagram",
-    href: "https://instagram.com/",
+    href: INSTAGRAM_URL,
     icon: (
       <svg
         className="h-5 w-5 sm:h-[22px] sm:w-[22px] fill-current"

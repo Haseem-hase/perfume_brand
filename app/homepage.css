@@ -728,15 +728,12 @@ body:has(#home) header li a:hover {
 .lead em {
   color: var(--mist);
 }
-.lead > div,
-.foot,
-.foot div {
+.lead > div {
   display: flex;
   align-items: center;
   gap: 26px;
 }
 .lead a,
-.foot a,
 #questions a {
   font: 14px var(--body);
   pointer-events: auto;
@@ -797,8 +794,7 @@ body:has(#home) header li a:hover {
   letter-spacing: 0.1em;
   font-size: 13px;
 }
-#questions,
-footer.foot {
+#questions {
   background: var(--ink);
   color: white;
 }
@@ -860,18 +856,6 @@ footer.foot {
 #gallery .grid img {
   border-radius: 8px;
 }
-footer.foot {
-  border-radius: 0;
-}
-.foot {
-  justify-content: space-between;
-}
-.foot > a:first-child {
-  font: 42px var(--font);
-}
-.foot a:hover {
-  text-decoration: underline;
-}
 @media (min-width: 768px) {
   #testimonials > div:last-child {
     display: grid;
@@ -887,10 +871,6 @@ footer.foot {
   }
   body:has(#home) header ul a {
     font-size: 10px !important;
-  }
-  .foot,
-  .foot div {
-    flex-wrap: wrap;
   }
 }
 @media (max-width: 767px) {
@@ -951,15 +931,11 @@ footer.foot {
   #home #miniatures {
     padding: 0 12px;
   }
-  #questions,
-  footer.foot {
+  #questions {
     padding: 36px 22px;
   }
   #gallery {
     padding: 0 14px;
-  }
-  .foot div {
-    gap: 18px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1258,9 +1234,6 @@ footer.foot {
   transition: none;
 }
 
-footer.foot {
-  padding: 48px 4vw;
-}
 #home #signatures {
   color: white;
   background: var(--leaf);
