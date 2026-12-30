@@ -70,7 +70,7 @@ export default function FAQSection() {
           <ScrollReveal>
             <p className="eyebrow">CUSTOMER CARE</p>
             <h2><HeadingReveal><span>Frequently asked</span><br /><em>questions</em></HeadingReveal></h2>
-            <Link href="/contact-us">Contact Olour ↗</Link>
+            <Link href="/contact-us">Contact Olour</Link>
           </ScrollReveal>
 
           {/* Right Side - FAQ Accordion */}

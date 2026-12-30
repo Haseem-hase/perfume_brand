@@ -1,6 +1,5 @@
 "use client";
 
-import { Star } from "lucide-react";
 import LogoLoop from "@/components/ui/LogoLoop";
 
 const HIGHLIGHTS = [
@@ -26,9 +25,8 @@ export default function MarqueeBanner({paused=false}:{paused?:boolean}) {
             <span className="text-[11px] sm:text-xs md:text-sm font-medium tracking-wide text-white/95">
               {text}
             </span>
-            <Star
-              className="h-3 w-3 md:h-3.5 md:w-3.5 text-white/80 shrink-0"
-              strokeWidth={1.6}
+            <span
+              className="h-3 w-px shrink-0 bg-white/40"
               aria-hidden="true"
             />
           </div>

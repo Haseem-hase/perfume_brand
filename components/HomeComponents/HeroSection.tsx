@@ -82,9 +82,7 @@ export default function HeroSection({
               <em>meets soul.</em>
             </h1>
             <div>
-              <a href="#best-sellers">
-                Shop best sellers <span>↗</span>
-              </a>
+              <a href="#best-sellers">Shop best sellers</a>
               <a href="#miniatures">Explore gifting</a>
             </div>
           </div>

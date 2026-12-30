@@ -747,9 +747,6 @@ body:has(#home) header li a:hover {
   padding: 16px 24px;
   border-radius: 40px;
 }
-.lead a span {
-  margin-left: 14px;
-}
 .lead a + a,
 #questions a {
   border-bottom: 1px solid;
