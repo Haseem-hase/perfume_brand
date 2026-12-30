@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingReveal from "./HeadingReveal";
 import { useRef, useState } from "react";
 import { Gift } from "lucide-react";
 import { useInView } from "motion/react";
@@ -48,7 +49,7 @@ export default function MiniatureGifts() {
   return (
     <section id="miniatures" aria-labelledby="gift-heading">
       <h2 id="gift-heading" className="chapter">
-        Miniature Gift Sets
+        <HeadingReveal><span>Miniature</span>{" "}<span>Gift</span>{" "}<em>Sets</em></HeadingReveal>
       </h2>
       <div
         ref={container}

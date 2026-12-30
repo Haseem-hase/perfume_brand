@@ -1,3 +1,4 @@
+import HeadingReveal from "./HeadingReveal";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -39,7 +40,7 @@ export default function ShopByGender() {
           <div>
             <h2 className="chapter text-3xl font-bold tracking-tight md:text-5xl uppercase"
             >
-              Shop by Gender
+              <HeadingReveal><span>Shop</span>{" "}<span>by</span>{" "}<em>Gender</em></HeadingReveal>
             </h2>
           </div>
         </ScrollReveal>

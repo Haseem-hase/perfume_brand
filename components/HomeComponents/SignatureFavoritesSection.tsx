@@ -1,3 +1,4 @@
+import HeadingReveal from "./HeadingReveal";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
@@ -29,14 +30,20 @@ export default function SignatureFavoritesSection({
     <section id="signatures" className="relative w-full bg-[#0B0B0D] py-10 md:py-16 px-6 md:px-10 overflow-hidden">
       <div className="mx-auto flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-20 xl:gap-28">
         {/* Left Editorial Column */}
-        <ScrollReveal className="lg:w-60 xl:w-64 shrink-0 text-left">
+        <ScrollReveal className="signature-copy lg:w-60 xl:w-64 shrink-0 text-left">
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C8A464]">
             House Signatures
           </p>
           <h2 className="mt-3 text-4xl sm:text-5xl font-bold tracking-tight uppercase text-white leading-[1.02]">
-            Collector&apos;s
-            <br />
-            Favorites
+            <HeadingReveal>
+              <span>Collector&apos;s</span>{" "}
+              <em>
+                Favorites
+                <svg aria-hidden="true" viewBox="0 0 244 32" fill="none">
+                  <path pathLength="1" d="M3 23C55 9 186 1 231 6S98 19 94 25C91 30 177 17 241 20" />
+                </svg>
+              </em>
+            </HeadingReveal>
           </h2>
           <p className="mt-4 max-w-[24ch] text-sm leading-relaxed text-neutral-400">
             Loved by fragrance connoisseurs around the world.
@@ -64,7 +71,7 @@ export default function SignatureFavoritesSection({
             </p>
           </div>
         ) : (
-          <ScrollRevealGroup className="flex-1 min-w-0 flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-6 px-6 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-6">
+          <ScrollRevealGroup className="signature-cards flex-1 min-w-0 flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-6 px-6 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-6">
             {products.map((product) => {
               const mainImageUrl = buildSanityImageUrl(product.mainImage, {
                 width: 600,

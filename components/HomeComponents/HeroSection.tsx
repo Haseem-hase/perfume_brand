@@ -77,7 +77,7 @@ export default function HeroSection({
           <div className="lead">
             <span>OLOUR &nbsp; / &nbsp; EAU DE PARFUM</span>
             <h1>
-              Where scent
+              <span>Where scent</span>
               <br />
               <em>meets soul.</em>
             </h1>

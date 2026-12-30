@@ -1,3 +1,4 @@
+import HeadingReveal from "./HeadingReveal";
 import Image from "next/image";
 import Link from "next/link";
 import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
@@ -19,7 +20,7 @@ export default function PopularProducts({ products }: PopularProductsProps) {
         <ScrollReveal>
           <h2 className="chapter text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
           >
-            Popular Products
+            <HeadingReveal><span>Popular</span>{" "}<em>Products</em></HeadingReveal>
           </h2>
         </ScrollReveal>
 

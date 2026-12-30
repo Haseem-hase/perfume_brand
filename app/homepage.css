@@ -1450,3 +1450,143 @@ body:has(#home) header .find-scent-glow {
     }
   }
 }
+
+/* Editorial titles. Text stays readable before hydration and without motion. */
+#home .title-sequence {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
+}
+.title-sequence > :is(span, em), #hero .lead h1 > *:not(br) {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+#home .chapter {
+  font-size: clamp(32px, 3.1vw, 44px);
+  text-transform: none;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+#home .chapter em {
+  letter-spacing: -.045em;
+  padding-inline-end: .08em;
+}
+#home .chapter::before {
+  width: 78px;
+  height: 9px;
+  margin-bottom: 12px;
+}
+#home #signatures {
+  isolation: isolate;
+  background-image: radial-gradient(ellipse at 75% 50%, #ffffff16, transparent 62%);
+}
+#signatures::before {
+  content: "";
+  position: absolute;
+  inset: -22% 52% -22% -24%;
+  z-index: -1;
+  background: repeating-radial-gradient(ellipse at center, transparent 0 20px, #ffffff1a 21px, transparent 22px 29px);
+  mask-image: linear-gradient(115deg, black, transparent 75%);
+  transform: rotate(-22deg);
+  pointer-events: none;
+}
+#signatures .signature-copy > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.signature-copy > p:first-child::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+#signatures .signature-copy h2 {
+  font-size: clamp(48px, 5vw, 76px);
+  line-height: .98;
+  letter-spacing: -.045em;
+  margin-block: 22px 38px;
+}
+#signatures .signature-copy { width: min(100%, 25vw); }
+.signature-copy em {
+  position: relative;
+  margin-left: .28em;
+  font-size: 1.12em;
+}
+.signature-copy em svg {
+  position: absolute;
+  width: 112%;
+  left: -5%;
+  top: 97%;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+.signature-cards {
+  counter-reset: selection;
+  scroll-padding-inline: 1.5rem;
+  padding-block: 20px;
+}
+.signature-cards > div { counter-increment: selection; }
+#signatures .signature-cards a.group {
+  position: relative;
+  border-radius: 48% 48% 16px 16px / 34% 34% 16px 16px;
+  border: 1px solid white;
+  box-shadow: 0 14px 30px -16px #26252266;
+}
+.signature-cards a::before {
+  content: counter(selection, decimal-leading-zero);
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 10px;
+  translate: -50% 0;
+  background: #fffffff2;
+  color: var(--olive);
+  border: 1px solid #8a9f6a88;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  text-align: center;
+  font: italic 17px/30px OlourItalic, Georgia, serif;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .signature-cards > div:nth-child(2):not(:last-child) { translate: 0 -18px; }
+}
+@media (max-width: 1023px) {
+  #signatures .signature-copy { width: 100%; }
+  #signatures .signature-copy h2 { max-width: 6em; }
+  #signatures > div { gap: 18px; }
+  #signatures::before { inset: -25% -60% 34% -40%; }
+}
+@keyframes olour-rise {
+  from { opacity: 0; transform: perspective(550px) translateY(.5em) rotateX(-36deg); clip-path: inset(-20% -30% 100%); }
+  to { opacity: 1; transform: none; clip-path: inset(-20% -30% -45%); }
+}
+@keyframes olour-ink {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes olour-arch {
+  from { clip-path: inset(0 0 100% round 50% 50% 0 0); }
+  to { clip-path: inset(0 0 0 round 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #home:not(.still) .title-sequence.revealed > :is(span, em),
+  #home:not(.still) #hero .lead h1 > :is(span, em) {
+    animation: olour-rise .88s cubic-bezier(.19,.86,.28,1) backwards;
+  }
+  #home:not(.still) .title-sequence.revealed > :nth-child(2),
+  #home:not(.still) #hero .lead h1 > em { animation-delay: .15s; }
+  #home:not(.still) .title-sequence.revealed > :nth-child(3) { animation-delay: .27s; }
+  #home:not(.still) .signature-copy .revealed path {
+    animation: olour-ink 1.15s .68s ease-in-out backwards;
+  }
+  #home:not(.still) #signatures:has(.revealed) .signature-cards a {
+    animation: olour-arch .95s cubic-bezier(.23,.78,.22,1) backwards;
+  }
+  #home:not(.still) #signatures:has(.revealed) .signature-cards > :nth-child(2) a { animation-delay: .13s; }
+  #home:not(.still) #signatures:has(.revealed) .signature-cards > :nth-child(3) a { animation-delay: .26s; }
+}

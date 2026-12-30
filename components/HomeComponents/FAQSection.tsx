@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingReveal from "./HeadingReveal";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
@@ -68,7 +69,7 @@ export default function FAQSection() {
           {/* Left Side - Content */}
           <ScrollReveal>
             <p className="eyebrow">CUSTOMER CARE</p>
-            <h2>Frequently asked<br /><em>questions</em></h2>
+            <h2><HeadingReveal><span>Frequently asked</span><br /><em>questions</em></HeadingReveal></h2>
             <Link href="/contact-us">Contact Olour ↗</Link>
           </ScrollReveal>
 

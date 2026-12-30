@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingReveal from "./HeadingReveal";
 import { useState } from "react";
 import Image from "next/image";
 import {
@@ -42,7 +43,7 @@ export default function GallerySection() {
           <h2
             className="chapter text-3xl font-bold tracking-tight md:text-5xl uppercase mb-4 md:mb-6 text-center"
           >
-            Gallery
+            <HeadingReveal><em>Gallery</em></HeadingReveal>
           </h2>
         </ScrollReveal>
 
