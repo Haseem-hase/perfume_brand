@@ -1,8 +1,10 @@
 "use client";
 import HeadingMark from "@/components/ui/HeadingMark";
 import * as THREE from "three";
+import WebGL from "three/addons/capabilities/WebGL.js";
+import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MutableRefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, RoundedBox, useTexture } from "@react-three/drei";
 import { Outfit } from "next/font/google";
@@ -320,6 +322,14 @@ interface PerfumeCarouselProps {
   items?: CarouselPerfume[];
 }
 
+// WebGL is a browser capability. Render the same image on the server and
+// during hydration, then mount Canvas only if this device can create a context.
+let webGLAvailable: boolean | undefined;
+function supports3D() {
+  return (webGLAvailable ??= WebGL.isWebGL2Available());
+}
+const subscribeToCapability = () => () => {};
+
 /* ---------- page UI ---------- */
 export default function PerfumeCarousel({ items }: PerfumeCarouselProps) {
   const perfumes = useMemo<CarouselPerfume[]>(
@@ -334,25 +344,23 @@ export default function PerfumeCarousel({ items }: PerfumeCarouselProps) {
   const drag = useRef<number | null>(null);
   const activeRef = useRef<number>(0);
   const [active, setActive] = useState(0);
+  const hasWebGL = useSyncExternalStore(subscribeToCapability, supports3D, () => false);
 
   useEffect(() => {
+    if (!hasWebGL) return;
     perfumes.forEach((item) => {
       useTexture.preload(item.image);
     });
-  }, [perfumes]);
+  }, [perfumes, hasWebGL]);
 
-  const wrap = (v: number) => ((v % N) + N) % N;
+  const wrap = useCallback((v: number) => ((v % N) + N) % N, [N]);
   const snapSoon = () => {
     if (idle.current) clearTimeout(idle.current);
     idle.current = setTimeout(() => {
       target.current = Math.round(target.current);
     }, 140);
   };
-  const go = (i: number) => {
-    target.current = i; // unbounded: the wheel wraps around
-  };
-
-  const onProgress = (c: number) => {
+  const onProgress = useCallback((c: number) => {
     const el = sliderRef.current;
     if (el) {
       el.value = String(Math.min(N - 1, wrap(c)));
@@ -362,36 +370,49 @@ export default function PerfumeCarousel({ items }: PerfumeCarouselProps) {
       activeRef.current = r;
       setActive(r);
     }
-  };
+  }, [N, wrap]);
+
+  const go = useCallback((index: number) => {
+    target.current = index;
+    // Without a Three.js render loop, update the selection directly.
+    if (!hasWebGL) onProgress(Math.round(index));
+  }, [onProgress, hasWebGL]);
 
   useEffect(() => {
     if (N <= 1) return;
     const onKey = (e: KeyboardEvent) => {
+      if (!hasWebGL && e.target === sliderRef.current) return;
       if (e.key === "ArrowRight") go(Math.round(target.current) + 1);
       if (e.key === "ArrowLeft") go(Math.round(target.current) - 1);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [N]);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (idle.current) clearTimeout(idle.current);
+    };
+  }, [N, go, hasWebGL]);
 
   const p = perfumes[wrap(active)];
 
   return (
-    <main
+    <section
+      aria-label="Find your scent"
       className="pc"
       style={{ "--glow": p.glow } as CSSProperties}
       onWheel={(e) => {
         if (N <= 1) return;
-        target.current += (e.deltaY + e.deltaX) * 0.0025;
+        go(target.current + (e.deltaY + e.deltaX) * 0.0025);
         snapSoon();
       }}
       onPointerDown={(e) => {
         if (N <= 1) return;
+        if (e.target === sliderRef.current) return;
         drag.current = e.clientX;
       }}
+      onPointerCancel={() => { drag.current = null; }}
       onPointerMove={(e) => {
         if (drag.current == null) return;
-        target.current -= (e.clientX - drag.current) * 0.006;
+        go(target.current - (e.clientX - drag.current) * 0.006);
         drag.current = e.clientX;
       }}
       onPointerUp={() => {
@@ -407,15 +428,21 @@ export default function PerfumeCarousel({ items }: PerfumeCarouselProps) {
     >
       <div className="pc-glow" />
 
-      <Canvas className="pc-canvas" camera={{ position: [0, 0, 11], fov: 38 }} dpr={[1, 2]}>
-        <Studio />
-        <ambientLight intensity={0.25} />
-        <spotLight position={[0, 6, 6]} angle={0.6} penumbra={1} intensity={60} />
-        <Torch glow={p.glow} />
-        <Suspense fallback={null}>
-          <Wheel perfumes={perfumes} target={target} onProgress={onProgress} />
-        </Suspense>
-      </Canvas>
+      {hasWebGL ? (
+        <Canvas className="pc-canvas" camera={{ position: [0, 0, 11], fov: 38 }} dpr={[1, 2]}>
+          <Studio />
+          <ambientLight intensity={0.25} />
+          <spotLight position={[0, 6, 6]} angle={0.6} penumbra={1} intensity={60} />
+          <Torch glow={p.glow} />
+          <Suspense fallback={null}>
+            <Wheel perfumes={perfumes} target={target} onProgress={onProgress} />
+          </Suspense>
+        </Canvas>
+      ) : (
+        <div className="pc-still">
+          <Image src={p.image} alt={p.name} fill unoptimized draggable={false} />
+        </div>
+      )}
 
       {/* corner brackets */}
       <span className="pc-c tl" /><span className="pc-c tr" /><span className="pc-c bl" /><span className="pc-c br" />
@@ -472,19 +499,19 @@ export default function PerfumeCarousel({ items }: PerfumeCarouselProps) {
             type="range"
             min={0}
             max={N - 1}
-            step={0.001}
+            step={hasWebGL ? 0.001 : 1}
             defaultValue={0}
             aria-label="Choose perfume"
             onChange={(e) => {
               // jump to the chosen perfume by the shortest way round the loop
               const v = parseFloat(e.target.value);
-              target.current = v + N * Math.round((target.current - v) / N);
+              go(v + N * Math.round((target.current - v) / N));
               snapSoon();
             }}
           />
         )}
         <p className="pc-hint">SCROLL TO DISCOVER</p>
       </section>
-    </main>
+    </section>
   );
 }

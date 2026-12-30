@@ -1,4 +1,4 @@
-.pc{position:relative;width:100vw;height:100vh;overflow:hidden;color:#fff;background:#000;
+.pc{position:relative;width:100vw;height:100vh;overflow:clip;color:#fff;background:#000;
   font-family:system-ui,-apple-system,"Helvetica Neue",sans-serif;touch-action:pan-y;user-select:none;cursor:grab}
 .pc:active{cursor:grabbing}
 /* grey fade rising from the bottom + coloured glow of the active perfume */
@@ -8,6 +8,13 @@
   background:radial-gradient(ellipse at center,var(--glow) 0%,transparent 68%);opacity:.55;filter:blur(40px);
   transition:background .8s ease}
 .pc-canvas{position:absolute!important;inset:0;z-index:2}
+.pc-still{position:absolute;inset:12% 8% 36%;z-index:2;pointer-events:none}
+.pc-still img{object-fit:contain;filter:drop-shadow(0 12px 26px #0008)}
+@media (max-height:730px){
+  .pc-still{bottom:42%}
+  .pc-still ~ .pc-bottom{gap:10px}
+  .pc-still ~ .pc-bottom .pc-title{font-size:clamp(26px,5.4vw,42px)}
+}
 
 .pc-line{position:absolute;z-index:5;top:34px;left:4%;right:4%;height:1px;background:rgba(255,255,255,.22)}
 .pc-nav{position:absolute;z-index:5;top:0;left:0;right:0;height:130px;padding:0 4%;
