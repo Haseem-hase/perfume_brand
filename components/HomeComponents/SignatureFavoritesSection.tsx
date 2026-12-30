@@ -26,7 +26,7 @@ export default function SignatureFavoritesSection({
   products,
 }: SignatureFavoritesSectionProps) {
   return (
-    <section className="relative w-full bg-[#0B0B0D] py-10 md:py-16 px-6 md:px-10 overflow-hidden">
+    <section id="signatures" className="relative w-full bg-[#0B0B0D] py-10 md:py-16 px-6 md:px-10 overflow-hidden">
       <div className="mx-auto flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-20 xl:gap-28">
         {/* Left Editorial Column */}
         <ScrollReveal className="lg:w-60 xl:w-64 shrink-0 text-left">

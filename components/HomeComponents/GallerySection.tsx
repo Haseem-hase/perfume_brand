@@ -18,71 +18,38 @@ type GalleryItem = {
 export default function GallerySection() {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
 
-  const galleryItems: GalleryItem[] = [
-    {
-      id: 1,
-      defaultImage: "/assets/Images/perfumehand.webp",
-      hoverImage: "/assets/Images/perfumepacket.webp",
-      alt: "Perfume Hand",
-    },
-    {
-      id: 2,
-      defaultImage: "/assets/Images/perfumepacket.webp",
-      hoverImage: "/assets/Images/perfumehand.webp",
-      alt: "Perfume Packet",
-    },
-    {
-      id: 3,
-      defaultImage: "/assets/Images/perfumehand.webp",
-      hoverImage: "/assets/Images/perfumepacket.webp",
-      alt: "Perfume Hand",
-    },
-    {
-      id: 4,
-      defaultImage: "/assets/Images/perfumepacket.webp",
-      hoverImage: "/assets/Images/perfumehand.webp",
-      alt: "Perfume Packet",
-    },
-    {
-      id: 5,
-      defaultImage: "/assets/Images/perfumehand.webp",
-      hoverImage: "/assets/Images/perfumepacket.webp",
-      alt: "Perfume Hand",
-    },
-    {
-      id: 6,
-      defaultImage: "/assets/Images/perfumepacket.webp",
-      hoverImage: "/assets/Images/perfumehand.webp",
-      alt: "Perfume Packet",
-    },
-    {
-      id: 7,
-      defaultImage: "/assets/Images/perfumehand.webp",
-      hoverImage: "/assets/Images/perfumepacket.webp",
-      alt: "Perfume Hand",
-    },
-    {
-      id: 8,
-      defaultImage: "/assets/Images/perfumepacket.webp",
-      hoverImage: "/assets/Images/perfumehand.webp",
-      alt: "Perfume Packet",
-    },
+  const photos = [
+    ["perfumehand.webp", "Olour bottle in hand"],
+    ["perfumepacket.webp", "Olour gift packaging"],
+    ["h1.webp", "Blue perfume bottle"],
+    ["h3.webp", "Fragrance by the water"],
+    ["perfume1.webp", "Olour perfume"],
+    ["h2.webp", "Fragrance in the forest"],
+    ["Hero1.webp", "Olour campaign"],
+    ["our-story-hero-bottles.jpg", "The Olour collection"],
   ];
+  const galleryItems: GalleryItem[] = photos.map(([file, alt], id) => ({
+    id,
+    alt,
+    defaultImage: "/assets/Images/" + file,
+    hoverImage: "/assets/Images/" + photos[id ^ 1][0],
+  }));
 
   return (
-    <section className="px-10">
+    <section id="gallery" className="px-10">
       <div className="mx-auto max-w-5xl">
         <ScrollReveal>
-          <h2 className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-4 md:mb-6 text-center" style={{ color: "#8A9F6A" }}>
+          <h2
+            className="chapter text-3xl font-bold tracking-tight md:text-5xl uppercase mb-4 md:mb-6 text-center"
+          >
             Gallery
           </h2>
-
-          <p className="text-center text-base md:text-lg text-gray-600 max-w-3xl mx-auto mb-6 md:mb-10 leading-relaxed">
-            Explore our curated collection of exquisite fragrances through stunning visuals. Each image captures the essence of luxury, craftsmanship, and elegance that defines our perfume collection. Hover over the images to discover more.
-          </p>
         </ScrollReveal>
 
-        <ScrollRevealGroup className="grid grid-cols-2 md:grid-cols-4 gap-0" stagger={0.04}>
+        <ScrollRevealGroup
+          className="grid grid-cols-2 md:grid-cols-4 gap-0"
+          stagger={0.04}
+        >
           {galleryItems.map((item) => (
             <ScrollRevealItem key={item.id}>
               <div
@@ -91,8 +58,11 @@ export default function GallerySection() {
                 onMouseLeave={() => setHoveredId(null)}
               >
                 <Image
-                  src={hoveredId === item.id ? item.hoverImage : item.defaultImage}
+                  src={
+                    hoveredId === item.id ? item.hoverImage : item.defaultImage
+                  }
                   alt={item.alt}
+                  sizes="(max-width: 767px) 50vw, 25vw"
                   fill
                   className="object-cover transition-all duration-500 ease-in-out"
                 />

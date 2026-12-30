@@ -40,7 +40,7 @@ async function NoteProfileGrid() {
             className="group flex w-full flex-col items-center"
           >
             {/* Circular Card Frame */}
-            <div className="relative w-full aspect-square rounded-full overflow-hidden bg-[#FAF3EE] ring-1 ring-[#EAE0D8] mb-4 transition-all duration-500 group-hover:shadow-[0_12px_28px_rgba(38,37,34,0.08)] group-hover:ring-[#8A9F6A]/40">
+            <div className="relative w-full aspect-square rounded-full overflow-hidden bg-[#FAF3EE] ring-1 ring-[#EAE0D8] mb-4 transition-all duration-500 group-hover:shadow-[0_12px_28px_rgba(38,37,34,0.08)] group-hover:ring-[var(--leaf)]/40">
               {category.image?.asset && (
                 <Image
                   src={urlFor(category.image)
@@ -58,7 +58,7 @@ async function NoteProfileGrid() {
             </div>
 
             {/* Uppercase Tracked Label */}
-            <h3 className="text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-[#262522] text-center transition-colors duration-300 group-hover:text-[#8A9F6A]">
+            <h3 className="text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-[#262522] text-center transition-colors duration-300 group-hover:text-[var(--leaf)]">
               {category.name}
             </h3>
           </Link>
@@ -71,7 +71,7 @@ async function NoteProfileGrid() {
 export default function NoteProfileSection() {
 
   return (
-    <section className="relative overflow-x-clip px-10">
+    <section id="families" className="relative overflow-x-clip px-10">
       {/* Left Floral Element Between Hero and NoteProfile */}
       <div
         aria-hidden="true"
@@ -102,11 +102,9 @@ export default function NoteProfileSection() {
 
       <div className="relative z-10 mx-auto">
         <ScrollReveal>
-          <h2
-            className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
-            style={{ color: "#8A9F6A" }}
+          <h2 className="chapter text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
           >
-            SCENT FAMILIES
+            Scent Families
           </h2>
         </ScrollReveal>
 

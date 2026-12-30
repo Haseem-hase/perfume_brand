@@ -3,9 +3,9 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export default function TestimonialSection() {
   return (
-    <section className="px-10">
+    <section id="testimonials" className="px-10">
       <ScrollReveal>
-        <h2 className="text-center text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-8" style={{ color: "#8A9F6A" }}>
+        <h2 className="chapter text-center text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-8">
           What People Say
         </h2>
       </ScrollReveal>

@@ -5,7 +5,7 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export default function ScentsOfColoursSection() {
   return (
-    <section
+    <section id="colours"
       aria-labelledby="scents-of-colours-heading"
       className="relative w-full overflow-hidden bg-[#0B0B0D]"
     >

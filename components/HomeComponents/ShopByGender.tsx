@@ -33,13 +33,11 @@ const genderCards: GenderCard[] = [
 
 export default function ShopByGender() {
   return (
-    <section className="px-10">
+    <section id="gender" className="px-10">
       <div className="mx-auto">
         <ScrollReveal className="mb-6 md:mb-10 flex flex-col items-center gap-4 text-center">
           <div>
-            <h2
-              className="text-3xl font-bold tracking-tight md:text-5xl uppercase"
-              style={{ color: "#8A9F6A" }}
+            <h2 className="chapter text-3xl font-bold tracking-tight md:text-5xl uppercase"
             >
               Shop by Gender
             </h2>

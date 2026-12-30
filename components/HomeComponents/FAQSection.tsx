@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import Image from "next/image";
+import Link from "next/link";
 import {
   ScrollReveal,
   ScrollRevealGroup,
@@ -62,42 +62,14 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="bg-[#8A9F6A] py-10 md:py-16 px-10">
+    <section id="questions" className="bg-[#8A9F6A] py-10 md:py-16 px-10">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left Side - Content */}
           <ScrollReveal>
-            <p className="text-sm uppercase tracking-wider mb-2 text-white">
-              Frequently Asked Questions
-            </p>
-            <h2 className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-8 text-white leading-tight">
-              Often Asked Questions
-            </h2>
-
-            <div className="border-t border-white/20 pt-8 mb-8">
-              <p className="text-[15px] leading-relaxed text-white mb-6">
-                Fresh fragrances are light, clean, and invigorating, often evoking a sense of
-                crispness and purity. Notes found in this family include aquatic elements, green
-                leaves, citrus fruits.
-              </p>
-              <p className="text-[15px] leading-relaxed text-white">
-                Get more inquiries for us? Feel free to hit us up at{" "}
-                <a href="mailto:info@DcesFragrance.com" className="underline">
-                  info@DcesFragrance.com
-                </a>
-              </p>
-            </div>
-
-            {/* Image */}
-            <div className="w-32 h-32">
-              <Image
-                src="/assets/Images/perfume1.webp"
-                alt="Perfume bottles"
-                width={128}
-                height={128}
-                className="object-cover rounded-lg"
-              />
-            </div>
+            <p className="eyebrow">CUSTOMER CARE</p>
+            <h2>Frequently asked<br /><em>questions</em></h2>
+            <Link href="/contact-us">Contact Olour ↗</Link>
           </ScrollReveal>
 
           {/* Right Side - FAQ Accordion */}

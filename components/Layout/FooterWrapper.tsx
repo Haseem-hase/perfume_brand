@@ -10,5 +10,12 @@ export default function FooterWrapper() {
     return null;
   }
 
+  if (pathname === "/") {
+    return <footer className="foot">
+      <a href="#home">OLOUR</a>
+      <div><a href="#families">Scent families</a><a href="#miniatures">Miniature gift sets</a><a href="#questions">FAQs</a></div>
+      <a href="#home">Back to top ↑</a>
+    </footer>
+  }
   return <Footer />;
 }

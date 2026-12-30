@@ -44,13 +44,11 @@ export default function BestSellersSection({
   };
 
   return (
-    <section className="px-10">
+    <section id="best-sellers" className="px-10">
       <div className="mx-auto">
         {/* Section Header */}
         <ScrollReveal>
-          <h2
-            className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
-            style={{ color: "#8A9F6A" }}
+          <h2 className="chapter text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
           >
             Best Sellers
           </h2>
@@ -141,7 +139,7 @@ export default function BestSellersSection({
 
                   {/* Product Details */}
                   <div className="space-y-1 text-left">
-                    <h3 className="text-sm font-medium text-[#262522] truncate group-hover:text-[#8A9F6A] transition-colors">
+                    <h3 className="text-sm font-medium text-[#262522] truncate group-hover:text-[var(--leaf)] transition-colors">
                       {formatBestSellerTitle(product.name)}
                     </h3>
                     {formattedPrice !== null && (

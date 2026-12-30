@@ -10,16 +10,16 @@ const HIGHLIGHTS = [
   "All-India Cash on Delivery",
 ];
 
-export default function MarqueeBanner() {
+export default function MarqueeBanner({paused=false}:{paused?:boolean}) {
   return (
     <div className="w-full bg-[#050914]/95 py-2 md:py-3 text-white border-t border-white/10">
       <LogoLoop
         items={HIGHLIGHTS}
-        speed={55}
+        speed={paused?0:55}
         hoverSpeed={0}
         gap={36}
         fadeOut
-        fadeOutColor="#050914"
+        fadeOutColor="#243727"
         ariaLabel="Olour Perfumes Guarantees"
         renderItem={(text) => (
           <div className="inline-flex items-center gap-9">
