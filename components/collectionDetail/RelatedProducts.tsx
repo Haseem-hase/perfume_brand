@@ -1,3 +1,4 @@
+import HeadingMark from "@/components/ui/HeadingMark";
 import Image from "next/image";
 import Link from "next/link";
 import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
@@ -17,6 +18,7 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
         className="text-5xl font-bold tracking-tight md:text-7xl uppercase mb-8"
         style={{ color: "#8A9F6A" }}
       >
+        <HeadingMark name="heart" position="start" />
         You may also like
       </h2>
 

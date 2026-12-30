@@ -1,3 +1,4 @@
+import HeadingMark from "@/components/ui/HeadingMark";
 import Image from "next/image";
 import Link from "next/link";
 import ProductCard from "./ProductCard";
@@ -79,6 +80,7 @@ export default function ProductGrid({
       {/* Editorial Hero Header */}
       <ScrollReveal className="relative z-10 mx-auto max-w-7xl px-6 pb-12 pt-16 text-center">
         <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-5xl uppercase text-[#8A9F6A]">
+          <HeadingMark name="duo" position="center" />
           The Collection
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-neutral-500 md:text-base">

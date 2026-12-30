@@ -1,3 +1,4 @@
+import HeadingMark from "@/components/ui/HeadingMark";
 import Image from "next/image";
 import {
   ScrollReveal,
@@ -60,6 +61,7 @@ export default function OurStoryBenefitsSection() {
         {/* Centered Header */}
         <ScrollReveal className="text-center">
           <h2 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-[#8A9F6A]">
+            <HeadingMark name="bloom" position="center" />
             Benefits Of Olour
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#5C5752]">

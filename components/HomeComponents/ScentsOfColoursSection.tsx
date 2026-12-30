@@ -1,3 +1,5 @@
+import HeadingMark from "@/components/ui/HeadingMark";
+import HeadingReveal from "./HeadingReveal";
 import Link from "next/link";
 import { ArrowUpRight, Play } from "lucide-react";
 import FeaturesSection from "@/components/HomeComponents/FeaturesSection";
@@ -5,7 +7,7 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export default function ScentsOfColoursSection() {
   return (
-    <section
+    <section id="colours"
       aria-labelledby="scents-of-colours-heading"
       className="relative w-full overflow-hidden bg-[#0B0B0D]"
     >
@@ -37,22 +39,25 @@ export default function ScentsOfColoursSection() {
               id="scents-of-colours-heading"
               className="mt-3 text-4xl font-bold uppercase leading-[0.95] tracking-tight text-white sm:text-5xl md:text-7xl lg:text-8xl xl:text-[7.5rem] 2xl:text-[8.5rem]"
             >
-              Scents of
-              <br />
-              <span className="inline-flex items-center gap-[0.22em] whitespace-nowrap">
-                Colours
-                <Link
-                  href="/find-your-scent"
-                  aria-label="Find your scent"
-                  className="group inline-flex h-[0.76em] w-[0.76em] shrink-0 items-center justify-center rounded-full border border-white/30 bg-[#0B0B0D]/25 shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.3)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 hover:scale-105 hover:border-[#C8A464]/80 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A464]"
-                >
-                  <Play
-                    aria-hidden="true"
-                    className="ml-[0.04em] h-[0.34em] w-[0.34em] fill-white/90 text-white transition-transform duration-300 group-hover:scale-110"
-                    strokeWidth={1.5}
-                  />
-                </Link>
-              </span>
+              <HeadingMark name="prism" position="start" />
+              <HeadingReveal>
+                <span>Scents of</span>
+                <br />
+                <span className="inline-flex items-center gap-[0.22em] whitespace-nowrap">
+                  Colours
+                  <Link
+                    href="/find-your-scent"
+                    aria-label="Find your scent"
+                    className="group inline-flex h-[0.76em] w-[0.76em] shrink-0 items-center justify-center rounded-full border border-white/30 bg-[#0B0B0D]/25 shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.3)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 hover:scale-105 hover:border-[#C8A464]/80 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A464]"
+                  >
+                    <Play
+                      aria-hidden="true"
+                      className="ml-[0.04em] h-[0.34em] w-[0.34em] fill-white/90 text-white transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.5}
+                    />
+                  </Link>
+                </span>
+              </HeadingReveal>
             </h2>
 
             <p className="mt-3 max-w-[36ch] text-xs font-medium leading-relaxed text-[#F5EFE6]/90 sm:text-sm md:mt-4 md:text-base lg:max-w-[40ch] lg:text-lg">

@@ -1,3 +1,4 @@
+import HeadingMark from "@/components/ui/HeadingMark";
 import Image from "next/image";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
@@ -30,6 +31,7 @@ export default function OurStoryHero() {
         {/* Centered Editorial Heading & Copy */}
         <ScrollReveal className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <h1 className="text-5xl font-bold tracking-tight md:text-7xl uppercase text-[#8A9F6A]">
+            <HeadingMark name="book" position="center" />
             About Us
           </h1>
           <p className="mx-auto mt-4 sm:mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-[#5C5752]">

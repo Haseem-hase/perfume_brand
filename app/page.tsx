@@ -2,7 +2,8 @@ import { Suspense } from 'react'
 import HeroSection from '@/components/HomeComponents/HeroSection'
 import PopularProducts from '@/components/HomeComponents/PopularProducts'
 import ScentsOfColoursSection from '@/components/HomeComponents/ScentsOfColoursSection'
-import CategoryBento from '@/components/HomeComponents/CategoryBento'
+import MiniatureGifts from '@/components/HomeComponents/MiniatureGifts'
+import './homepage.css'
 import ShopByGender from '@/components/HomeComponents/ShopByGender'
 import SignatureFavoritesSection from '@/components/HomeComponents/SignatureFavoritesSection'
 import NoteProfileSection from '@/components/HomeComponents/NoteProfileSection'
@@ -11,27 +12,21 @@ import HomeSectionErrorBoundary from '@/components/HomeComponents/HomeSectionErr
 import FAQSection from '@/components/HomeComponents/FAQSection'
 import TestimonialSection from '@/components/HomeComponents/TestimonialSection'
 import GallerySection from '@/components/HomeComponents/GallerySection'
-import type { MorphSliderItem } from '@/components/ui/MorphSlider'
 import { urlFor } from '@/lib/sanity/image'
 import { getImageAssetRef } from '@/lib/sanity/imageHelpers'
 import { getHeroBanners } from '@/services/heroSection.service'
-import { getCategoryBentoCards } from '@/services/categoryBentoCard.service'
 import {
   getBestSellers,
   getPopularProducts,
   getSignatureFavorites,
 } from '@/services/featuredPerfume.service'
 
-async function CategoryBentoLoader() {
-  const wideCards = await getCategoryBentoCards()
-  return <CategoryBento wideCards={wideCards} />
-}
-
 async function HeroSectionLoader() {
   const banners = await getHeroBanners()
-  const items: MorphSliderItem[] = banners
+  const items = banners
     .filter((banner) => Boolean(getImageAssetRef(banner.image)))
     .map((banner) => ({
+      alt: banner.image.altText || "Olour Perfumes",
       image: urlFor(banner.image).width(1920).quality(85).auto('format').url(),
     }))
 
@@ -63,10 +58,10 @@ function SectionFallbackMessage({
   dark?: boolean
 }) {
   return (
-    <section className={dark ? 'w-full bg-[#0B0B0D] py-10 md:py-16 px-6 md:px-10 text-center' : 'px-10 text-center'}>
+    <section className={dark ? 'w-full bg-[var(--leaf)] py-10 md:py-16 px-6 md:px-10 text-center' : 'px-10 text-center'}>
       <h2
         className="text-3xl font-bold tracking-tight md:text-5xl uppercase mb-4"
-        style={{ color: dark ? '#FFFFFF' : '#8A9F6A' }}
+        style={{ color: dark ? '#FFFFFF' : 'var(--leaf)' }}
       >
         {title}
       </h2>
@@ -79,7 +74,7 @@ function SectionFallbackMessage({
 
 export default function Page() {
   return (
-    <div className="flex flex-col gap-10 md:gap-16 pb-10 md:pb-16">
+    <div id="home" className="flex flex-col gap-10 md:gap-16 pb-10 md:pb-16">
       <HomeSectionErrorBoundary fallback={null}>
         <Suspense
           fallback={
@@ -158,11 +153,7 @@ export default function Page() {
 
       <ScentsOfColoursSection />
 
-      <HomeSectionErrorBoundary fallback={<CategoryBento wideCards={[]} />}>
-        <Suspense fallback={<CategoryBento wideCards={[]} />}>
-          <CategoryBentoLoader />
-        </Suspense>
-      </HomeSectionErrorBoundary>
+      <MiniatureGifts />
 
       <ShopByGender />
 

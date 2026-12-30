@@ -45,7 +45,7 @@ export const GET_BEST_SELLERS = `
       displayOrder asc,
       perfume->name asc,
       _id asc
-    ) {
+    )[0...4] {
     ${FEATURED_PERFUME_FIELDS},
     ${RATING_FIELDS}
   }

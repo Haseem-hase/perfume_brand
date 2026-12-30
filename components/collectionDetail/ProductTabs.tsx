@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingMark from "@/components/ui/HeadingMark";
 import Image from "next/image";
 import { useState } from "react";
 import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
@@ -130,6 +131,13 @@ export default function ProductTabs({
                 className="text-5xl font-bold tracking-tight md:text-7xl uppercase mb-6"
                 style={{ color: GREEN }}
               >
+                <HeadingMark
+                  key={selectedTab?.id}
+                  name={selectedTab?.id === "ingredients" ? "leaf"
+                    : selectedTab?.id === "reviews" ? "quotes"
+                    : selectedTab?.id === "directionsForUse" ? "perfume" : "book"}
+                  position="start"
+                />
                 {activeContent.title}
               </h2>
 

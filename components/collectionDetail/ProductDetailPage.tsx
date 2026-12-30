@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingMark from "@/components/ui/HeadingMark";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -10,11 +11,11 @@ import {
   buildSanityImageUrl,
   deduplicateSanityImages,
 } from "@/lib/sanity/imageHelpers";
+import { whatsappLink } from "@/lib/olourContact";
 import type { PerfumeDetails } from "@/types/perfume.types";
 
 const MAROON = "#8A9F6A";
 const MAROON_DARK = "#8A9F6A";
-const WHATSAPP_NUMBER = "919645550501";
 
 function formatPrice(value: number): string {
   return Number.isInteger(value) ? String(value) : value.toFixed(2);
@@ -95,9 +96,7 @@ export default function ProductDetailPage({ perfume }: ProductDetailProps) {
       lines.push(`Image: ${shareImageUrl}`);
     }
 
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      lines.join("\n")
-    )}`;
+    return whatsappLink(lines.join("\n"));
   }, [
     mainImageUrl,
     perfume.mainImage,
@@ -242,6 +241,7 @@ export default function ProductDetailPage({ perfume }: ProductDetailProps) {
               className="mt-4 text-5xl font-bold tracking-tight md:text-7xl uppercase leading-none"
               style={{ color: MAROON_DARK }}
             >
+              <HeadingMark name="perfume" position="start" />
               {perfume.name}
             </h1>
 
