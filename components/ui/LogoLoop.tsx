@@ -46,9 +46,7 @@ export default function LogoLoop<T>({
   const trackRef = useRef<HTMLDivElement>(null);
   const seqRef = useRef<HTMLUListElement>(null);
 
-  const [seqWidth, setSeqWidth] = useState(0);
   const [copyCount, setCopyCount] = useState<number>(ANIMATION_CONFIG.MIN_COPIES);
-  const [isHovered, setIsHovered] = useState(false);
 
   const targetVelocity = useMemo(() => {
     const magnitude = Math.abs(speed);
@@ -57,12 +55,28 @@ export default function LogoLoop<T>({
     return magnitude * dirMultiplier * signMultiplier;
   }, [speed, direction]);
 
+  const seqWidthRef = useRef(0);
+  const isHoveredRef = useRef(false);
+  const targetVelocityRef = useRef(targetVelocity);
+  const hoverSpeedRef = useRef(hoverSpeed);
+  const offsetRef = useRef(0);
+  const velocityRef = useRef(targetVelocity);
+
+  useEffect(() => {
+    targetVelocityRef.current = targetVelocity;
+  }, [targetVelocity]);
+
+  useEffect(() => {
+    hoverSpeedRef.current = hoverSpeed;
+  }, [hoverSpeed]);
+
   const updateDimensions = useCallback(() => {
     const containerWidth = containerRef.current?.clientWidth ?? 0;
     const sequenceWidth = seqRef.current?.getBoundingClientRect().width ?? 0;
 
     if (sequenceWidth > 0) {
-      setSeqWidth(Math.ceil(sequenceWidth));
+      const nextWidth = Math.ceil(sequenceWidth);
+      seqWidthRef.current = nextWidth;
       const copiesNeeded =
         Math.ceil(containerWidth / sequenceWidth) + ANIMATION_CONFIG.COPY_HEADROOM;
       setCopyCount(Math.max(ANIMATION_CONFIG.MIN_COPIES, copiesNeeded));
@@ -90,34 +104,34 @@ export default function LogoLoop<T>({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (seqWidth > 0) {
+    if (prefersReduced) {
       track.style.transform = "translate3d(0, 0, 0)";
+      return undefined;
     }
-
-    if (prefersReduced) return undefined;
 
     let rafId: number | null = null;
     let lastTimestamp: number | null = null;
-    let offset = 0;
-    let velocity = targetVelocity;
 
     const animate = (timestamp: number) => {
       if (lastTimestamp === null) {
         lastTimestamp = timestamp;
       }
 
-      const deltaTime = Math.max(0, timestamp - lastTimestamp) / 1000;
+      const deltaTime = Math.min(0.05, Math.max(0, timestamp - lastTimestamp) / 1000);
       lastTimestamp = timestamp;
 
-      const target = isHovered ? hoverSpeed : targetVelocity;
+      const target = isHoveredRef.current
+        ? hoverSpeedRef.current
+        : targetVelocityRef.current;
       const easingFactor = 1 - Math.exp(-deltaTime / ANIMATION_CONFIG.SMOOTH_TAU);
-      velocity += (target - velocity) * easingFactor;
+      velocityRef.current += (target - velocityRef.current) * easingFactor;
 
-      if (seqWidth > 0) {
-        let nextOffset = offset + velocity * deltaTime;
-        nextOffset = ((nextOffset % seqWidth) + seqWidth) % seqWidth;
-        offset = nextOffset;
-        track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+      const width = seqWidthRef.current;
+      if (width > 0) {
+        let nextOffset = offsetRef.current + velocityRef.current * deltaTime;
+        nextOffset = ((nextOffset % width) + width) % width;
+        offsetRef.current = nextOffset;
+        track.style.transform = `translate3d(${-nextOffset}px, 0, 0)`;
       }
 
       rafId = requestAnimationFrame(animate);
@@ -128,7 +142,7 @@ export default function LogoLoop<T>({
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, [targetVelocity, seqWidth, isHovered, hoverSpeed]);
+  }, []);
 
   const containerStyle = useMemo(
     () =>
@@ -146,8 +160,12 @@ export default function LogoLoop<T>({
       style={containerStyle}
       role="region"
       aria-label={ariaLabel}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseEnter={() => {
+        isHoveredRef.current = true;
+      }}
+      onMouseLeave={() => {
+        isHoveredRef.current = false;
+      }}
     >
       <div ref={trackRef} className="logoloop__track">
         {Array.from({ length: copyCount }, (_, copyIndex) => (
