@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { buildSanityImageUrl } from "@/lib/sanity/imageHelpers";
 import {
   ScrollReveal,
@@ -33,16 +32,6 @@ interface BestSellersSectionProps {
 export default function BestSellersSection({
   products,
 }: BestSellersSectionProps) {
-  const [wishlisted, setWishlisted] = useState<string[]>([]);
-
-  const toggleWishlist = (id: string, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setWishlisted((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
   return (
     <section id="best-sellers" className="px-10">
       <div className="mx-auto">
@@ -59,10 +48,8 @@ export default function BestSellersSection({
             No best sellers available.
           </p>
         ) : (
-          /* 6-Column Best Sellers Grid (Horizontally Scrollable on Mobile) */
-          <ScrollRevealGroup className="flex flex-nowrap overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 -mx-10 px-10 pb-2 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 lg:grid-cols-6 md:gap-5">
+          <ScrollRevealGroup className="seller-grid">
             {products.map((product) => {
-              const isLiked = wishlisted.includes(product._id);
               const mainImageUrl = buildSanityImageUrl(product.mainImage, {
                 width: 500,
                 height: 500,
@@ -79,21 +66,21 @@ export default function BestSellersSection({
               return (
                 <ScrollRevealItem
                   key={product._id}
-                  className="w-[60%] sm:w-[38%] shrink-0 snap-start md:w-auto"
+                  className="min-w-0"
                 >
                   <Link
                     href={`/collections/${encodeURIComponent(product.slug)}`}
                     className="group block w-full cursor-pointer"
                   >
                   {/* Product Image Container */}
-                  <div className="relative aspect-square overflow-hidden rounded-lg bg-[#FAF3EE] mb-3">
+                  <div className="relative aspect-square overflow-hidden rounded-lg bg-[var(--mist)] mb-3">
                     {mainImageUrl ? (
                       <Image
                         src={mainImageUrl}
                         alt={product.mainImage?.altText || product.name}
                         fill
                         loading="lazy"
-                        sizes="(max-width: 640px) 60vw, (max-width: 1024px) 38vw, 16vw"
+                        sizes="(max-width: 767px) 46vw, 24vw"
                         className={`object-cover transition-all duration-500 group-hover:scale-105 ${
                           hoverImageUrl
                             ? "group-hover:opacity-0 group-focus-visible:opacity-0"
@@ -112,34 +99,16 @@ export default function BestSellersSection({
                         alt={product.hoverImage?.altText || ""}
                         fill
                         loading="lazy"
-                        sizes="(max-width: 640px) 60vw, (max-width: 1024px) 38vw, 16vw"
+                        sizes="(max-width: 767px) 46vw, 24vw"
                         className="object-cover opacity-0 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100 group-focus-visible:opacity-100"
                       />
                     )}
 
-                    {/* Wishlist Heart Icon */}
-                    {/* <button
-                      type="button"
-                      onClick={(e) => toggleWishlist(product._id, e)}
-                      aria-label={
-                        isLiked ? "Remove from wishlist" : "Add to wishlist"
-                      }
-                      className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full text-[#262522] transition-transform duration-200 hover:scale-110"
-                    >
-                      <Heart
-                        className={`h-5 w-5 transition-colors ${
-                          isLiked
-                            ? "fill-[#8A9F6A] text-[#8A9F6A]"
-                            : "text-[#262522]"
-                        }`}
-                        strokeWidth={1.5}
-                      />
-                    </button> */}
                   </div>
 
                   {/* Product Details */}
                   <div className="space-y-1 text-left">
-                    <h3 className="text-sm font-medium text-[#262522] truncate group-hover:text-[var(--leaf)] transition-colors">
+                    <h3 className="text-sm font-medium text-[#262522] group-hover:text-[var(--leaf)] transition-colors">
                       {formatBestSellerTitle(product.name)}
                     </h3>
                     {formattedPrice !== null && (
