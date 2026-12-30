@@ -934,9 +934,6 @@ body:has(#home) header li a:hover {
   #questions {
     padding: 36px 22px;
   }
-  #gallery {
-    padding: 0 14px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(#home) {
