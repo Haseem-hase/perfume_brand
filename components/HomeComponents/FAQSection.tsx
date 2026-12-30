@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingMark from "@/components/ui/HeadingMark";
 import HeadingReveal from "./HeadingReveal";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
@@ -69,7 +70,10 @@ export default function FAQSection() {
           {/* Left Side - Content */}
           <ScrollReveal>
             <p className="eyebrow">CUSTOMER CARE</p>
-            <h2><HeadingReveal><span>Frequently asked</span><br /><em>questions</em></HeadingReveal></h2>
+            <h2>
+              <HeadingMark name="question" position="start" />
+              <HeadingReveal><span>Frequently asked</span><br /><em>questions</em></HeadingReveal>
+            </h2>
             <Link href="/contact-us">Contact Olour</Link>
           </ScrollReveal>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingMark from "@/components/ui/HeadingMark";
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -251,6 +252,7 @@ export default function Contact() {
           {/* headline */}
           <ScrollReveal delay={0.08}>
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight uppercase leading-[1.05] text-[#0b0f14] lg:text-[clamp(3rem,10vh,6.5rem)] break-words">
+              <HeadingMark name="mail" position="start" />
               Every project
               <span className="block text-[#4b5563]">starts with a plan.</span>
             </h1>
@@ -283,6 +285,7 @@ export default function Contact() {
         >
         <ScrollReveal>
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight uppercase leading-tight text-white lg:text-[clamp(2rem,5.5vh,3.25rem)]">
+            <HeadingMark name="quotes" position="start" />
             <span className="text-white/25">What services</span>
             <br />
             we can support

@@ -1,6 +1,8 @@
 "use client";
 
+import HeadingMark from "@/components/ui/HeadingMark";
 import HeadingReveal from "./HeadingReveal";
+import GiftShower from "./GiftShower";
 import { useRef, useState } from "react";
 import { Gift } from "lucide-react";
 import { useInView } from "motion/react";
@@ -49,6 +51,7 @@ export default function MiniatureGifts() {
   return (
     <section id="miniatures" aria-labelledby="gift-heading">
       <h2 id="gift-heading" className="chapter">
+        <HeadingMark name="gift" />
         <HeadingReveal><span>Miniature</span>{" "}<span>Gift</span>{" "}<em>Sets</em></HeadingReveal>
       </h2>
       <div
@@ -97,6 +100,7 @@ export default function MiniatureGifts() {
             </button>
           </div>
         </div>
+        <GiftShower />
         <figure
           className="scene"
           aria-label="Miniature perfume designs"
@@ -181,7 +185,7 @@ export default function MiniatureGifts() {
           </div>
           {finished ? (
             <div className="complete">
-              <h2>Your keepsake</h2>
+              <h2><HeadingMark name="heart" position="start" />Your keepsake</h2>
               <button
                 className="cta"
                 onClick={() => {
@@ -205,6 +209,7 @@ export default function MiniatureGifts() {
               }}
             >
               <h2>
+                <HeadingMark name="quill" position="start" />
                 Make it <em>yours.</em>
               </h2>
               <p className="choose">

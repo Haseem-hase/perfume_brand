@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingMark from "@/components/ui/HeadingMark";
 import HeadingReveal from "./HeadingReveal";
 import Image from "next/image";
 import Link from "next/link";
@@ -40,6 +41,7 @@ export default function BestSellersSection({
         <ScrollReveal>
           <h2 className="chapter text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
           >
+            <HeadingMark name="crown" />
             <HeadingReveal><span>Best</span>{" "}<em>Sellers</em></HeadingReveal>
           </h2>
         </ScrollReveal>

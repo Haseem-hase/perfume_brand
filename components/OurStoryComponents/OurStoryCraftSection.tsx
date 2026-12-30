@@ -1,3 +1,4 @@
+import HeadingMark from "@/components/ui/HeadingMark";
 import Image from "next/image";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -19,6 +20,7 @@ export default function OurStoryCraftSection() {
         {/* Left Editorial Text */}
         <ScrollReveal className="lg:col-span-6">
           <h2 className="text-5xl font-bold tracking-tight md:text-5xl xl:text-7xl uppercase text-[#8A9F6A] leading-[1.02]">
+            <HeadingMark name="leaf" position="start" />
             Crafted With
             <br />
             Rare Essences

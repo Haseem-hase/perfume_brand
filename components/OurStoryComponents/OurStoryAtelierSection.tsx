@@ -1,3 +1,4 @@
+import HeadingMark from "@/components/ui/HeadingMark";
 import Image from "next/image";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
@@ -37,6 +38,7 @@ export default function OurStoryAtelierSection() {
 
           <div className="relative z-10">
             <h2 className="text-5xl font-bold tracking-tight md:text-6xl xl:text-7xl uppercase text-[#8A9F6A] leading-[1.02]">
+              <HeadingMark name="perfume" position="start" />
               Olour
               <br />
               Perfumes

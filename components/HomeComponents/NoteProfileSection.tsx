@@ -1,3 +1,4 @@
+import HeadingMark from "@/components/ui/HeadingMark";
 import HeadingReveal from "./HeadingReveal";
 import { Suspense } from "react";
 import Image from "next/image";
@@ -107,6 +108,7 @@ export default function NoteProfileSection() {
         <ScrollReveal>
           <h2 className="chapter text-3xl font-bold tracking-tight md:text-5xl uppercase mb-6 md:mb-10 text-center"
           >
+            <HeadingMark name="bloom" />
             <HeadingReveal><span>Scent</span>{" "}<em>Families</em></HeadingReveal>
           </h2>
         </ScrollReveal>

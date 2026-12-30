@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingMark from "@/components/ui/HeadingMark";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -242,6 +243,7 @@ export default function ProductDetailPage({ perfume }: ProductDetailProps) {
               className="mt-4 text-5xl font-bold tracking-tight md:text-7xl uppercase leading-none"
               style={{ color: MAROON_DARK }}
             >
+              <HeadingMark name="perfume" position="start" />
               {perfume.name}
             </h1>
 

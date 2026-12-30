@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingMark from "@/components/ui/HeadingMark";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
@@ -75,7 +76,7 @@ export default function HeroSection({
             ))}
           </div>
           <div className="lead">
-            <span>OLOUR &nbsp; / &nbsp; EAU DE PARFUM</span>
+            <span><HeadingMark name="perfume" position="inline" />OLOUR &nbsp; / &nbsp; EAU DE PARFUM</span>
             <h1>
               <span>Where scent</span>
               <br />

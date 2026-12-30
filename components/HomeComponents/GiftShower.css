@@ -1,0 +1,58 @@
+.gift-shower {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+}
+#home #miniatures .intro { z-index: 2; }
+.gift-trail {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  height: 100%;
+  width: clamp(35px, 3.8vw, 59px);
+  margin: 0;
+  color: #fac7b4;
+  opacity: 0;
+  animation: gift-descent var(--duration) var(--delay) ease-in both;
+}
+.gift-trail:nth-child(3n + 2) { color: #b3c59a; }
+.gift-trail:nth-child(3n) { color: #fff7da; width: clamp(28px, 3vw, 46px); }
+.gift-trail svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px #36280d29);
+  animation: gift-rock 2.6s var(--delay) ease-in-out 3 alternate;
+}
+.gift-trail:nth-child(even) svg { animation-direction: alternate-reverse; }
+.gift-trail .wing-pair {
+  transform-origin: center;
+  animation: gift-flutter .62s var(--delay) ease-in-out 10 alternate;
+}
+@keyframes gift-descent {
+  0% { transform: translate3d(-50%, -12%, 0); opacity: 0; }
+  14% { opacity: .97; }
+  78% { opacity: .94; }
+  100% { transform: translate3d(-50%, 100%, 0); opacity: 0; }
+}
+@keyframes gift-rock {
+  from { transform: translateX(-22%) rotate(-19deg); }
+  to { transform: translateX(22%) rotate(22deg); }
+}
+@keyframes gift-flutter {
+  from { transform: scaleX(.38); }
+  to { transform: scaleX(1); }
+}
+@media (max-width: 760px) {
+  .gift-shower .gift-trail { left: var(--phone); width: clamp(27px, 8vw, 40px); }
+  .gift-shower .short-trail { height: 66vw; }
+  .gift-trail:nth-child(n + 10) { display: none; }
+}
+#home.still .gift-shower,
+#miniatures:has(dialog[open]) .gift-shower { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .gift-shower { display: none; }
+}

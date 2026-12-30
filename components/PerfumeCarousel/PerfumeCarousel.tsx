@@ -1,4 +1,5 @@
 "use client";
+import HeadingMark from "@/components/ui/HeadingMark";
 import * as THREE from "three";
 import Link from "next/link";
 import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject } from "react";
@@ -437,6 +438,7 @@ export default function PerfumeCarousel({ items }: PerfumeCarouselProps) {
           )}
 
           <h1 key={p.id} className={`pc-title ${display.className}`}>
+            <HeadingMark name="compass" position="center" />
             {p.perfumeSlug ? (
               <Link
                 href={`/collections/${encodeURIComponent(p.perfumeSlug)}`}

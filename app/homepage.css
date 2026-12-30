@@ -784,18 +784,6 @@ body:has(#home) header li a:hover {
   text-transform: none;
   font-variant: normal;
 }
-#home .chapter:before {
-  display: block;
-  margin: 0 auto 13px;
-  content: "";
-  width: 106px;
-  height: 12px;
-  background:
-    linear-gradient(var(--sage), var(--sage)) left center/40% 1px no-repeat,
-    linear-gradient(var(--sage), var(--sage)) right center/40% 1px no-repeat,
-    radial-gradient(ellipse, var(--sage) 40%, transparent 50%) center/10px 14px
-      no-repeat;
-}
 #families h3,
 #best-sellers h3,
 #best-sellers p,
@@ -1468,11 +1456,6 @@ body:has(#home) header .find-scent-glow {
   letter-spacing: -.045em;
   padding-inline-end: .08em;
 }
-#home .chapter::before {
-  width: 78px;
-  height: 9px;
-  margin-bottom: 12px;
-}
 #home #signatures {
   isolation: isolate;
   background-image: radial-gradient(ellipse at 75% 50%, #ffffff16, transparent 62%);
@@ -1492,12 +1475,7 @@ body:has(#home) header .find-scent-glow {
   align-items: center;
   gap: 12px;
 }
-.signature-copy > p:first-child::before {
-  content: "";
-  width: 28px;
-  height: 1px;
-  background: currentColor;
-}
+#signatures .signature-copy .olour-mark { margin: 0; }
 #signatures .signature-copy h2 {
   font-size: clamp(48px, 5vw, 76px);
   line-height: .98;

@@ -1,3 +1,4 @@
+import HeadingMark from "@/components/ui/HeadingMark";
 import HeadingReveal from "./HeadingReveal";
 import Link from "next/link";
 import { ArrowUpRight, Play } from "lucide-react";
@@ -38,6 +39,7 @@ export default function ScentsOfColoursSection() {
               id="scents-of-colours-heading"
               className="mt-3 text-4xl font-bold uppercase leading-[0.95] tracking-tight text-white sm:text-5xl md:text-7xl lg:text-8xl xl:text-[7.5rem] 2xl:text-[8.5rem]"
             >
+              <HeadingMark name="prism" position="start" />
               <HeadingReveal>
                 <span>Scents of</span>
                 <br />

@@ -1,3 +1,4 @@
+import HeadingMark from "@/components/ui/HeadingMark";
 import HeadingReveal from "./HeadingReveal";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,6 +33,7 @@ export default function SignatureFavoritesSection({
         {/* Left Editorial Column */}
         <ScrollReveal className="signature-copy lg:w-60 xl:w-64 shrink-0 text-left">
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C8A464]">
+            <HeadingMark name="quill" position="inline" />
             House Signatures
           </p>
           <h2 className="mt-3 text-4xl sm:text-5xl font-bold tracking-tight uppercase text-white leading-[1.02]">
